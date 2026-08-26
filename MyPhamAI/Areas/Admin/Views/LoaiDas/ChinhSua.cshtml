@@ -1,0 +1,4 @@
+@model ThuocTinhSanPhamChinhSuaViewModel
+@{ ViewData["Title"] = Model.Id == 0 ? "Thêm loại da" : "Sửa loại da"; var hanhDong = Model.Id == 0 ? "Tao" : "Sua"; }
+<div class="mb-4"><a asp-action="Index" class="text-decoration-none">← Danh sách loại da</a><h2 class="h4 mt-2">@ViewData["Title"]</h2></div><form asp-action="@hanhDong" method="post" class="the-noi-dung"><input asp-for="Id" type="hidden" /><div asp-validation-summary="ModelOnly" class="text-danger"></div><div class="mb-3"><label asp-for="Ten" class="form-label"></label><input asp-for="Ten" class="form-control" /><span asp-validation-for="Ten" class="text-danger"></span></div><div class="mb-3"><label asp-for="MoTa" class="form-label"></label><textarea asp-for="MoTa" class="form-control" rows="3"></textarea></div><button class="btn btn-primary">Lưu</button> <a asp-action="Index" class="btn btn-light">Hủy</a></form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

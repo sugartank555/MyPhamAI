@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Quản trị MyPhamAI</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/khu-vuc-quan-tri.css" asp-append-version="true" />
+</head>
+<body class="quan-tri-body">
+    <div class="quan-tri-khung">
+        <aside class="quan-tri-thanh-ben" id="thanhBenQuanTri">
+            <div class="quan-tri-thuong-hieu">
+                <a asp-area="Admin" asp-controller="TrangChu" asp-action="Index">MyPhamAI</a>
+                <span>QUẢN TRỊ HỆ THỐNG</span>
+            </div>
+
+            <nav class="quan-tri-dieu-huong" aria-label="Điều hướng quản trị">
+                <a class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "TrangChu" ? "dang-chon" : "")"
+                   asp-area="Admin" asp-controller="TrangChu" asp-action="Index">
+                    <span>▦</span> Tổng quan
+                </a>
+
+                <p class="quan-tri-nhom">Bán hàng</p>
+                <a asp-area="Admin" asp-controller="DonHangs" asp-action="Index"><span>□</span> Đơn hàng</a>
+                <a href="#"><span>₫</span> Thanh toán</a>
+
+                <p class="quan-tri-nhom">Sản phẩm</p>
+                <a asp-area="Admin" asp-controller="SanPhams" asp-action="Index"><span>◇</span> Sản phẩm</a>
+                <a asp-area="Admin" asp-controller="DanhMucs" asp-action="Index"><span>▤</span> Danh mục</a>
+                <a asp-area="Admin" asp-controller="ThuongHieus" asp-action="Index"><span>◉</span> Thương hiệu</a>
+                <a asp-area="Admin" asp-controller="LoaiDas" asp-action="Index"><span>◌</span> Loại da</a>
+                <a asp-area="Admin" asp-controller="CongDungs" asp-action="Index"><span>＋</span> Công dụng</a>
+                <a href="#"><span>★</span> Đánh giá</a>
+
+                <p class="quan-tri-nhom">Kho hàng</p>
+                <a asp-area="Admin" asp-controller="TonKhos" asp-action="Index"><span>▣</span> Tồn kho</a>
+                <a asp-area="Admin" asp-controller="Khos" asp-action="Index"><span>⌑</span> Kho</a>
+                <a asp-area="Admin" asp-controller="PhieuNhaps" asp-action="Index"><span>↓</span> Nhập kho</a>
+                <a asp-area="Admin" asp-controller="PhieuXuats" asp-action="Index"><span>↑</span> Xuất kho</a>
+                <a asp-area="Admin" asp-controller="PhieuKiemKes" asp-action="Index"><span>✓</span> Kiểm kê</a>
+                <a asp-area="Admin" asp-controller="LichSuTonKhos" asp-action="Index"><span>◷</span> Lịch sử kho</a>
+                <a asp-area="Admin" asp-controller="QuetMaVachs" asp-action="Index"><span>⌁</span> Quét mã vạch</a>
+                <a href="#"><span>◫</span> Lô sản phẩm</a>
+                <a asp-area="Admin" asp-controller="NhaCungCaps" asp-action="Index"><span>⌂</span> Nhà cung cấp</a>
+
+                <p class="quan-tri-nhom">Tiếp thị</p>
+                <a href="#"><span>%</span> Mã giảm giá</a>
+                <a href="#"><span>▧</span> Banner</a>
+                <a href="#"><span>≡</span> Bài viết</a>
+
+                <p class="quan-tri-nhom">Trí tuệ nhân tạo</p>
+                <a href="#"><span>⌁</span> Dự báo tồn kho</a>
+                <a href="#"><span>◷</span> Lịch sử dự báo</a>
+
+                <p class="quan-tri-nhom">Hệ thống</p>
+                <a asp-area="Admin" asp-controller="NguoiDungs" asp-action="Index"><span>♙</span> Người dùng</a>
+                <a href="#"><span>♟</span> Nhân viên</a>
+                <a href="#"><span>⚙</span> Cấu hình</a>
+            </nav>
+        </aside>
+
+        <div class="quan-tri-noi-dung">
+            <header class="quan-tri-thanh-dau">
+                <button class="quan-tri-nut-menu" type="button" aria-label="Mở hoặc đóng menu" onclick="document.body.classList.toggle('hien-thanh-ben')">☰</button>
+                <div class="quan-tri-tieu-de">
+                    <p class="mb-0 text-muted small">Khu vực quản trị</p>
+                    <h1 class="h5 mb-0">@ViewData["Title"]</h1>
+                </div>
+                <div class="dropdown ms-auto">
+                    <button class="btn btn-light border dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        @User.Identity?.Name
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="Index">Xem website</a></li>
+                        <li><hr class="dropdown-divider" /></li>
+                        <li>
+                            <form asp-area="" asp-controller="TaiKhoan" asp-action="DangXuat" method="post">
+                                <button type="submit" class="dropdown-item">Đăng xuất</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </header>
+
+            <main class="quan-tri-trang">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

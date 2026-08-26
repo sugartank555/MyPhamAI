@@ -1,0 +1,4 @@
+using Microsoft.AspNetCore.Authorization;using Microsoft.AspNetCore.Mvc;using MyPhamAI.Interfaces;
+namespace MyPhamAI.Areas.Admin.Controllers;
+[Area("Admin"),Authorize(Roles="QuanTriVien")]public class DonHangsController:Controller
+{private readonly IDonHangQuanTriService _dichVu;public DonHangsController(IDonHangQuanTriService dichVu)=>_dichVu=dichVu;public async Task<IActionResult> Index(string? timKiem,string? trangThai){ViewBag.TimKiem=timKiem;ViewBag.TrangThai=trangThai;return View(await _dichVu.LayDanhSachAsync(timKiem,trangThai));}public async Task<IActionResult> ChiTiet(int id){var m=await _dichVu.LayAsync(id);return m is null?NotFound():View(m);}[HttpPost,ValidateAntiForgeryToken]public async Task<IActionResult> CapNhatTrangThai(int id,string trangThai){var loi=await _dichVu.CapNhatTrangThaiAsync(id,trangThai);if(loi is null)TempData["ThongBao"]="Đã cập nhật trạng thái đơn hàng.";else TempData["Loi"]=loi;return RedirectToAction(nameof(ChiTiet),new{id});}}

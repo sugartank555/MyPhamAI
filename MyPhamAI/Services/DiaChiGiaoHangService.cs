@@ -1,0 +1,9 @@
+using Microsoft.EntityFrameworkCore;using MyPhamAI.Data;using MyPhamAI.Interfaces;using MyPhamAI.Models;using MyPhamAI.ViewModels;
+namespace MyPhamAI.Services;
+public class DiaChiGiaoHangService:IDiaChiGiaoHangService
+{
+    private readonly ApplicationDbContext _duLieu;public DiaChiGiaoHangService(ApplicationDbContext duLieu)=>_duLieu=duLieu;
+    public Task<List<DiaChiGiaoHang>> LayAsync(int id)=>_duLieu.DiaChiGiaoHangs.Where(x=>x.NguoiDungId==id).OrderByDescending(x=>x.LaDiaChiMacDinh).AsNoTracking().ToListAsync();public Task<DiaChiGiaoHang?> LayTheoIdAsync(int nguoiDungId,int id)=>_duLieu.DiaChiGiaoHangs.AsNoTracking().FirstOrDefaultAsync(x=>x.Id==id&&x.NguoiDungId==nguoiDungId);
+    public async Task<string?> LuuAsync(int nguoiDungId,DiaChiGiaoHangChinhSuaViewModel d){var item=d.Id==0?new DiaChiGiaoHang{NguoiDungId=nguoiDungId}:await _duLieu.DiaChiGiaoHangs.FirstOrDefaultAsync(x=>x.Id==d.Id&&x.NguoiDungId==nguoiDungId);if(item is null)return "Không tìm thấy địa chỉ.";var chuaCoDiaChi=!await _duLieu.DiaChiGiaoHangs.AnyAsync(x=>x.NguoiDungId==nguoiDungId&&x.Id!=d.Id);if(d.LaDiaChiMacDinh||chuaCoDiaChi){foreach(var x in await _duLieu.DiaChiGiaoHangs.Where(x=>x.NguoiDungId==nguoiDungId).ToListAsync())x.LaDiaChiMacDinh=false;item.LaDiaChiMacDinh=true;}else item.LaDiaChiMacDinh=false;item.HoTenNguoiNhan=d.HoTenNguoiNhan.Trim();item.SoDienThoai=d.SoDienThoai.Trim();item.TinhThanh=d.TinhThanh.Trim();item.QuanHuyen=d.QuanHuyen.Trim();item.PhuongXa=d.PhuongXa.Trim();item.DiaChiChiTiet=d.DiaChiChiTiet.Trim();if(d.Id==0)_duLieu.DiaChiGiaoHangs.Add(item);await _duLieu.SaveChangesAsync();return null;}
+    public async Task<string?> XoaAsync(int nguoiDungId,int id){var item=await _duLieu.DiaChiGiaoHangs.FirstOrDefaultAsync(x=>x.Id==id&&x.NguoiDungId==nguoiDungId);if(item is null)return "Không tìm thấy địa chỉ.";_duLieu.DiaChiGiaoHangs.Remove(item);await _duLieu.SaveChangesAsync();return null;}
+}

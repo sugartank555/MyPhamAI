@@ -1,0 +1,9 @@
+@model IReadOnlyList<ThuongHieu>
+@{ ViewData["Title"] = "Thương hiệu"; }
+<div class="d-flex justify-content-between align-items-center mb-4"><div><h2 class="h4 mb-1">Thương hiệu mỹ phẩm</h2><p class="text-muted mb-0">Quản lý thương hiệu hiển thị trên website.</p></div><a class="btn btn-primary" asp-action="Tao">Thêm thương hiệu</a></div>
+@if (TempData["ThongBao"] is string thongBao) { <div class="alert alert-success">@thongBao</div> }
+@if (TempData["Loi"] is string loi && !string.IsNullOrEmpty(loi)) { <div class="alert alert-danger">@loi</div> }
+<div class="the-noi-dung p-0 overflow-hidden"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead class="table-light"><tr><th class="ps-3">Thương hiệu</th><th>Quốc gia</th><th>Đường dẫn</th><th>Trạng thái</th><th class="text-end pe-3">Thao tác</th></tr></thead><tbody>
+@if (!Model.Any()) { <tr><td colspan="5" class="text-center text-muted py-5">Chưa có thương hiệu nào.</td></tr> }
+@foreach (var item in Model) { <tr><td class="ps-3"><strong>@item.TenThuongHieu</strong><div class="small text-muted">@item.MoTa</div></td><td>@item.QuocGia</td><td><code>@item.DuongDan</code></td><td><form asp-action="DoiHienThi" method="post"><input type="hidden" name="id" value="@item.Id" /><button class="btn btn-sm @(item.HienThi ? "btn-success" : "btn-outline-secondary")">@(item.HienThi ? "Đang hiện" : "Đang ẩn")</button></form></td><td class="text-end pe-3"><a class="btn btn-sm btn-outline-primary" asp-action="Sua" asp-route-id="@item.Id">Sửa</a> <form class="d-inline" asp-action="Xoa" method="post"><input type="hidden" name="id" value="@item.Id" /><button class="btn btn-sm btn-outline-danger" onclick="return confirm('Xóa mềm thương hiệu này?')">Xóa</button></form></td></tr> }
+</tbody></table></div></div>

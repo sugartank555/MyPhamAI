@@ -1,0 +1,9 @@
+using Microsoft.EntityFrameworkCore;using MyPhamAI.Data;using MyPhamAI.Interfaces;using MyPhamAI.Models;using MyPhamAI.ViewModels;
+namespace MyPhamAI.Services;
+public class SanPhamYeuThichService:ISanPhamYeuThichService
+{
+    private readonly ApplicationDbContext _duLieu;public SanPhamYeuThichService(ApplicationDbContext duLieu)=>_duLieu=duLieu;
+    public Task<List<SanPhamDanhSachViewModel>> LayAsync(int nguoiDungId)=>_duLieu.SanPhamYeuThichs.Where(x=>x.NguoiDungId==nguoiDungId&&!x.SanPham.DaXoa&&x.SanPham.TrangThai=="DangBan").Include(x=>x.SanPham).ThenInclude(x=>x.ThuongHieu).Include(x=>x.SanPham).ThenInclude(x=>x.DanhMuc).Include(x=>x.SanPham).ThenInclude(x=>x.HinhAnhSanPhams).Select(x=>new SanPhamDanhSachViewModel{Id=x.SanPhamId,TenSanPham=x.SanPham.TenSanPham,DuongDan=x.SanPham.DuongDan,TenThuongHieu=x.SanPham.ThuongHieu.TenThuongHieu,TenDanhMuc=x.SanPham.DanhMuc.TenDanhMuc,GiaBan=x.SanPham.GiaBan,GiaKhuyenMai=x.SanPham.GiaKhuyenMai,AnhChinh=x.SanPham.HinhAnhSanPhams.OrderByDescending(a=>a.LaAnhChinh).ThenBy(a=>a.ThuTu).Select(a=>a.DuongDan).FirstOrDefault()}).AsNoTracking().ToListAsync();
+    public async Task<string?> ThemAsync(int nguoiDungId,int sanPhamId){if(!await _duLieu.SanPhams.AnyAsync(x=>x.Id==sanPhamId&&!x.DaXoa&&x.TrangThai=="DangBan"))return "Sản phẩm không còn được bán.";if(await _duLieu.SanPhamYeuThichs.AnyAsync(x=>x.NguoiDungId==nguoiDungId&&x.SanPhamId==sanPhamId))return "Sản phẩm đã có trong danh sách yêu thích.";_duLieu.SanPhamYeuThichs.Add(new SanPhamYeuThich{NguoiDungId=nguoiDungId,SanPhamId=sanPhamId,NgayTao=DateTime.UtcNow});await _duLieu.SaveChangesAsync();return null;}
+    public async Task<string?> XoaAsync(int nguoiDungId,int sanPhamId){var x=await _duLieu.SanPhamYeuThichs.FirstOrDefaultAsync(x=>x.NguoiDungId==nguoiDungId&&x.SanPhamId==sanPhamId);if(x is null)return "Không tìm thấy sản phẩm yêu thích.";_duLieu.SanPhamYeuThichs.Remove(x);await _duLieu.SaveChangesAsync();return null;}
+}

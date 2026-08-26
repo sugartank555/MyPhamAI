@@ -1,0 +1,38 @@
+:root {
+    --quan-tri-navy: #2b2546;
+    --quan-tri-hong: #e8809a;
+    --quan-tri-nen: #f7f6fb;
+}
+
+.quan-tri-body { background: var(--quan-tri-nen); color: #2e2b3a; }
+.quan-tri-khung { min-height: 100vh; display: flex; }
+.quan-tri-thanh-ben { background: var(--quan-tri-navy); color: #fff; width: 264px; flex: 0 0 264px; min-height: 100vh; padding: 1.25rem .85rem; }
+.quan-tri-thuong-hieu { padding: .4rem .75rem 1.5rem; }
+.quan-tri-thuong-hieu a { color: #fff; text-decoration: none; font-size: 1.35rem; font-weight: 700; letter-spacing: -.03em; display: block; }
+.quan-tri-thuong-hieu span { color: #c6c0dc; font-size: .63rem; font-weight: 700; letter-spacing: .12em; }
+.quan-tri-dieu-huong { overflow-y: auto; max-height: calc(100vh - 100px); }
+.quan-tri-dieu-huong a { align-items: center; border-radius: .55rem; color: #dedbed; display: flex; font-size: .9rem; gap: .75rem; margin: .12rem 0; padding: .62rem .75rem; text-decoration: none; }
+.quan-tri-dieu-huong a:hover, .quan-tri-dieu-huong a.dang-chon { background: #4b426d; color: #fff; }
+.quan-tri-dieu-huong a span { display: inline-block; font-weight: 700; text-align: center; width: 1rem; }
+.quan-tri-nhom { color: #9f98ba; font-size: .68rem; font-weight: 700; letter-spacing: .09em; margin: 1.25rem .75rem .35rem; text-transform: uppercase; }
+.quan-tri-noi-dung { flex: 1; min-width: 0; }
+.quan-tri-thanh-dau { background: #fff; border-bottom: 1px solid #ebe9f2; display: flex; align-items: center; gap: 1rem; min-height: 72px; padding: .75rem 2rem; }
+.quan-tri-nut-menu { background: transparent; border: 0; color: var(--quan-tri-navy); display: none; font-size: 1.35rem; }
+.quan-tri-trang { margin: 0 auto; max-width: 1440px; padding: 2rem; }
+.the-thong-ke, .the-noi-dung { background: #fff; border: 1px solid #ebe9f2; border-radius: .9rem; box-shadow: 0 .2rem .8rem rgba(42, 34, 76, .035); }
+.the-thong-ke { align-items: center; display: flex; gap: 1rem; padding: 1.2rem; }
+.the-thong-ke p { color: #777185; font-size: .83rem; margin: 0 0 .2rem; }
+.the-thong-ke strong { font-size: 1.45rem; }
+.the-thong-ke-bieu-tuong { align-items: center; border-radius: .75rem; display: inline-flex; font-size: 1.25rem; height: 44px; justify-content: center; width: 44px; }
+.mau-hong { background: #fce8ee; color: #ca4d73; }.mau-tim { background: #eeeaff; color: #6951bf; }.mau-xanh { background: #e5f6f1; color: #248c76; }.mau-vang { background: #fff4da; color: #bf841a; }
+.the-noi-dung { padding: 1.35rem; }
+.khung-bieu-do, .trang-thai-rong { align-items: center; background: #faf9fd; border: 1px dashed #dcd7ea; border-radius: .65rem; color: #827b91; display: flex; font-size: .9rem; justify-content: center; min-height: 225px; padding: 1rem; text-align: center; }
+.trang-thai-rong { min-height: 160px; }
+
+@media (max-width: 991.98px) {
+    .quan-tri-thanh-ben { box-shadow: .5rem 0 2rem rgba(0,0,0,.18); left: -264px; position: fixed; top: 0; transition: left .2s ease; z-index: 1030; }
+    .hien-thanh-ben .quan-tri-thanh-ben { left: 0; }
+    .quan-tri-nut-menu { display: inline-block; }
+}
+
+@media (max-width: 575.98px) { .quan-tri-thanh-dau, .quan-tri-trang { padding-left: 1rem; padding-right: 1rem; } }

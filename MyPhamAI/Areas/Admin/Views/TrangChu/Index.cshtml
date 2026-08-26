@@ -1,0 +1,56 @@
+@{
+    ViewData["Title"] = "Tổng quan";
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+    <div>
+        <p class="text-muted mb-1">Chào mừng trở lại, @User.Identity?.Name.</p>
+        <h2 class="h4 mb-0">Bảng điều khiển</h2>
+    </div>
+    <span class="badge text-bg-light border px-3 py-2">Dữ liệu sẽ cập nhật theo thời gian thực</span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3">
+        <article class="the-thong-ke">
+            <span class="the-thong-ke-bieu-tuong mau-hong">□</span>
+            <div><p>Đơn hàng hôm nay</p><strong>--</strong></div>
+        </article>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <article class="the-thong-ke">
+            <span class="the-thong-ke-bieu-tuong mau-tim">₫</span>
+            <div><p>Doanh thu hôm nay</p><strong>--</strong></div>
+        </article>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <article class="the-thong-ke">
+            <span class="the-thong-ke-bieu-tuong mau-xanh">▣</span>
+            <div><p>Sản phẩm sắp hết</p><strong>--</strong></div>
+        </article>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <article class="the-thong-ke">
+            <span class="the-thong-ke-bieu-tuong mau-vang">★</span>
+            <div><p>Đánh giá chờ duyệt</p><strong>--</strong></div>
+        </article>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <section class="the-noi-dung h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="h6 mb-0">Doanh thu 7 ngày gần nhất</h3>
+                <span class="text-muted small">Chưa có dữ liệu</span>
+            </div>
+            <div class="khung-bieu-do">Biểu đồ sẽ hiển thị sau khi có đơn hàng.</div>
+        </section>
+    </div>
+    <div class="col-lg-5">
+        <section class="the-noi-dung h-100">
+            <h3 class="h6 mb-3">Việc cần xử lý</h3>
+            <div class="trang-thai-rong">Chưa có công việc cần xử lý.</div>
+        </section>
+    </div>
+</div>

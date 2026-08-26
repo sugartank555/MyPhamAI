@@ -1,0 +1,3 @@
+using Microsoft.EntityFrameworkCore;using MyPhamAI.Data;using MyPhamAI.Interfaces;using MyPhamAI.ViewModels;
+namespace MyPhamAI.Services;
+public class DonHangCuaToiService:IDonHangCuaToiService{private readonly ApplicationDbContext _duLieu;public DonHangCuaToiService(ApplicationDbContext duLieu)=>_duLieu=duLieu;public Task<List<DonHangCuaToiViewModel>> LayAsync(int nguoiDungId)=>_duLieu.DonHangs.Where(x=>x.NguoiDungId==nguoiDungId).OrderByDescending(x=>x.NgayTao).Select(x=>new DonHangCuaToiViewModel{Id=x.Id,MaDonHang=x.MaDonHang,NgayTao=x.NgayTao,TongTien=x.TongTien,TrangThaiDonHang=x.TrangThaiDonHang,TrangThaiThanhToan=x.TrangThaiThanhToan,TongSoLuong=x.ChiTietDonHangs.Sum(c=>c.SoLuong)}).AsNoTracking().ToListAsync();}

@@ -1,0 +1,3 @@
+namespace MyPhamAI.ViewModels;
+public class DonHangQuanTriViewModel{public int Id{get;set;}public string MaDonHang{get;set;}=string.Empty;public string KhachHang{get;set;}=string.Empty;public string SoDienThoai{get;set;}=string.Empty;public decimal TongTien{get;set;}public string TrangThaiDonHang{get;set;}=string.Empty;public string TrangThaiThanhToan{get;set;}=string.Empty;public DateTime NgayTao{get;set;}public List<ChiTietDonHangQuanTriViewModel> ChiTiets{get;set;}=[];public string DiaChiGiaoHang{get;set;}=string.Empty;public string? GhiChu{get;set;}}
+public class ChiTietDonHangQuanTriViewModel{public string TenSanPham{get;set;}=string.Empty;public int SoLuong{get;set;}public decimal DonGia{get;set;}public decimal ThanhTien{get;set;}}

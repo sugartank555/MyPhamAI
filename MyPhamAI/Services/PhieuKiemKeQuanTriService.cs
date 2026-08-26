@@ -1,0 +1,12 @@
+using System.Data;using Microsoft.EntityFrameworkCore;using MyPhamAI.Data;using MyPhamAI.Interfaces;using MyPhamAI.Models;using MyPhamAI.ViewModels;
+namespace MyPhamAI.Services;
+public class PhieuKiemKeQuanTriService:IPhieuKiemKeQuanTriService
+{
+    private readonly ApplicationDbContext _duLieu;public PhieuKiemKeQuanTriService(ApplicationDbContext duLieu)=>_duLieu=duLieu;
+    public Task<List<PhieuKiemKe>> LayDanhSachAsync()=>_duLieu.PhieuKiemKes.Include(x=>x.Kho).Include(x=>x.NhanVien).Include(x=>x.ChiTietKiemKes).OrderByDescending(x=>x.NgayTao).AsNoTracking().ToListAsync();
+    public async Task<List<LuaChonTonKhoViewModel>> LayLuaChonTonKhoAsync()=>await _duLieu.TonKhos.Include(x=>x.Kho).Include(x=>x.LoSanPham).ThenInclude(x=>x.SanPham).Where(x=>x.Kho.DangHoatDong).OrderBy(x=>x.Kho.TenKho).ThenBy(x=>x.LoSanPham.SanPham.TenSanPham).Select(x=>new LuaChonTonKhoViewModel{Id=x.Id,HienThi=$"{x.Kho.TenKho} | {x.LoSanPham.SanPham.TenSanPham} | Lô {x.LoSanPham.SoLo} | Tồn: {x.SoLuong}"}).AsNoTracking().ToListAsync();
+    public async Task<string?> TaoAsync(PhieuKiemKeTaoViewModel d,int nguoiThucHienId)
+    {
+        await using var giaoDich=await _duLieu.Database.BeginTransactionAsync(IsolationLevel.Serializable);var ton=await _duLieu.TonKhos.Include(x=>x.LoSanPham).FirstOrDefaultAsync(x=>x.Id==d.TonKhoId);if(ton is null)return "Không tìm thấy dòng tồn kho.";var truoc=ton.SoLuong;var chenhlech=d.SoLuongThucTe-truoc;var ma=$"KK{DateTime.UtcNow:yyyyMMddHHmmssfff}";var phieu=new PhieuKiemKe{MaPhieuKiemKe=ma,KhoId=ton.KhoId,NhanVienId=nguoiThucHienId,TrangThai="DaXacNhan",GhiChu=d.GhiChu?.Trim(),NgayTao=DateTime.UtcNow,NgayXacNhan=DateTime.UtcNow};_duLieu.PhieuKiemKes.Add(phieu);await _duLieu.SaveChangesAsync();ton.SoLuong=d.SoLuongThucTe;ton.NgayCapNhat=DateTime.UtcNow;_duLieu.ChiTietKiemKes.Add(new ChiTietKiemKe{PhieuKiemKeId=phieu.Id,SanPhamId=ton.LoSanPham.SanPhamId,LoSanPhamId=ton.LoSanPhamId,SoLuongHeThong=truoc,SoLuongThucTe=d.SoLuongThucTe,ChenhLech=chenhlech});_duLieu.LichSuTonKhos.Add(new LichSuTonKho{KhoId=ton.KhoId,SanPhamId=ton.LoSanPham.SanPhamId,LoSanPhamId=ton.LoSanPhamId,LoaiGiaoDich="KiemKe",SoLuongTruoc=truoc,SoLuongThayDoi=chenhlech,SoLuongSau=d.SoLuongThucTe,LoaiChungTu="PhieuKiemKe",MaChungTu=ma,NhanVienId=nguoiThucHienId,GhiChu=d.GhiChu?.Trim(),NgayTao=DateTime.UtcNow});await _duLieu.SaveChangesAsync();await giaoDich.CommitAsync();return null;
+    }
+}
