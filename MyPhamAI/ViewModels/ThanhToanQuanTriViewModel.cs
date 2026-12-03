@@ -1,0 +1,2 @@
+namespace MyPhamAI.ViewModels;
+public class ThanhToanQuanTriViewModel{public int Id{get;set;}public string MaDonHang{get;set;}=string.Empty;public string KhachHang{get;set;}=string.Empty;public string NhaCungCap{get;set;}=string.Empty;public string? PhuongThuc{get;set;}public decimal SoTien{get;set;}public string TrangThai{get;set;}=string.Empty;public DateTime NgayTao{get;set;}public DateTime? NgayThanhToan{get;set;}}

@@ -1,4 +1,133 @@
 @model SanPham
-@{ViewData["Title"]=Model.TenSanPham;var anhChinh=Model.HinhAnhSanPhams.OrderByDescending(x=>x.LaAnhChinh).ThenBy(x=>x.ThuTu).FirstOrDefault();}
-<form asp-controller="GioHang" asp-action="Them" method="post" class="d-flex justify-content-end gap-2 mb-2"><input type="hidden" name="sanPhamId" value="@Model.Id"/><input type="hidden" name="returnUrl" value="@Context.Request.Path"/><input class="form-control" style="max-width:100px" type="number" name="soLuong" value="1" min="1"/><button class="btn btn-primary">Thêm vào giỏ</button></form>
-<div class="mb-4"><a asp-action="Index" class="text-decoration-none">← Tất cả sản phẩm</a></div><div class="row g-5"><div class="col-md-6"><div class="bg-light ratio ratio-1x1 rounded overflow-hidden">@if(anhChinh is not null){<img src="@anhChinh.DuongDan" class="object-fit-cover" alt="@Model.TenSanPham"/>}else{<span class="d-flex align-items-center justify-content-center text-muted">Chưa có ảnh sản phẩm</span>}</div></div><div class="col-md-6"><p class="text-uppercase small text-muted mb-1">@Model.ThuongHieu.TenThuongHieu · @Model.DanhMuc.TenDanhMuc</p><h1 class="h2">@Model.TenSanPham</h1><p class="text-muted">@Model.MoTaNgan</p><div class="h4 mb-4">@if(Model.GiaKhuyenMai is not null){<span class="text-danger">@Model.GiaKhuyenMai?.ToString("N0") đ</span><del class="h6 text-muted ms-2">@Model.GiaBan.ToString("N0") đ</del>}else{<span>@Model.GiaBan.ToString("N0") đ</span>}</div><dl class="row small"><dt class="col-4">Dung tích</dt><dd class="col-8">@Model.DungTich @Model.DonVi</dd><dt class="col-4">Xuất xứ</dt><dd class="col-8">@Model.XuatXu</dd><dt class="col-4">Loại da</dt><dd class="col-8">@string.Join(", ",Model.SanPhamLoaiDas.Select(x=>x.LoaiDa.TenLoaiDa))</dd><dt class="col-4">Công dụng</dt><dd class="col-8">@string.Join(", ",Model.SanPhamCongDungs.Select(x=>x.CongDung.TenCongDung))</dd></dl></div></div><hr class="my-5"/><div class="row"><div class="col-lg-8"><h2 class="h5">Mô tả sản phẩm</h2><p style="white-space:pre-line">@Model.MoTaChiTiet</p><h2 class="h5 mt-4">Thành phần</h2><p style="white-space:pre-line">@Model.ThanhPhan</p><h2 class="h5 mt-4">Hướng dẫn sử dụng</h2><p style="white-space:pre-line">@Model.HuongDanSuDung</p></div></div>
+@{
+    ViewData["Title"] = Model.TenSanPham; ViewData["FullBleed"] = true; ViewData["BodyClass"] = "product-detail-page";
+    var images = Model.HinhAnhSanPhams.OrderByDescending(x => x.LaAnhChinh).ThenBy(x => x.ThuTu).ToList();
+    var anhChinh = images.FirstOrDefault();
+}
+@if (TempData["ThongBao"] is string t) { <div class="detail-notice">@t</div> }
+@if (TempData["Loi"] is string l) { <div class="detail-notice detail-notice--error">@l</div> }
+
+<section class="product-landing">
+    <div class="product-gallery">
+        <a class="back-shop" asp-action="Index">← Tuyển chọn chăm sóc da</a>
+        @if (anhChinh is not null)
+        {
+            <div class="detail-editorial-image" data-product-gallery tabindex="0"
+                 aria-label="Bộ sưu tập ảnh @Model.TenSanPham">
+                <img src="@anhChinh.DuongDan" alt="@Model.TenSanPham - ảnh 1"
+                     data-gallery-main fetchpriority="high" decoding="async" />
+                @if (images.Count > 1)
+                {
+                    <button class="gallery-arrow gallery-arrow--prev" type="button"
+                            data-gallery-prev aria-label="Xem ảnh trước">←</button>
+                    <button class="gallery-arrow gallery-arrow--next" type="button"
+                            data-gallery-next aria-label="Xem ảnh tiếp theo">→</button>
+                }
+            </div>
+            <div class="product-gallery-footer">
+                @if (images.Count > 1)
+                {
+                    <div class="product-gallery-thumbnails" role="list" aria-label="Chọn ảnh sản phẩm">
+                        @foreach (var item in images.Select((anh, viTri) => new { Anh = anh, ViTri = viTri }))
+                        {
+                            <button type="button" role="listitem"
+                                    class="product-gallery-thumbnail @(item.ViTri == 0 ? "is-active" : null)"
+                                    data-gallery-thumbnail data-index="@item.ViTri"
+                                    data-src="@item.Anh.DuongDan"
+                                    data-alt="@Model.TenSanPham - ảnh @(item.ViTri + 1)"
+                                    aria-label="Xem ảnh @(item.ViTri + 1)"
+                                    aria-pressed="@(item.ViTri == 0 ? "true" : "false")">
+                                <img src="@item.Anh.DuongDan" alt="" loading="lazy" decoding="async" />
+                            </button>
+                        }
+                    </div>
+                }
+                <span class="gallery-count" aria-live="polite">
+                    Ảnh <b data-gallery-current>01</b> / @images.Count.ToString("00")
+                </span>
+            </div>
+        }
+        else
+        {
+            <div class="detail-editorial-image"><span class="product-no-image" aria-label="Sản phẩm chưa có ảnh"><i>◇</i><small>Chưa có ảnh sản phẩm</small></span></div>
+        }
+    </div>
+    <div class="product-summary">
+        <span class="detail-kicker">@Model.ThuongHieu.TenThuongHieu / @Model.DanhMuc.TenDanhMuc</span>
+        <h1>@Model.TenSanPham</h1>
+        <div class="detail-price-line"><strong>@((Model.GiaKhuyenMai ?? Model.GiaBan).ToString("N0"))đ</strong>@if (Model.GiaKhuyenMai is not null) { <del>@Model.GiaBan.ToString("N0")đ</del> }<span>@Model.DungTich @Model.DonVi</span></div>
+        <p class="detail-lead">@(string.IsNullOrWhiteSpace(Model.MoTaNgan) ? "Dưỡng ẩm. Phục hồi. Bảo vệ. Một công thức nhẹ nhàng dành cho nghi thức mỗi ngày." : Model.MoTaNgan)</p>
+        <div class="detail-types"><span>Dành cho</span><p>@(Model.SanPhamLoaiDas.Any() ? string.Join(" · ", Model.SanPhamLoaiDas.Select(x => x.LoaiDa.TenLoaiDa)) : "Mọi chu trình chăm da")</p></div>
+        <div class="detail-actions"><form asp-controller="GioHang" asp-action="Them" method="post"><input type="hidden" name="sanPhamId" value="@Model.Id" /><input type="hidden" name="returnUrl" value="@Context.Request.Path" /><label for="quantity">SL</label><input id="quantity" type="number" name="soLuong" value="1" min="1" /><button class="editorial-button editorial-button--dark"><span>Thêm vào giỏ</span><b>→</b></button></form><form asp-controller="SanPhamYeuThich" asp-action="Them" method="post"><input type="hidden" name="sanPhamId" value="@Model.Id" /><input type="hidden" name="returnUrl" value="@Context.Request.Path" /><button class="wishlist-button" aria-label="Thêm @Model.TenSanPham vào yêu thích">♡</button></form></div>
+        <p class="shipping-note">Miễn phí giao hàng từ 500.000đ · Thanh toán an toàn</p>
+    </div>
+</section>
+
+<section class="product-story"><div class="product-story-title"><span>01 / Công thức</span><h2>Ít nhiễu loạn.<br /><em>Nhiều chủ đích.</em></h2></div><div class="product-story-copy"><p style="white-space:pre-line">@(string.IsNullOrWhiteSpace(Model.MoTaChiTiet) ? "Một công thức được cân nhắc cho làn da cần độ ẩm, sự thoải mái và một hàng rào bảo vệ khoẻ hơn. Kết cấu dễ chịu để sử dụng mỗi ngày, sáng và tối." : Model.MoTaChiTiet)</p></div></section>
+
+<section class="product-accordions">
+    <details open><summary><span>01</span>Công dụng <i>+</i></summary><div>@(Model.SanPhamCongDungs.Any() ? string.Join(" · ", Model.SanPhamCongDungs.Select(x => x.CongDung.TenCongDung)) : "Dưỡng ẩm, làm dịu và hỗ trợ hàng rào bảo vệ da.")</div></details>
+    <details><summary><span>02</span>Thành phần <i>+</i></summary><div style="white-space:pre-line">@(string.IsNullOrWhiteSpace(Model.ThanhPhan) ? "Danh sách thành phần đang được cập nhật." : Model.ThanhPhan)</div></details>
+    <details><summary><span>03</span>Cách sử dụng <i>+</i></summary><div style="white-space:pre-line">@(string.IsNullOrWhiteSpace(Model.HuongDanSuDung) ? "Thoa lên da sạch và nhẹ nhàng vỗ để sản phẩm thẩm thấu. Sử dụng sáng và tối." : Model.HuongDanSuDung)</div></details>
+    <details><summary><span>04</span>Đối tượng phù hợp <i>+</i></summary><div>@(Model.SanPhamLoaiDas.Any() ? string.Join(", ", Model.SanPhamLoaiDas.Select(x => x.LoaiDa.TenLoaiDa)) : "Phù hợp cho mọi loại da.")</div></details>
+</section>
+
+<section class="detail-reviews"><div><span>Ghi chú từ cộng đồng</span><h2>Làn da của bạn<br /><em>sẽ lên tiếng.</em></h2></div><div>@if (User.Identity?.IsAuthenticated == true) { <form asp-controller="DanhGia" asp-action="Tao" method="post" class="review-form"><input type="hidden" name="sanPhamId" value="@Model.Id" /><input type="hidden" name="returnUrl" value="@Context.Request.Path" /><select name="soSao" aria-label="Số sao"><option value="5">5 / 5</option><option value="4">4 / 5</option><option value="3">3 / 5</option><option value="2">2 / 5</option><option value="1">1 / 5</option></select><textarea name="noiDung" placeholder="Chia sẻ cảm nhận của bạn"></textarea><button class="text-link">Gửi đánh giá <span>→</span></button></form> }@foreach (var review in Model.DanhGias.OrderByDescending(x => x.NgayTao)) { <article class="detail-review"><div><strong>@(review.NguoiDung.HoTen ?? review.NguoiDung.TenDangNhap)</strong><span>@(new string('★', review.SoSao))</span></div><p>@review.NoiDung</p></article> }@if (!Model.DanhGias.Any()) { <p class="no-review">Chưa có đánh giá. Hãy là người đầu tiên chia sẻ trải nghiệm.</p> }</div></section>
+
+@section Scripts {
+    <script>
+        (() => {
+            const gallery = document.querySelector('[data-product-gallery]');
+            const mainImage = gallery?.querySelector('[data-gallery-main]');
+            const thumbnails = [...document.querySelectorAll('[data-gallery-thumbnail]')];
+            const current = document.querySelector('[data-gallery-current]');
+            if (!gallery || !mainImage || thumbnails.length < 2) return;
+
+            let activeIndex = 0;
+            let touchStartX = null;
+
+            function showImage(nextIndex) {
+                activeIndex = (nextIndex + thumbnails.length) % thumbnails.length;
+                const thumbnail = thumbnails[activeIndex];
+
+                mainImage.classList.add('is-changing');
+                window.setTimeout(() => {
+                    mainImage.src = thumbnail.dataset.src;
+                    mainImage.alt = thumbnail.dataset.alt;
+                    mainImage.classList.remove('is-changing');
+                }, 120);
+
+                thumbnails.forEach((item, index) => {
+                    const active = index === activeIndex;
+                    item.classList.toggle('is-active', active);
+                    item.setAttribute('aria-pressed', String(active));
+                });
+                thumbnail.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                current.textContent = String(activeIndex + 1).padStart(2, '0');
+
+                const preloadIndex = (activeIndex + 1) % thumbnails.length;
+                const preload = new Image();
+                preload.src = thumbnails[preloadIndex].dataset.src;
+            }
+
+            thumbnails.forEach(item => item.addEventListener('click', () =>
+                showImage(Number(item.dataset.index))));
+            gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => showImage(activeIndex - 1));
+            gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => showImage(activeIndex + 1));
+            gallery.addEventListener('keydown', event => {
+                if (event.key === 'ArrowLeft') { event.preventDefault(); showImage(activeIndex - 1); }
+                if (event.key === 'ArrowRight') { event.preventDefault(); showImage(activeIndex + 1); }
+            });
+            gallery.addEventListener('touchstart', event => {
+                touchStartX = event.changedTouches[0]?.clientX ?? null;
+            }, { passive: true });
+            gallery.addEventListener('touchend', event => {
+                if (touchStartX === null) return;
+                const distance = (event.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+                touchStartX = null;
+                if (Math.abs(distance) < 45) return;
+                showImage(activeIndex + (distance < 0 ? 1 : -1));
+            }, { passive: true });
+        })();
+    </script>
+}

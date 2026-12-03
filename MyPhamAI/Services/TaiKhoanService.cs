@@ -57,4 +57,23 @@ public class TaiKhoanService : ITaiKhoanService
 
         return (true, null);
     }
+
+    public Task<HoSoCaNhanViewModel?> LayHoSoAsync(int nguoiDungId) => _duLieu.NguoiDungs.Where(x => x.Id == nguoiDungId).Select(x => new HoSoCaNhanViewModel { TenDangNhap=x.TenDangNhap, Email=x.Email, HoTen=x.HoTen??string.Empty, SoDienThoai=x.SoDienThoai??string.Empty }).AsNoTracking().FirstOrDefaultAsync();
+
+    public async Task<string?> CapNhatHoSoAsync(int nguoiDungId, HoSoCaNhanViewModel duLieu)
+    {
+        var nguoiDung = await _duLieu.NguoiDungs.FindAsync(nguoiDungId);
+        if (nguoiDung is null) return "Không tìm thấy tài khoản.";
+        nguoiDung.HoTen = duLieu.HoTen.Trim(); nguoiDung.SoDienThoai = duLieu.SoDienThoai.Trim(); nguoiDung.NgayCapNhat = DateTime.UtcNow;
+        await _duLieu.SaveChangesAsync(); return null;
+    }
+
+    public async Task<string?> DoiMatKhauAsync(int nguoiDungId, DoiMatKhauViewModel duLieu)
+    {
+        var nguoiDung = await _duLieu.NguoiDungs.FindAsync(nguoiDungId);
+        if (nguoiDung is null) return "Không tìm thấy tài khoản.";
+        if (_maHoaMatKhau.VerifyHashedPassword(nguoiDung, nguoiDung.MatKhauMaHoa, duLieu.MatKhauHienTai) == PasswordVerificationResult.Failed) return "Mật khẩu hiện tại không đúng.";
+        nguoiDung.MatKhauMaHoa = _maHoaMatKhau.HashPassword(nguoiDung, duLieu.MatKhauMoi); nguoiDung.NgayCapNhat = DateTime.UtcNow;
+        await _duLieu.SaveChangesAsync(); return null;
+    }
 }

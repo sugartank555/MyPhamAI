@@ -1,8 +1,155 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@model TrangChuViewModel
+@{
+    ViewData["Title"] = "Chăm da dành riêng cho bạn";
+    ViewData["FullBleed"] = true;
+    ViewData["BodyClass"] = "home-page";
+}
+@section Styles { <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" /> }
+
+@if (Model.Banners.Any())
+{
+    <section class="home-banners" data-home-banners aria-label="Chương trình nổi bật">
+        <div class="home-banners__track">
+            @foreach (var item in Model.Banners.Select((banner, viTri) => new { Banner = banner, ViTri = viTri }))
+            {
+                <article class="home-banner @(item.ViTri == 0 ? "is-active" : null)" data-home-banner aria-hidden="@(item.ViTri == 0 ? "false" : "true")">
+                    <img src="@item.Banner.HinhAnh" alt="" width="1920" height="900" fetchpriority="@(item.ViTri == 0 ? "high" : "auto")" />
+                    <div class="home-banner__shade" aria-hidden="true"></div>
+                    <div class="home-banner__content">
+                        <span>Chương trình nổi bật · @((item.ViTri + 1).ToString("00"))</span>
+                        <h2>@item.Banner.TieuDe</h2>
+                        @if (!string.IsNullOrWhiteSpace(item.Banner.DuongDanLienKet))
+                        {
+                            <a class="editorial-button editorial-button--light" href="@item.Banner.DuongDanLienKet"><span>Khám phá ngay</span><b>↗</b></a>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+        @if (Model.Banners.Count > 1)
+        {
+            <div class="home-banners__controls" aria-label="Điều khiển banner">
+                <button type="button" data-banner-prev aria-label="Banner trước">←</button>
+                <span><b data-banner-current>01</b> / @Model.Banners.Count.ToString("00")</span>
+                <button type="button" data-banner-next aria-label="Banner tiếp theo">→</button>
+            </div>
+        }
+    </section>
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="lux-hero" aria-labelledby="hero-title">
+    <div class="hero-grain" aria-hidden="true"></div><div class="hero-index">01 / 08</div><p class="hero-kicker reveal-up">Bộ sưu tập chăm da mới · 2026</p>
+    <h1 id="hero-title" class="hero-title"><span class="reveal-line"><span>Vẻ đẹp</span></span><span class="reveal-line hero-title-indent"><span>được là</span></span><span class="reveal-line"><span>chính <span>bạn.</span></span></span></h1>
+    <div class="hero-product-wrap" data-parallax="-10" data-cursor="XEM"><span class="hero-halo" aria-hidden="true"></span><img class="hero-product" src="~/images/editorial/hero-products.png" alt="Bộ serum và kem dưỡng MyPhamAI" width="1024" height="1536" fetchpriority="high" /><span class="hero-product-label">01 — Bộ đôi phục hồi<br />Dưỡng ẩm mỗi ngày</span></div>
+    <div class="hero-bottom reveal-fade"><p>Những công thức tinh gọn<br />cho nghi thức chăm da mỗi ngày.</p><a class="circle-link" asp-controller="SanPham" asp-action="Index"><span>Mua ngay</span><i>↗</i></a></div><div class="hero-scroll" aria-hidden="true"><span></span>Cuộn để khám phá</div>
+</section>
+
+<section class="philosophy section-pad" id="philosophy"><div class="section-number">01 / Triết lý của chúng tôi</div><div class="philosophy-grid"><h2 class="display-heading" data-split-lines>Chăm da xoay quanh<br /><span>làn da của bạn,</span><br />không phải xu hướng.</h2><div class="philosophy-copy reveal-block"><p>Chúng tôi tin rằng chăm da tốt bắt đầu từ việc lắng nghe. Mỗi công thức, mỗi sản phẩm và mỗi chu trình đều được chọn lọc để đi cùng nhịp sống thật của bạn.</p><a class="text-link" asp-controller="TuVanDa" asp-action="Index">Khám phá phương pháp <span>→</span></a><div class="philosophy-stamp" aria-hidden="true"><span>Công thức đầy chủ đích · 2026 · </span><b>MP</b></div></div></div></section>
+
+<section class="category-section section-pad" id="categories"><div class="section-heading-row"><div><span class="section-number">02 / Mua theo danh mục</span><h2 class="display-heading">Thiết yếu<br /><span>mỗi ngày.</span></h2></div><p>Dễ kết hợp. Dễ yêu thích.<br />Dành cho mọi nghi thức chăm da.</p></div><div class="category-grid">
+@foreach (var item in Model.DanhMucs.Select((danhMuc, viTri) => new { DanhMuc = danhMuc, ViTri = viTri + 1 })) { <a class="category-card" asp-controller="SanPham" asp-action="Index" asp-route-danhMucId="@item.DanhMuc.Id" data-cursor="XEM"><span>@item.ViTri.ToString("00")</span><div class="category-arch">@if(!string.IsNullOrWhiteSpace(item.DanhMuc.HinhAnh)){<img src="@item.DanhMuc.HinhAnh" alt="@item.DanhMuc.TenDanhMuc" loading="lazy"/>}else{<i class="category-bottle"></i>}<b>@(string.IsNullOrWhiteSpace(item.DanhMuc.MoTa) ? "Chăm sóc / Thiết yếu" : item.DanhMuc.MoTa)</b></div><h3>@item.DanhMuc.TenDanhMuc</h3><small>Khám phá ↗</small></a> }
+</div></section>
+
+<section class="best-sellers section-pad"><div class="section-heading-row section-heading-row--center"><span class="section-number">03 / Tuyển chọn</span><h2 class="mega-heading">SẢN PHẨM<br /><span>BÁN CHẠY</span></h2><a class="circle-link" asp-controller="SanPham" asp-action="Index" asp-route-sapXep="noi-bat"><span>Xem tất cả</span><i>↗</i></a></div>
+@if (Model.SanPhamsNoiBat.Any()) { <div class="best-grid">@foreach (var product in Model.SanPhamsNoiBat) { <partial name="_ProductCard" model="product" /> }</div> }
+else { <div class="best-grid product-preview-grid">@foreach (var product in new[] { "Tinh chất phục hồi ẩm", "Kem dưỡng mây", "Sữa rửa mặt dịu nhẹ", "Chống nắng hằng ngày" }) { <article class="editorial-product"><a class="editorial-product__image" asp-controller="SanPham" asp-action="Index"><span class="product-placeholder"><i></i></span></a><div class="editorial-product__meta"><div><span>Thiết yếu / 30ml</span><h3>@product</h3></div><div class="product-price"><span>590.000đ</span><a asp-controller="SanPham" asp-action="Index">+</a></div></div></article> }</div> }
+</section>
+
+<section class="story-section"><div class="story-copy"><span class="section-number">04 / Dưỡng ẩm sâu</span><h2 data-split-lines>Dành cho làn da<br />đang cần<br /><span>nhiều hơn một chút.</span></h2><p>Phục hồi độ ẩm, làm dịu cảm giác khô căng và hỗ trợ hàng rào bảo vệ da — nhẹ tênh trong từng lớp.</p><ul><li><span>01</span>Axit hyaluronic</li><li><span>02</span>Phức hợp ceramide</li><li><span>03</span>Panthenol</li></ul></div><div class="story-visual" data-parallax="8"><span>Dưỡng ẩm</span><img src="~/images/editorial/hero-products.png" alt="Serum dưỡng ẩm và kem phục hồi" loading="lazy" width="1024" height="1536" /></div></section>
+
+<section class="concern-section section-pad"><div class="concern-head"><span class="section-number">05 / Chọn đúng nhu cầu</span><h2 class="display-heading">Mua theo<br /><span>vấn đề làn da.</span></h2><p>Bắt đầu từ trạng thái làn da hôm nay.</p></div><div class="concern-list">@foreach (var item in Model.CongDungs.Select((congDung, viTri) => new { CongDung = congDung, ViTri = viTri + 1 })) { <a asp-controller="SanPham" asp-action="Index" asp-route-congDungId="@item.CongDung.Id" data-cursor="XEM"><span>@item.ViTri.ToString("00")</span><strong>@item.CongDung.Ten</strong><i>↗</i></a> }@if (!Model.CongDungs.Any()) { <p class="py-4 mb-0">Chưa có công dụng nào để hiển thị.</p> }</div></section>
+
+<section class="ai-section section-pad"><div class="ai-orbit" aria-hidden="true"><span>AI</span></div><div class="ai-copy"><span class="section-number">Trí tuệ cá nhân hoá / 06</span><h2>Chưa rõ làn da<br />đang <span>cần gì?</span></h2><p>Trả lời vài câu hỏi về làn da. MyPhamAI sẽ gợi ý sản phẩm và xây chu trình sáng — tối dành riêng cho bạn.</p><a class="editorial-button" asp-controller="TuVanDa" asp-action="Index"><span>Bắt đầu phân tích</span><b>→</b></a><small>Khoảng 3 phút · Gợi ý mang tính tham khảo</small></div><div class="ai-interface" data-parallax="5"><div class="scan-label"><span>Hồ sơ làn da</span><i>Đang phân tích</i></div><div class="scan-face"><img src="~/images/editorial/skin-portrait.png" alt="Chuyên gia tư vấn chăm sóc da" loading="lazy" width="1024" height="1536" /><span class="scan-line"></span><i class="scan-point p1"></i><i class="scan-point p2"></i><i class="scan-point p3"></i></div><div class="scan-result"><span>Hàng rào da</span><b>Cần hỗ trợ</b><i>72%</i></div></div></section>
+
+<section class="ingredient-section section-pad"><div class="ingredient-title"><span class="section-number">Thư viện công thức / 07</span><h2 class="mega-heading">CHỈ MỤC<br /><span>THÀNH PHẦN</span></h2></div><div class="ingredient-list">@foreach (var item in Model.ThanhPhans.Select((thanhPhan, viTri) => new { ThanhPhan = thanhPhan, ViTri = viTri + 1 })) { <a asp-controller="SanPham" asp-action="Index" asp-route-tuKhoa="@item.ThanhPhan.TenThanhPhan" data-cursor="XEM SẢN PHẨM"><span>@item.ViTri.ToString("00")</span><h3>@item.ThanhPhan.TenThanhPhan</h3><p>@item.ThanhPhan.MoTa</p><i>↗</i></a> }@if (!Model.ThanhPhans.Any()) { <p class="py-4 mb-0">Chưa có thành phần nào để hiển thị.</p> }</div></section>
+
+<section class="ritual-section" data-horizontal-section>
+    <div class="ritual-sticky">
+        <div class="ritual-heading">
+            <span>08 / Nghi thức chăm da</span>
+            <h2>Bốn bước.<br />Một chu trình đầy cân nhắc.</h2>
+        </div>
+        <div class="ritual-track" data-horizontal-track>
+            @foreach (var step in new[]
+            {
+                (So: "01", Ten: "Làm sạch", Nhan: "Khởi đầu dịu nhẹ", MoTa: "Cuốn trôi một ngày mà không làm mất độ ẩm tự nhiên.", Anh: "step-01-cleansing.png", Alt: "Làm sạch da mặt dịu nhẹ"),
+                (So: "02", Ten: "Chăm sóc", Nhan: "Tập trung đúng nhu cầu", MoTa: "Thoa hoạt chất tại nơi làn da đang cần.", Anh: "step-02-treatment.png", Alt: "Thoa tinh chất chăm sóc da"),
+                (So: "03", Ten: "Dưỡng ẩm", Nhan: "Trở về trạng thái êm dịu", MoTa: "Bổ sung nước và hỗ trợ hàng rào bảo vệ da.", Anh: "step-03-moisturizing.png", Alt: "Thoa kem dưỡng ẩm lên da"),
+                (So: "04", Ten: "Bảo vệ", Nhan: "Sẵn sàng đón ngày mới", MoTa: "Hoàn tất mỗi buổi sáng với kem chống nắng phổ rộng.", Anh: "step-04-protection.png", Alt: "Thoa kem chống nắng bảo vệ da")
+            })
+            {
+                <article class="ritual-card">
+                    <span>@step.So</span>
+                    <div class="ritual-shape">
+                        <img src="~/images/editorial/ritual/@step.Anh" alt="@step.Alt"
+                             width="1254" height="1254" loading="lazy" decoding="async" />
+                    </div>
+                    <p>@step.Nhan</p>
+                    <h3>@step.Ten</h3>
+                    <small>@step.MoTa</small>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="campaign-section" data-cursor="KHÁM PHÁ"><img src="~/images/editorial/barrier-campaign.png" alt="Bộ sưu tập phục hồi hàng rào da" loading="lazy" width="1536" height="1024" /><div class="campaign-copy"><span>Bộ sưu tập mới / 2026</span><h2>Bộ sưu tập<br />Phục hồi<br /><span>Hàng rào da.</span></h2><a class="editorial-button editorial-button--light" asp-controller="SanPham" asp-action="Index"><span>Khám phá bộ sưu tập</span><b>↗</b></a></div></section>
+
+<section class="reviews-section section-pad"><span class="section-number">Khách hàng chia sẻ</span><div class="review-mark">“</div><div class="review-slider" data-reviews><blockquote class="is-active">Sau ba tuần, da mình không còn cảm giác căng sau khi rửa mặt. Chu trình ít bước hơn, nhưng lại hợp da hơn.</blockquote><blockquote>Mình thích cách mọi gợi ý đều rõ ràng và vừa đủ — không ép làn da chạy theo quá nhiều xu hướng.</blockquote><blockquote>Trải nghiệm mua sắm tinh gọn, đẹp và thực sự khiến mình muốn dành thời gian hơn cho nghi thức mỗi tối.</blockquote></div><div class="review-footer"><div><strong data-review-name>LINH</strong><span data-review-place>Hà Nội · Da hỗn hợp</span></div><div><button type="button" data-review-prev aria-label="Đánh giá trước">←</button><span><b data-review-current>01</b> / 03</span><button type="button" data-review-next aria-label="Đánh giá sau">→</button></div></div></section>
+
+<section class="journal-section section-pad">
+    <div class="section-heading-row">
+        <div>
+            <span class="section-number">Ghi chú cho chu trình của bạn</span>
+            <h2 class="mega-heading">CẨM NANG<br /><span>LÀM ĐẸP</span></h2>
+        </div>
+        <a class="circle-link" asp-controller="BaiViet" asp-action="Index">
+            <span>Đọc tất cả</span><i>↗</i>
+        </a>
+    </div>
+
+    @if (Model.BaiVietsMoiNhat.Any())
+    {
+        <div class="journal-grid journal-grid--@Model.BaiVietsMoiNhat.Count">
+            @foreach (var item in Model.BaiVietsMoiNhat.Select((baiViet, viTri) => new { BaiViet = baiViet, ViTri = viTri }))
+            {
+                var noiDung = item.BaiViet.NoiDung ?? string.Empty;
+                var soTu = noiDung.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length;
+                var soPhutDoc = Math.Max(1, (int)Math.Ceiling(soTu / 200d));
+                var lopAnh = item.ViTri switch
+                {
+                    0 => "journal-image--portrait",
+                    1 => "journal-image--still",
+                    _ => "journal-image--graphic"
+                };
+
+                <a asp-controller="BaiViet" asp-action="ChiTiet"
+                   asp-route-duongDan="@item.BaiViet.DuongDan" data-cursor="ĐỌC">
+                    <div class="journal-image @lopAnh">
+                        @if (!string.IsNullOrWhiteSpace(item.BaiViet.AnhDaiDien))
+                        {
+                            <img src="@item.BaiViet.AnhDaiDien" alt="@item.BaiViet.TieuDe"
+                                 loading="lazy" decoding="async" />
+                        }
+                        else
+                        {
+                            <span>@item.BaiViet.TieuDe[..1].ToUpperInvariant()</span><i></i>
+                        }
+                    </div>
+                    <span>Cẩm nang · @soPhutDoc phút đọc</span>
+                    <h3>@item.BaiViet.TieuDe</h3>
+                    <small>@item.BaiViet.NgayTao.AddHours(7).ToString("dd.MM.yyyy") <i>↗</i></small>
+                </a>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="journal-empty">
+            <span>Chưa có bài viết đang hiển thị.</span>
+            <p>Các bài viết được xuất bản trong khu vực quản trị sẽ tự động xuất hiện tại đây.</p>
+        </div>
+    }
+</section>
+
+<section class="newsletter-section section-pad"><span class="section-number">Thỉnh thoảng, một lá thư riêng</span><div><h2>Luôn<br /><span>kết nối.</span></h2><p>Ghi chú làm đẹp, bộ sưu tập mới<br />và lời khuyên chăm da đầy cân nhắc.</p></div><form class="newsletter-form" action="#" method="post"><label for="newsletterEmail">Email của bạn</label><input id="newsletterEmail" type="email" placeholder="ten@email.com" required /><button type="submit" aria-label="Đăng ký nhận bản tin">→</button></form></section>

@@ -81,6 +81,9 @@ namespace MyPhamAI.Models
         public ICollection<SanPhamCongDung> SanPhamCongDungs { get; set; }
             = new List<SanPhamCongDung>();
 
+        public ICollection<SanPhamThanhPhan> SanPhamThanhPhans { get; set; }
+            = new List<SanPhamThanhPhan>();
+
         public ICollection<DanhGia> DanhGias { get; set; }
             = new List<DanhGia>();
 

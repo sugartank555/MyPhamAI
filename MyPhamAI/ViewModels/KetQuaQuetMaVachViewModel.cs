@@ -7,4 +7,5 @@ public class KetQuaQuetMaVachViewModel
     public string TenSanPham { get; set; } = string.Empty;
     public string TenThuongHieu { get; set; } = string.Empty;
     public string TrangThai { get; set; } = string.Empty;
+    public string? AnhChinh { get; set; }
 }

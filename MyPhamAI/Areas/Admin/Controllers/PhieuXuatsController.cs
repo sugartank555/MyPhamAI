@@ -1,6 +1,6 @@
 using System.Security.Claims;using Microsoft.AspNetCore.Authorization;using Microsoft.AspNetCore.Mvc;using Microsoft.AspNetCore.Mvc.Rendering;using MyPhamAI.Interfaces;using MyPhamAI.ViewModels;
 namespace MyPhamAI.Areas.Admin.Controllers;
-[Area("Admin")][Authorize(Roles="QuanTriVien")]
+[Area("Admin")][Authorize(Roles="QuanTriVien,NhanVien")]
 public class PhieuXuatsController:Controller
 {
     private readonly IPhieuXuatQuanTriService _dichVu;public PhieuXuatsController(IPhieuXuatQuanTriService dichVu)=>_dichVu=dichVu;

@@ -1,0 +1,71 @@
+@model MyPhamAI.ViewModels.HoSoCaNhanViewModel
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+    ViewData["BodyClass"] = "account-page";
+    var tenHienThi = string.IsNullOrWhiteSpace(Model.HoTen) ? Model.TenDangNhap : Model.HoTen;
+}
+
+<header class="account-heading">
+    <span>Tài khoản của bạn · Thông tin cá nhân</span>
+    <h1>Hồ sơ<br /><em>cá nhân.</em></h1>
+    <p>Quản lý thông tin liên hệ để quá trình đặt hàng và giao nhận luôn chính xác.</p>
+</header>
+
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="account-notice" role="status"><span>✓</span><p>@thongBao</p></div>
+}
+
+<div class="account-layout">
+    <aside class="account-sidebar">
+        <div class="account-identity">
+            <span>@tenHienThi.Substring(0, 1).ToUpperInvariant()</span>
+            <small>Xin chào,</small>
+            <h2>@tenHienThi</h2>
+            <p>@Model.Email</p>
+        </div>
+        <nav aria-label="Quản lý tài khoản">
+            <a class="is-current" asp-controller="TaiKhoan" asp-action="HoSo"><span>01</span>Hồ sơ cá nhân <b>→</b></a>
+            <a asp-controller="DonHangCuaToi" asp-action="Index"><span>02</span>Đơn hàng của tôi <b>↗</b></a>
+            <a asp-controller="DiaChiGiaoHang" asp-action="Index"><span>03</span>Địa chỉ giao hàng <b>↗</b></a>
+            <a asp-controller="TaiKhoan" asp-action="DoiMatKhau"><span>04</span>Đổi mật khẩu <b>↗</b></a>
+        </nav>
+        <small class="account-sidebar__note">MyPhamAI · Chăm da đầy cân nhắc</small>
+    </aside>
+
+    <section class="account-content" aria-labelledby="profile-form-title">
+        <div class="account-section-title">
+            <span>01</span>
+            <div><small>Thông tin của bạn</small><h2 id="profile-form-title">Chi tiết hồ sơ</h2></div>
+        </div>
+        <form method="post" class="account-form">
+            <div asp-validation-summary="ModelOnly" class="account-validation"></div>
+            <div class="account-field account-field--readonly">
+                <label for="TenDangNhapHienThi">Tên đăng nhập</label>
+                <input id="TenDangNhapHienThi" value="@Model.TenDangNhap" disabled />
+                <small>Không thể thay đổi</small>
+            </div>
+            <div class="account-field account-field--readonly">
+                <label for="EmailHienThi">Email</label>
+                <input id="EmailHienThi" value="@Model.Email" disabled />
+                <small>Tài khoản đã xác thực</small>
+            </div>
+            <div class="account-field">
+                <label asp-for="HoTen">Họ và tên</label>
+                <input asp-for="HoTen" autocomplete="name" />
+                <span asp-validation-for="HoTen"></span>
+            </div>
+            <div class="account-field">
+                <label asp-for="SoDienThoai">Số điện thoại</label>
+                <input asp-for="SoDienThoai" autocomplete="tel" placeholder="Thêm số điện thoại" />
+                <span asp-validation-for="SoDienThoai"></span>
+            </div>
+            <div class="account-form__footer">
+                <p>Thông tin này được dùng cho việc xác nhận và giao đơn hàng.</p>
+                <button type="submit"><span>Lưu thay đổi</span><b>→</b></button>
+            </div>
+        </form>
+    </section>
+</div>
+
+@section Styles { <link rel="stylesheet" href="~/css/account.css" asp-append-version="true" /> }

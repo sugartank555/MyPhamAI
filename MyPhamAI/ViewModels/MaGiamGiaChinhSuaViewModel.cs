@@ -1,0 +1,3 @@
+using System.ComponentModel.DataAnnotations;
+namespace MyPhamAI.ViewModels;
+public class MaGiamGiaChinhSuaViewModel{public int Id{get;set;}[Required,MaxLength(50)]public string Ma{get;set;}=string.Empty;[Required]public string LoaiGiam{get;set;}="PhanTram";[Range(0.01,double.MaxValue)]public decimal GiaTriGiam{get;set;}[Range(0,double.MaxValue)]public decimal GiaTriDonToiThieu{get;set;}public decimal? MucGiamToiDa{get;set;}public DateTime NgayBatDau{get;set;}=DateTime.Today;public DateTime NgayKetThuc{get;set;}=DateTime.Today.AddDays(30);public int? GioiHanSuDung{get;set;}public bool DangHoatDong{get;set;}=true;}

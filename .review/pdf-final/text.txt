@@ -1,0 +1,4023 @@
+PDF PAGE 1
+TRƯỜNG ĐẠI HỌC TÀI NGUYÊN VÀ MÔI TRƯỜNG
+TP.HCM
+KHOA: CÔNG NGHỆ THÔNG TIN
+ĐỒ ÁN TỐT NGHIỆP
+NGÀNH CÔNG NGHỆ THÔNG TIN
+NGHIÊN CỨU ỨNG DỤNG AI TRONG TƯ VẤN MỸ PHẨM KẾT
+HỢP IOTS TRONG QUẢN LÝ NHẬP/XUẤT KHO
+Giảng viên hướng dẫn: ThS. Nguyễn Thanh Truyền
+Sinh viên thực hiện: Bùi Hải Đường
+Mã số sinh viên: 1150080012
+Lớp: 11_DH_CNPM1
+Khoá: 2022-2026
+TP. Hồ Chí Minh, tháng 12 năm 2026
+
+
+PDF PAGE 2
+TRƯỜNG ĐẠI HỌC TÀI NGUYÊN VÀ MÔI TRƯỜNG
+TP.HCM
+KHOA: CÔNG NGHỆ THÔNG TIN
+ĐỒ ÁN TỐT NGHIỆP
+NGÀNH CÔNG NGHỆ THÔNG TIN
+NGHIÊN CỨU ỨNG DỤNG AI TRONG TƯ VẤN MỸ PHẨM KẾT
+HỢP IOTS TRONG QUẢN LÝ NHẬP/XUẤT KHO
+Giảng viên hướng dẫn:ThS. Nguyễn Thanh Truyền
+Sinh viên thực hiện: Bùi Hải Đường
+Mã số sinh viên: 1150080012
+Lớp: 11_DH_CNPM1
+Khoá: 2022-2026
+TP. Hồ Chí Minh, tháng 12 năm 2026
+
+
+PDF PAGE 3
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+LỜI CẢM ƠN
+Trongquátrìnhthựchiệnđềtài“NghiêncứuứngdụngAItrongtưvấnmỹphẩmkết
+hợpIoTtrongquảnlýnhậpxuấtkho”,emđãnhậnđượcsựhướngdẫn,hỗtrợvàđộngviên
+từ quý thầy cô, gia đình và bạn bè. Đây là nguồn động lực giúp em vận dụng những kiến
+thứcđãhọc,tìmhiểucáccôngnghệliênquanvàtừngbướchoànthànhđềtài.
+Đặc biệt, em xin gửi lời cảm ơn chân thành đến ThS. Nguyễn Thanh Truyền, người
+đãtrựctiếphướngdẫnvàđồnghànhcùngemtrongsuốtquátrìnhthựchiện.Nhữnggópý
+và định hướng của thầy đã giúp em xác định rõ mục tiêu nghiên cứu, giải quyết các khó
+khăn và hoàn thiện nội dung cũng như hệ thống của đề tài. Qua đó, em còn học hỏi được
+tinhthầnlàmviệcnghiêmtúcvàphươngpháptiếpcậnvấnđềmộtcáchkhoahọc.
+Emxinchânthànhcảmơnquýthầycôđãtậntìnhgiảng dạy, truyềnđạtnhữngkiến
+thứcvàkinhnghiệmquýbáutrongsuốtquátrìnhhọctập.Nhữngkiếnthứcấylànềntảng
+để em nghiên cứu, vận dụng trí tuệ nhân tạo vào tư vấn mỹ phẩm và công nghệ IoT vào
+quảnlýnhậpxuấtkho.
+Emcũngxin cảm ơngia đình vàbạn bè đãluôn quan tâm, độngviên,chia sẻvàtạo
+điềukiệnthuậnlợiđểemtậptrunghọctập,hoànthànhđềtài.
+Mặcdùđãnỗlựctrongquátrìnhthựchiện,dokiếnthứcvàkinhnghiệmthựctếcòn
+hạn chế, đề tài khó tránh khỏi những thiếu sót. Em kính mong nhận được những ý kiến
+đónggóptừquýthầycôđểtiếptụchoànthiệnvànângcaokiếnthứccủabảnthân.
+Sinh viên thực hiện
+BùiHảiĐường
+
+PDF PAGE 4
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+LỜI CAM ĐOAN
+Emxincamđoanđềtài“NghiêncứuứngdụngAItrongtưvấnmỹphẩmkếthợpIoT
+trongquảnlýnhậpxuấtkho”làkếtquảnghiêncứuvàthựchiệncủabảnthânemdướisự
+hướngdẫncủaThS.NguyễnThanhTruyền.
+Cácnộidung,sốliệuvàkếtquảtrìnhbàytrongbáocáolàtrungthực,phảnánhđúng
+quá trình nghiên cứu và thực hiện đề tài. Những tài liệu, kiến thức, mã nguồn và kết quả
+nghiêncứucủacáctácgiảkhácđượcthamkhảo,kếthừatrongđềtàiđềuđượcghirõnguồn
+gốcvàtríchdẫntheoquyđịnh.
+Emxincamđoankhôngsaochépcôngtrìnhcủangườikhácđểtrìnhbàynhưkếtquả
+nghiên cứu của mình. Em xin chịu hoàn toàn trách nhiệm về tính trung thực và nội dung
+củalờicamđoannày.
+Sinh viên thực hiện
+(kýtênvàghirõhọtên)
+
+PDF PAGE 5
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+NHẬNXÉT
+(Giảngviênhướngdẫn)
+………………………………………………………………………………………………
+………………………………………………………………………………………………
+………………………………………………………………………………………………
+………………………………………………………………………………………………
+………………………………………………………………………………………………
+………………………………………………………………………………………………
+………………………………………………………………………………………………
+………………………………………………………………………………………………
+………………………………………………………………………………………………
+Kếtluận: (ĐồngýhoặcKhôngđồngýchosinhviênnộpbáocáo)
+………………………………………………………………………………………………
+TP.HồChíMinh,ngày…tháng….năm 2026
+GIẢNG VIÊN HƯỚNG DẪN
+(Kývàghirõhọchàm,họcvịhọtên)
+ThS. Nguyễn Thanh Truyền
+
+PDF PAGE 6
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+NHẬN XÉT
+(Giảngviênphảnbiện)
+………………………………………………………………………………………………
+………………………………………………………………………………………………
+………………………………………………………………………………………………
+………………………………………………………………………………………………
+………………………………………………………………………………………………
+………………………………………………………………………………………………
+………………………………………………………………………………………………
+………………………………………………………………………………………………
+………………………………………………………………………………………………
+Kếtluận: (ĐồngýhoặcKhôngđồngýchosinhviênnộpbáocáo)
+………………………………………………………………………………………………
+TP.HồChíMinh,ngày…tháng….năm 2026
+GIẢNG VIÊN PHẢN BIỆN
+(Ký và ghi rõ học hàm, học vị họ tên)
+
+PDF PAGE 7
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+LỊCH LÀM VIỆC
+Thời gian Nội dung Địa điểm thực
+hiện
+Nhận xét
+của GV
+hướng dẫn
+Chữ ký của
+GV hướng
+dẫn
+Tuần1(24/08-
+30/08/2026)
+Tìmhiểuyêu
+cầuđồán,lựa
+chọnvàxác
+địnhhướng
+thựchiệnđề
+tài;tìmhiểu
+cáccôngnghệ
+dựkiếnsử
+dụng.
+Trường ĐH Tài
+Nguyên Và Môi
+Trường TP Hồ Chí
+Minh
+Tuần2(31/08-
+06/09/2026)
+Khảosát
+websitebán
+mỹphẩm,quy
+trìnhmua
+hàng,quảnlý
+đơnhàng,
+nhậpkho,xuất
+khovàxác
+địnhyêucầu
+hệthống.
+Trường ĐH Tài
+Nguyên Và Môi
+Trường TP Hồ Chí
+Minh
+Tuần3(07/09-
+13/09/2026)
+Phântíchhệ
+thống,xác
+địnhcácnhóm
+Trường ĐH Tài
+Nguyên Và Môi
+
+PDF PAGE 8
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+ngườidùng,
+quytrình
+nghiệpvụvà
+cácchứcnăng
+chính.
+Trường TP Hồ Chí
+Minh
+Tuần4(14/09-
+20/09/2026)
+Thiếtkếhệ
+thống,xây
+dựngsơđồ
+UseCase,thiết
+kếcơsởdữ
+liệuvàgiao
+diệntổngthể
+củawebsite.
+Trường ĐH Tài
+Nguyên Và Môi
+Trường TP Hồ Chí
+Minh
+Tuần5(21/09-
+27/09/2026)
+Xâydựngcơ
+sởdữliệu;cài
+đặtquảnlýtài
+khoản,đăng
+ký,đăngnhập,
+phânquyền,
+danhmụcvà
+thươnghiệu.
+Trường ĐH Tài
+Nguyên Và Môi
+Trường TP Hồ Chí
+Minh
+Tuần6(28/09-
+04/10/2026)
+Xâydựng
+chứcnăng
+quảnlýsản
+phẩm,hình
+ảnh,giábán,
+loạida,công
+dụng,tìm
+Trường ĐH Tài
+Nguyên Và Môi
+Trường TP Hồ Chí
+Minh
+
+PDF PAGE 9
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+kiếmvàlọc
+sảnphẩm.
+Tuần7(05/10-
+11/10/2026)
+Xâydựnggiỏ
+hàng,đặt
+hàng,chitiết
+đơnhàng,địa
+chỉgiaohàng,
+thanhtoánvà
+theodõitrạng
+tháiđơnhàng.
+Trường ĐH Tài
+Nguyên Và Môi
+Trường TP Hồ Chí
+Minh
+Tuần8(12/10-
+18/10/2026)
+Hoànthiện
+quảnlýđơn
+hàng,mãgiảm
+giá,đánhgiá
+sảnphẩm,sản
+phẩmyêu
+thíchvàcác
+chứcnăng
+phíakhách
+hàng.
+Trường ĐH Tài
+Nguyên Và Môi
+Trường TP Hồ Chí
+Minh
+Tuần9(19/10-
+25/10/2026)
+Xâydựng
+phânhệkho
+gồmnhàcung
+cấp,khohàng,
+lôsảnphẩm,
+tồnkhovàlịch
+Trường ĐH Tài
+Nguyên Và Môi
+Trường TP Hồ Chí
+Minh
+
+PDF PAGE 10
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+sửbiếnđộng
+sốlượng.
+Tuần10(26/10-
+01/11/2026)
+Xâydựng
+phiếunhập,
+phiếuxuất;
+tíchhợpquét
+mãvạchbằng
+cameravà
+máyquétUSB
+đểnhậndiện,
+đốichiếusản
+phẩm.
+Trường ĐH Tài
+Nguyên Và Môi
+Trường TP Hồ Chí
+Minh
+Tuần11(02/11-
+08/11/2026)
+Hoànthiện
+quytrình
+nhập/xuất,
+kiểmkê,
+dashboard;
+tíchhợp
+ESP32-S3
+nhậntrạngthái
+tracứutừAPI
+vàbáohiệu
+LEDRGB.
+Trường ĐH Tài
+Nguyên Và Môi
+Trường TP Hồ Chí
+Minh
+Tuần12(09/11-
+15/11/2026)
+XâydựngAI
+SearchvàAI
+Chatbot;
+chuẩnhóadữ
+liệusảnphẩm,
+Trường ĐH Tài
+Nguyên Và Môi
+Trường TP Hồ Chí
+Minh
+
+PDF PAGE 11
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+tíchhợp
+DeepSeekAPI
+vàkiểmthử
+cáctìnhhuống
+tìmkiếm,tư
+vấn.
+Tuần13(16/11-
+22/11/2026)
+Xâydựngdự
+báotồnkho
+bằngtrung
+bìnhtrượtcó
+trọngsố,hệsố
+xuhướng,tồn
+khoantoànvà
+DeepSeekhỗ
+trợphântích
+kếtquả.
+Trường ĐH Tài
+Nguyên Và Môi
+Trường TP Hồ Chí
+Minh
+Tuần14(23/11-
+29/11/2026)
+Tíchhợpvà
+kiểmthửtoàn
+bộhệthống;
+kiểmtraphân
+quyền,bảo
+mật,dữliệu,
+quytrình
+nhập/xuất,các
+chứcnăngAI
+vàIOTs.
+Trường ĐH Tài
+Nguyên Và Môi
+Trường TP Hồ Chí
+Minh
+
+PDF PAGE 12
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+Tuần15(30/11-
+04/12/2026)
+Khắcphụclỗi,
+hoànthiện
+giaodiệnvà
+chứcnăng;
+hoànthiệnbáo
+cáo,chuẩnbị
+dữliệu,thiết
+bịtrìnhdiễn
+vànộidung
+bảovệ.
+Trường ĐH Tài
+Nguyên Và Môi
+Trường TP Hồ Chí
+Minh
+
+PDF PAGE 13
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+TÓM TẮT ĐỒ ÁN
+Đề tài “Nghiên cứu ứng dụng AI trong tư vấn mỹ phẩm kết hợp IoT trong quản lý
+nhậpxuấtkho”hướngđếnxâydựnghệthốnghỗtrợtưvấnlựachọnmỹphẩmvàquảnlý
+hoạtđộngnhậpxuấtkho.Đềtàikếthợptrítuệnhântạo(AI)vàInternetvạnvật(IoT)nhằm
+hỗ trợ khách hàng tiếp cận thông tin sản phẩm phù hợp với nhu cầu, đồng thời nâng cao
+hiệuquảquảnlýhànghóa.
+Đốivớichứcnăngtưvấnmỹphẩm,AIđượcnghiêncứuứngdụngđểtiếpnhậnthông
+tin,nhucầuvàđặcđiểmlàndadongườidùngcungcấp,từđóhỗtrợđềxuấtsảnphẩmphù
+hợp.Nộidungtư vấnmang tính thamkhảo, giúpngười dùngcó thêmthôngtintrong quá
+trìnhlựachọnvàsửdụngmỹphẩm.
+Đốivớihoạtđộngquảnlýkho,côngnghệIoTđượcnghiêncứutíchhợpnhằmhỗtrợ
+ghi nhận dữ liệu hàng hóa trong quá trình nhập và xuất kho. Dữ liệu được kết nối với hệ
+thốngquảnlýđể phụcvụ cậpnhậtsốlượng tồnkho, tracứulịch sử giaodịch vàtheo dõi
+biến động hàng hóa. Việc kết hợp này hướng đến giảm thao tác thủ công, hạn chế sai sót
+vàhỗtrợđốichiếuthôngtin.
+Thông qua quá trình phân tích yêu cầu, thiết kế, xây dựng và kiểm thử hệ thống, đồ
+ánđánhgiákhảnăngkếthợpAIvàIoTtronglĩnhvựckinhdoanhmỹphẩm.Đâylàcơsở
+để tiếp tục hoàn thiện chức năng tư vấn, nâng cao độ tin cậy của dữ liệu và mở rộng khả
+năngứngdụngtrongthựctế.
+
+PDF PAGE 14
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+Mục lục
+LỜI MỞ ĐẦU .......................................................................................................................1
+Chương 1: TỔNG QUAN TÀI LIỆU ................................................................................ 3
+1.1 Tổng quan về đề tài .................................................................................................... 3
+1.1.1Bốicảnhvànhucầuthựctế...................................................................................3
+1.1.2Bàitoáncầngiảiquyết..........................................................................................4
+1.2 Khảo sát các hệ thống liên quan ............................................................................... 4
+1.2.1Cáchệthốnghiệncó..............................................................................................4
+1.2.2Sosánhvàđánhgiá...............................................................................................5
+1.2.3ĐịnhhướngxâydựnghệthốngMyPhamAI.........................................................7
+1.3 Cơ sở lý thuyết ............................................................................................................ 7
+1.3.1 Thương mại điện tử trong lĩnh vực mỹ phẩm ......................................................7
+1.3.2Quảnlýsảnphẩm,bánhàngvàtồnkho...............................................................8
+1.3.3.Trítuệnhântạovàtưvấndựatrêndữliệu..........................................................9
+1.3.4.Internetvạnvậtvàthiếtbịhỗtrợquảnlýkho...................................................10
+1.3.5.Dựbáonhucầuvàđềxuấtnhậphàng................................................................11
+1.4 Công nghệ và công cụ sử dụng ................................................................................12
+1.4.1.Côngnghệxâydựngứngdụngweb...................................................................12
+1.4.2.Hệquảntrịcơsởdữliệuvàcôngcụtruycậpdữliệu.......................................13
+1.4.3.CôngnghệtíchhợpAI,thanhtoánvàthiếtbị...................................................13
+Chương 2: PHƯƠNG PHÁP THỰC HIỆN ....................................................................15
+2.1 Phân tích yêu cầu hệ thống ......................................................................................15
+2.1.1.Cáctácnhânsửdụnghệthống...........................................................................16
+2.1.2.Yêucầuchứcnăng..............................................................................................17
+
+PDF PAGE 15
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+2.1.3.Yêucầuphichứcnăng.......................................................................................20
+2.1.4.Quytrìnhnghiệpvụ............................................................................................21
+2.2 Lựa chọn công nghệ và phương án thực hiện ....................................................... 24
+2.2.1Cácphươngángiảiquyếtbàitoán......................................................................24
+2.2.2Lựachọncôngnghệ.............................................................................................25
+2.2.3.Lựachọnphươngánthiếtkế..............................................................................27
+2.3 Thiết kế hệ thống ...................................................................................................... 28
+2.3.1Thiếtkếtổngthể..................................................................................................28
+2.3.2SơđồUseCasetổngquát....................................................................................32
+2.3.3Bảngcơsởdữliệu...............................................................................................48
+2.3.4Sơđồlớp..............................................................................................................72
+2.3.5Sơđồhoạtđộng...................................................................................................73
+2.3.6Sơđồtuầntự........................................................................................................79
+2.3.7SơđồERD...........................................................................................................83
+2.3.8Thiếtkếgiaodiện................................................................................................84
+2.3.9ThiếtkếchứcnăngtìmkiếmvàtưvấnbằngAI...............................................107
+2.3.10Phươngphápdựbáonhucầuvàđềxuấtnhậphàng.......................................107
+Chương 3: CÀI ĐẶT THỬ NGHIỆM, KẾT QUẢ VÀ ĐÁNH GIÁ ..........................111
+3.1 Môi trường và cài đặt thực nghiệm ......................................................................111
+3.2. Cài đặt các chức năng chính ................................................................................ 112
+3.3. Triển khai quy trình nghiệp vụ và luồng dữ liệu ...............................................113
+3.3.1.Quytrìnhđặthàngvàthanhtoán.....................................................................113
+3.3.2.QuytrìnhtìmkiếmvàtưvấnmỹphẩmbằngAI.............................................115
+3.3.3.QuytrìnhnhậpxuấtkhokếthợpthiếtbịIoT...................................................116
+3.3.4.Quytrìnhdựbáonhucầuvàđềxuấtnhậphàng..............................................118
+
+PDF PAGE 16
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+3.4. Kiểm thử hệ thống .................................................................................................119
+3.5. Đánh giá kết quả ....................................................................................................122
+KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN ..................................................................... 125
+TÀI LIỆU THAM KHẢO ...............................................................................................129
+
+PDF PAGE 17
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+DANH MỤC SƠ ĐỒ, HÌNH
+Hình 2.1. Sơ đồ kiến trúc tổng thể hệ thống MyPhamAI. .............................................29
+Hình 2.2. Sơ đồ Use Case tổng quát của hệ thống MyPhamAI. ................................... 33
+Hình 2.3. Sơ đồ lớp .............................................................................................................72
+Hình 2.4. sơ đồ hoạt động đăng nhập .............................................................................. 74
+Hình 2.5. sơ đồ hoạt động đặt hàng ................................................................................. 76
+Hình 2.6. sơ đồ hoạt động thanh toán trực tuyến qua PayOS ...................................... 76
+Hình 2.7. sơ đồ hoạt động tư vấn mỹ phẩm bằng AI .....................................................77
+Hình 2.8. sơ đồ hoạt động nhập xuất kho có hỗ trợ thiết bị ..........................................79
+Hình 2.9. sơ đồ tuần tự đăng nhập ...................................................................................79
+Hình 2.10. sơ đồ tuần tự đặt hàng ....................................................................................80
+Hình 2.11. sơ đồ tuần tự thanh toán trực tuyến qua PayOS .........................................81
+Hình 2.12. sơ đồ tuần tự tư vấn mỹ phẩm bằng AI ....................................................... 82
+Hình 2.13. sơ đồ tuần tự nhập xuất kho có hỗ trợ thiết bị ............................................ 83
+Hình 2.14. sơ đồ ERD ........................................................................................................ 84
+Hình 2.15. Giao diện trang chủ hệ thống MyPhamAI. ..................................................90
+Hình 2.16. Giao diện đăng ký tài khoản. .........................................................................91
+Hình 2.17. Giao diện đăng nhập hệ thống. ......................................................................91
+Hình 2.18. Giao diện danh sách và tìm kiếm sản phẩm. ............................................... 92
+Hình 2.19. Giao diện chi tiết sản phẩm. .......................................................................... 92
+Hình 2.20. Giao diện tìm kiếm sản phẩm bằng AI. ........................................................93
+Hình 2.21. Giao diện tư vấn mỹ phẩm bằng AI. ............................................................ 93
+Hình 2.22. Giao diện danh sách sản phẩm yêu thích. ....................................................94
+Hình 2.23. Giao diện giỏ hàng. ......................................................................................... 94
+Hình 2.24. Giao diện đặt hàng và áp dụng mã giảm giá. .............................................. 95
+
+PDF PAGE 18
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+Hình 2.25. Giao diện thanh toán trực tuyến qua PayOS. ..............................................95
+Hình 2.26. Giao diện lịch sử và trạng thái đơn hàng của khách hàng. ........................96
+Hình 2.27. Giao diện chi tiết đơn hàng. ...........................................................................96
+Hình 2.28. Giao diện quản lý thông tin cá nhân và địa chỉ nhận hàng. .......................97
+Hình 2.29. Giao diện trao đổi hỗ trợ trực tuyến. ............................................................98
+Hình 2.30. Giao diện danh sách và nội dung bài viết. ................................................... 99
+Hình 2.31. Giao diện tổng quan dành cho quản trị viên. .............................................. 99
+Hình 2.32. Giao diện quản lý người dùng và phân quyền. ..........................................100
+Hình 2.33. Giao diện quản lý sản phẩm. ....................................................................... 100
+Hình 2.34. Giao diện quản lý danh mục và thương hiệu sản phẩm. ..........................101
+Hình 2.35. Giao diện quản lý và xử lý đơn hàng. ......................................................... 101
+Hình 2.36. Giao diện lập và quản lý phiếu nhập kho. ................................................. 102
+Hình 2.37. Giao diện lập và quản lý phiếu xuất kho. ...................................................102
+Hình 2.38. Giao diện kiểm kê và đối chiếu số lượng hàng hóa. .................................. 103
+Hình 2.39. Giao diện quét mã vạch và hiển thị kết quả nhận dạng sản phẩm. ........ 103
+Hình 2.40. Giao diện tra cứu tồn kho theo sản phẩm và lô hàng. .............................. 104
+Hình 2.41. Giao diện dự báo nhu cầu và đề xuất nhập hàng. .....................................104
+Hình 2.42. Giao diện quản lý mã giảm giá. ...................................................................105
+Hình 2.43. Giao diện quản lý bài viết. ........................................................................... 105
+Hình 2.44. Giao diện thống kê và báo cáo hoạt động kinh doanh. .............................106
+Hình 2.45. Giao diện tra cứu nhật ký hoạt động của hệ thống. ..................................106
+Hình 3.1. Giao diện đặt hàng và theo dõi đơn hàng. ................................................... 114
+Hình 3.2. Giao diện quản lý đơn hàng. ..........................................................................115
+Hình 3.3. Giao diện và kết quả tư vấn mỹ phẩm bằng AI. ......................................... 116
+Hình 3.4. Kết quả quét mã vạch và báo hiệu qua thiết bị ESP32-S3. ........................118
+
+PDF PAGE 19
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+Hình 3.5. Giao diện dự báo nhu cầu và đề xuất nhập hàng. .......................................118
+Hình 3.6. Kết quả chạy 16 trường hợp kiểm thử tự động ...........................................122
+
+PDF PAGE 20
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+DANH MỤC BẢNG
+Bảng 1.1. So sánh các hệ thống được khảo sát ................................................................. 6
+Nguồn:TácgiảtổnghợptừtàiliệucủaL’Oréal,KiotVietvàSapo[18]–[20].
+Bảng 2.1. bảng yêu cầu chức năng được phân chia theo nhóm nghiệp vụ ..................19
+Bảng 2.2. So sánh các phương án thực hiện ....................................................................25
+Bảng 2.3. bảng thành phần nghiệp vụ ............................................................................. 31
+Bảng 2.4. Bảng tác nhân và vai trò .................................................................................. 35
+Bảng 2.5. Bảng đặc tả use case đăng nhập ......................................................................38
+Bảng 2.6. bảng đặc tả use case tìm kiếm bằng AI .......................................................... 39
+Bảng 2.7 bảng đặc tả use case nhận tư vấn mỹ phẩm bằng AI .................................... 40
+Bảng 2.8 bảng đặc tả use case đặt hàng ...........................................................................42
+Bảng 2.9 bảng đặc tả use case áp dụng mã giảm giá ..................................................... 43
+Bảng 2.10 .bảng đặc tả use case thanh toán trực tuyến qua PayOS ............................ 44
+Bảng 2.11. bảng đặc tả use case xử lý đơn hàng .............................................................45
+Bảng 2.12 .bảng đặc tả use case nhập, xuất và kiểm kê kho .........................................47
+Bảng 2.13 bảng đặc tả use case quét mã vạch ................................................................ 48
+Bảng 2.14. Danh sách các bảng nghiệp vụ của MyPhamAI. .........................................52
+Bảng 2.15. bảng cơ sở dữ liệu người dùng ...................................................................... 53
+Bảng 2.16. bảng cơ sở dữ liệu sản phẩm ......................................................................... 55
+Bảng 2.17. bảng cơ sở dữ liệu đơn hàng ..........................................................................57
+Bảng 2.18. bảng cơ sở dữ liệu chi tiết đơn hàng ............................................................. 57
+Bảng 2.19. bảng cơ sở dữ liệu thanh toán ....................................................................... 58
+Bảng 2.20. bảng cơ sở dữ liệu mã giảm giá ..................................................................... 59
+Bảng 2.21. bảng cơ sở dữ liệu kho ....................................................................................60
+Bảng 2.22. bảng cơ sở dữ liệu nhà cung cấp ................................................................... 60
+
+PDF PAGE 21
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012
+Bảng 2.23. bảng cơ sở dữ liệu lô sản phẩm ..................................................................... 61
+Bảng 2.24. bảng cơ sở dữ liệu tồn kho ............................................................................. 61
+Bảng 2.25. bảng cơ sở dữ liệu phiếu nhập .......................................................................62
+Bảng 2.26. bảng cơ sở dữ liệu chi tiết phiếu nhập ..........................................................63
+Bảng 2.27. bảng cơ sở dữ liệu phiếu xuất ........................................................................64
+Bảng 2.28. bảng cơ sở dữ liệu chi tiết phiếu xuất ...........................................................64
+Bảng 2.29. bảng cơ sở dữ liệu phiếu kiểm kê ..................................................................65
+Bảng 2.30. bảng cơ sở dữ liệu chi tiết kiểm kê ................................................................66
+Bảng 2.31. bảng cơ sở dữ liệu lịch sử tồn kho .................................................................67
+Bảng 2.32. bảng cơ sở dữ liệu loại da ...............................................................................67
+Bảng 2.33. bảng cơ sở dữ liệu thành phần ...................................................................... 68
+Bảng 2.34. bảng cơ sở dữ liệu công dụng ........................................................................ 68
+Bảng 2.35. bảng cơ sở dữ liệu liên kết dữ liệu sản phẩm ...............................................69
+Bảng 2.36. bảng cơ sở dữ liệu cuộc trò chuyện ...............................................................70
+Bảng 2.37. bảng cơ sở dữ liệu tin nhắn ............................................................................70
+Bảng 2.38. bảng cơ sở dữ liệu kết quả dự báo tồn kho ..................................................71
+Bảng 3.1. Môi trường triển khai và thử nghiệm. ......................................................... 111
+Bảng 3.2. Các nhóm chức năng được triển khai. ......................................................... 112
+Bảng 3.3. Kết quả kiểm thử tự động các trường hợp tiêu biểu. ................................. 122
+
+PDF PAGE 22
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 1
+LỜI MỞ ĐẦU
+Hoạtđộngkinhdoanhmỹphẩmđòihỏisựkếthợpgiữatưvấnlựachọnsảnphẩmvà
+quảnlýhànghóa.Đốivớikháchhàng,việclựachọnmỹphẩmthườngdựatrênnhiềuyếu
+tốnhưloạida,nhucầuchămsóc,thànhphần,côngdụngvàngânsách.Trongkhiđó,cửa
+hàngcầntheodõisốlượngtồn,lôhàng,hạnsửdụngvàcácgiaodịchnhậpxuấtđểđápứng
+nhucầumuasắm.Khithôngtintưvấnvàdữliệuhànghóađượcquảnlýthiếuliênkết,quá
+trình phục vụ có thể gặp tình trạng giới thiệu sản phẩm không còn hàng, thông tin chưa
+đượccậpnhậthoặcmấtthờigianđốichiếu.
+Trítuệ nhântạo(Artificial Intelligence–AI), đặcbiệt làcácmôhìnhngôn ngữ lớn,
+cungcấpkhảnăngtiếpnhậncâuhỏivàtạophảnhồibằngngônngữtựnhiên.Khiđượckết
+hợpvớidữliệusảnphẩm,côngnghệnàycóthểhỗtrợtìmkiếm,giảithíchthôngtinvàđề
+xuấtlựachọntheonhucầucủakháchhàng.Tuynhiên,phảnhồicủamôhìnhcóthểchứa
+sai lệch, vì vậy hệ thống cần kiểm soát dữ liệu đầu vào, phạm vi tư vấn và thông tin sản
+phẩmđượcsửdụng.Cácđiềukiệnnhưgiábánvàsốlượngkhảdụngcầnđượcxácđịnhtừ
+dữliệuquảnlýcủacửahàng.
+Bên cạnh đó,Internet vạnvật (Internet ofThings –IoT) chophépthiếtbị kếtnốivà
+traođổitrạngtháivớiphầnmềm,tạođiềukiệnhỗtrợcácthaotácnghiệpvụ.Trongphạm
+vi đề tài, camera trên máy tính hoặc điện thoại phục vụ quét mã vạch để nhận dạng sản
+phẩm;thiếtbịESP32-S3kếtnốivớimáychủđểnhậntrạngtháivàđiềukhiểnđènbáohiệu.
+Kếtquảquéthỗtrợnhânviênkiểmtrahànghóa,cònviệccậpnhậttồnkhođượcthựchiện
+khichứngtừnhậphoặcxuấtđượcxácnhậnhợplệ.
+Từ những yêu cầu trên, em thực hiện đề tài “Nghiên cứu ứng dụng AI trong tư vấn
+mỹphẩmkếthợpIoTtrongquảnlýnhậpxuấtkho”,dướisựhướngdẫncủaThS.Nguyễn
+Thanh Truyền. Đề tài được triển khai dưới hình thức xây dựng hệ thống thử nghiệm
+MyPhamAI, hướng đến liên kết hoạt động tra cứu, tư vấn, mua sắm và quản lý kho trên
+mộtnguồndữliệuthốngnhất.
+Mục tiêu của đề tài là xây dựng ứng dụng web hỗ trợ khách hàng tìm kiếm và lựa
+chọnmỹphẩm,đồngthờicungcấpcácchứcnăngquảnlýbánhàngvànhậpxuấtkho.Các
+
+PDF PAGE 23
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 2
+mụctiêucụthểgồm:tổchứcdữliệusảnphẩmphụcvụtracứuvàtưvấn;tíchhợpdịchvụ
+AI để hỗ trợ tìm kiếm bằng ngôn ngữ tự nhiên và trao đổi theo nhu cầu; xây dựng chức
+năng đặt hàng, thanh toán vàxử lý đơn; quảnlý nhập, xuất, kiểm kê và lịch sử biếnđộng
+hànghóa;tíchhợpquétmãvạchcùngthiếtbịbáohiệu.Hệthốngcòncóchứcnăngdựbáo
+nhucầuvàđềxuấtnhậphàngđểngườiquảnlýthamkhảo.
+Đối tượng nghiên cứu gồm quy trình tư vấn mỹ phẩm, dữ liệu sản phẩm, nghiệp vụ
+bánhàngvàquảnlýkho,phươngpháptíchhợpmôhìnhngônngữquaAPIvàcơchếtrao
+đổidữliệugiữaứngdụngwebvớithiếtbịESP32-S3.Phạmvithựchiệntậptrungvàomô
+hìnhcửahàngmỹphẩmvớibanhómngườidùng:kháchhàng,nhânviênvàquảntrịviên.
+Chức năng AI sử dụng thông tin do người dùng cung cấp và dữ liệu sản phẩm trong hệ
+thống để hỗ trợtham khảo; không thực hiện chẩn đoán tình trạng da hoặcthay thế tư vấn
+chuyênmôn.Việckiểmđếmhàngthựctếvàxácnhậnchứngtừvẫndonhânviênthựchiện.
+Đểthựchiệnđềtài,emkếthợpnghiêncứutàiliệu,khảosátcáchệthốngliênquan,
+phântíchyêucầu,thiếtkếvàxâydựngứngdụngthửnghiệm.HệthốngsửdụngASP.NET
+CoreMVC,EntityFrameworkCorevàcơsởdữliệuSQLServer;tíchhợpDeepSeekAPI,
+cổngthanhtoánPayOSvàthiếtbịESP32-S3.Phươngphápkiểmthửtheotìnhhuốngđược
+sửdụngđểđốichiếuhànhvicủahệthốngvớiyêucầu,tậptrungvàochứcnăngnghiệpvụ,
+phânquyền,tínhnhấtquáncủatồnkho,phảnhồiAIvàkếtnốithiếtbị.Kếtquảđượcxem
+xéttrongphạmvidữliệuvàđiềukiệnthửnghiệmcủađồán.
+Ngoàiphầnmởđầu,kếtluậnvàtàiliệuthamkhảo,báocáogồmbachương.Chương
+1–Tổngquantàiliệutrìnhbàybàitoán,khảosátcáchệthốngliênquanvàcơsởlýthuyết,
+côngnghệsửdụng.Chương2–Phươngphápthựchiệntrìnhbàyyêucầu,lựachọnphương
+án, thiết kế hệ thống và các quy trình xử lý. Chương 3 – Cài đặt thử nghiệm, kết quả và
+đánhgiátrìnhbàymôitrườngtriểnkhai,kếtquảxâydựng,kiểmthửvànhữnghạnchếcủa
+hệthống.
+
+PDF PAGE 24
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 3
+Chương 1: TỔNG QUAN TÀI LIỆU
+1.1 Tổng quan về đề tài
+1.1.1 Bối cảnh và nhu cầu thực tế
+Hoạtđộngkinhdoanhmỹphẩmcầnquảnlýđồngthờithôngtinsảnphẩm,nhucầukhách
+hàngvàtìnhtrạnghànghóa.Khilựachọnsảnphẩm,kháchhàngthườngquantâmđếnloại
+da,côngdụng,thànhphần,thươnghiệuvàngânsách.Trongmôitrườngtrựctuyến,những
+thông tin này cần được trình bày rõ ràng để người dùng có thể tìm kiếm, so sánh và lựa
+chọn.
+Bêncạnhviệccungcấpdanhmụcsảnphẩm,hệthốngcầnhỗtrợkháchhàngdiễnđạtnhu
+cầuvàthuhẹpphạmvilựachọn.Chẳnghạn,yêucầutìmsữarửamặtchodadầudướimột
+mứcgiánhấtđịnhbaogồmnhiềuđiềukiệncầnxửlýcùngnhau.Chứcnăngtìmkiếmbằng
+ngônngữtựnhiênvàhộithoạiAIđượcxemxéttrongđềtàinhằmhỗtrợnhữngtìnhhuống
+này.
+Đốivớicửahàng,dữliệuhànghóacầnphảnánhsốlượngtồn,vịtrílưutrữ,lôsảnphẩm
+vàhạnsửdụng.Nếuthôngtinbánhàngvàkhothiếuliênkết,hệthốngcóthểtiếpnhậnđơn
+vượtkhảnăngcungcấphoặcmấtthờigianđốichiếu.Vìvậy,dữliệudùngđểgiớithiệuvà
+tưvấnsảnphẩmcầngắnvớithôngtinquảnlýthựctế.
+Nhậndạngmãvạchgiúpliênkếtthaotáckiểmtrahànghóavớidữliệusảnphẩm.Thiết
+bị kết nối mạng có thể bổ sung chức năng trao đổi trạng thái và báo hiệu cho nhân viên.
+Tuynhiên,kếtquảnhậndạngchưađồngnghĩavớiviệcđãkiểmđếmđúngsốlượnghoặc
+hoànthànhnghiệpvụkho.
+Từnhu cầutrên,đềtàixâydựngMyPhamAItheohướngkếthợpwebsitebánmỹ phẩm,
+tư vấn bằng AI và quản lý nhập xuất kho có hỗ trợ thiết bị IoT. Trọng tâm là tổ chức các
+thànhphầnphốihợptrênnguồndữliệuthốngnhất,đồngthờikiểmsoátrõthờiđiểmphát
+sinhthayđổinghiệpvụ.
+
+PDF PAGE 25
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 4
+1.1.2 Bài toán cần giải quyết
+Bàitoánthứnhấtlàhỗtrợkháchhàngtìmkiếmvàlựachọnmỹphẩm.Hệthốngcầntiếp
+nhậnyêucầubằngngônngữtựnhiên,xácđịnhđiềukiệntìmkiếmvàtruyxuấtsảnphẩm
+phù hợp. Với chức năng hội thoại, phản hồi cần dựa trên dữ liệu được cung cấp, hỏi bổ
+sungkhithiếuthôngtinvàthểhiệngiớihạncủanộidungtưvấn.
+Bàitoánthứhailàquảnlýhoạtđộngbánhàngvànhậpxuấtkho.Hệthốngcầnlưuthông
+tin sản phẩm, đơn hàng, thanh toán và chứng từ; kiểm tra số lượng hợp lệ; hạn chế xuất
+vượttồnvàcậpnhậtlặp.Thôngtingiaodịchphảiđủđểtracứuvàđốichiếukhiphátsinh
+sailệch.
+Bài toán thứ ba làkết nối thiết bị hỗ trợ nghiệp vụ. Camera hoặcmáy quét cung cấp mã
+nhậndạngsảnphẩm,cònESP32-S3nhậntrạngtháiđểđiềukhiểnLED.Dữliệunhậndạng,
+trạngtháibáohiệuvàkếtquảxácnhậnchứngtừcầnđượcphânbiệtnhằmtránhhiểunhầm
+tínhiệuquétthànhcônglàđãcậpnhậtkho.
+Ngoài ra, đề tài xem xét việc sử dụng dữ liệu xuất kho lịch sử để dự báo nhu cầu và đề
+xuấtnhậphàng.Kếtquảđóngvaitròthamkhảo,khôngtựđộngtạochứngtừhoặcthaythế
+quyếtđịnhcủangườiquảnlý.Toànbộchứcnăngcầnđượckiểmsoáttheoquyềncủakhách
+hàng,nhânviênvàquảntrịviên.
+1.2 Khảo sát các hệ thống liên quan
+1.2.1 Các hệ thống hiện có
+a) L’Oréal Paris Beauty Genius
+BeautyGeniuslàtrợlýlàmđẹpứngdụngAIcủaL’OréalParis,cungcấphìnhthứctrao
+đổivàđềxuấtsảnphẩmtheonhucầungườidùng.Hệthốnglàmộtvídụthamkhảovềcách
+sửdụnghộithoạiđểhỗtrợtiếpcậnthôngtinvàlựachọnmỹphẩm.[18]
+Đối với MyPhamAI, nội dung đáng tham khảo là cách tiếp nhận yêu cầu và trình
+bàygợiýtrong quátrình trao đổi.Tuy nhiên,dữliệuvàphạmvi sảnphẩmcủađề tàicần
+đượctổchứcriêngtheo danh mụccửahàng.Việctham khảokhông đồngnghĩacóthểsử
+dụngkếtquảhoặckiếnthứccủahệthốngthươngmạithaychodữliệuđãkiểmchứng.
+
+PDF PAGE 26
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 5
+b) Phần mềm quản lý cửa hàng mỹ phẩm KiotViet
+Theo giới thiệu của nhà cung cấp, KiotViet hỗ trợ quản lý mỹ phẩm theo thương hiệu,
+màusắc,dungtích;theodõihạnsửdụngtheolô;quảnlýkhuyếnmại,lịchsửmuasắmvà
+báocáokinhdoanh. Nhữngchứcnăngnàyliênquan trựctiếpđếnviệctổchứcdữ liệuvà
+vậnhànhcửahàngmỹphẩm.[19]
+Đề tài tham khảo cách phân biệt thông tin sản phẩm với thông tin lô hàng, đồng thời liên
+kếtbánhàngvớitồnkho.Đâylàcơsởđểxácđịnhcácnhómdữliệuvàtìnhhuốngnghiệp
+vụcầncótronghệthốngthửnghiệm.
+c) Phần mềm quản lý cửa hàng mỹ phẩm Sapo
+Sapogiớithiệugiảiphápquảnlýcửahàngmỹphẩmvớicácchứcnăngquảnlýhànghóa,
+tồnkho,kháchhàngvàbánhàng.Nhàcungcấpcũngmôtảviệcsửdụngmáyquétmãvạch
+hoặcđiệnthoạiđểhỗtrợkiểmkê.[20]
+Nội dung này được tham khảo khi thiết kế sự liên kết giữa thao tác nhận dạng hàng hóa
+và phần mềm quản lý. Tuy nhiên, việc hỗ trợ quét mã vạch chưa đủ để xác định toàn bộ
+kiếntrúcIoThoặccơchếxửlýdữliệucủasảnphẩmthươngmại.
+1.2.2 So sánh và đánh giá
+Dựa trên mục tiêu của đề tài, các hệ thống được so sánh theo chức năng tư vấn, quản lý
+hànghóavàkhảnănghỗtrợghinhậndữliệutừthiếtbị.
+Tiêu chí
+L’Oréal Paris
+Beauty Genius
+KiotViet Sapo
+Trọngtâmchức
+năng
+Tưvấnlàmđẹpvà
+đềxuấtsảnphẩm
+Quảnlýbánhàng
+vàvậnhànhcửa
+hàng
+Quảnlýbánhàng
+vàhànghóatrên
+nhiềukênh
+Tưvấnbằnghội
+thoạiAI
+Cómôtảtrongtài
+liệu
+Chưaxácđịnhtừtài
+liệukhảosát
+Chưaxácđịnhchức
+năngtưvấnmỹ
+
+PDF PAGE 27
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 6
+phẩmchuyênbiệttừ
+tàiliệukhảosát
+Phạmvisảnphẩm
+Sảnphẩmthuộc
+L’OréalParis
+Danhmụchànghóa
+củacửahàng
+Danhmụchànghóa
+củacửahàng
+Quảnlýtồnkho
+Khôngđượcđềcập
+trongtàiliệukhảo
+sát
+Có Có
+Theodõihạnsử
+dụngtheolô
+Khôngđượcđềcập
+trongtàiliệukhảo
+sát
+Cómôtả Cầnkhảosátthêm
+Hỗtrợthiếtbịghi
+nhậnhànghóa
+Khôngđượcđềcập
+trongtàiliệukhảo
+sát
+Cầnkhảosátthêm
+Cómôtảsửdụng
+máyquétmãvạch
+hoặcđiệnthoại
+Nộidungtham
+khảochođềtài
+Tươngtácvàgợiý
+sảnphẩmbằngAI
+Tổchứcdữliệuvà
+nghiệpvụquảnlý
+Quảnlýtậptrung
+vàhỗtrợkiểmkê
+Bảng1.1.Sosánhcáchệthốngđượckhảosát
+Từbảngsosánh,cóthểnhậnthấycáchệthốngcótrọngtâmpháttriểnkhácnhau.Beauty
+Geniuscungcấphướngtiếpcậnvềtưvấnvàcánhânhóatươngtác,trongkhiKiotVietvà
+Sapocungcấpnhiềuchứcnăngphụcvụquảnlýhoạtđộngkinhdoanh.Đâylànhữnghướng
+thamkhảobổsungchonhaukhixâydựngMyPhamAI.
+Đốivớibàitoáncủađềtài,yêucầucầnnghiêncứulàsự liênkếtgiữanộidung tư vấnvà
+dữliệuhànghóathựctế.Sảnphẩmđượcđềxuấtcầncóthôngtinrõràng,thuộcdanhmục
+đangquảnlývàđượckiểmtratìnhtrạngcònhàng.Đồngthời,dữliệughinhậntừthiếtbị
+cầnđiquabướcxácthựctrướckhilàmthayđổisốlượngtồnkho.
+Quađó,đềtàilựachọntậptrungvàomộtquytrìnhtíchhợpcóphạmviphùhợpvớiđồán:
+tiếpnhậnnhucầutưvấn,tracứusảnphẩm,hỗtrợđềxuấtvàquảnlýbiếnđộnghànghóa
+
+PDF PAGE 28
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 7
+thôngquakếtnốithiếtbị.Đâylàđịnhhướngthiếtkếrútratừquátrìnhkhảosát,chưaphải
+kếtluậnvềmứcđộvượttrộisovớicácgiảiphápthươngmại.
+1.2.3 Định hướng xây dựng hệ thống MyPhamAI
+MyPhamAIđượcđịnhhướngthànhứngdụngwebsửdụngchungdữliệuchotracứu,tư
+vấn,muasắmvàquảnlýkho.Dữliệusảnphẩmgồmthôngtinmôtả,thươnghiệu,giábán
+và các thuộctính phục vụ lựa chọn mỹ phẩm. Thông tin lô, hạn sử dụng và tồn kho được
+tổchứcđểhỗtrợnghiệpvụhànghóa.
+ChứcnăngAIđượctíchhợpthôngquadịchvụcósẵn,tậptrungvàophântíchyêucầuvà
+tạonộidungtraođổi.Ứngdụngchịutráchnhiệmtruyvấnsảnphẩm,kiểmtrađiềukiệnvà
+xử lýgiao dịch. Phạmvi nàygiúpphânbiệtnhiệm vụ củamôhình ngônngữ vớicác quy
+tắccầnthựchiệnchínhxácbằngphầnmềm.
+Thiếtbịhỗtrợkhođượctriểnkhaitheohướngnhậndạngmãvạchvàbáohiệutrạngthái.
+Nhânviên vẫnkiểmtrahàngthựctế, nhậpsố lượng vàxác nhận chứng từ. Đồngthời,dữ
+liệulịchsửđượcsửdụngđểxâydựngchứcnăngdựbáođơngiản,tạocơsởchođánhgiá
+vàpháttriểntiếptheo.
+1.3 Cơ sở lý thuyết
+1.3.1 Thương mại điện tử trong lĩnh vực mỹ phẩm
+Trong phạm vi đề tài, hoạt động thương mại điện tử được tổ chức thành quá trình giới
+thiệusảnphẩm,tiếpnhậnnhucầu,đặthàng,thanhtoánvàtheodõigiaodịchquawebsite.
+Mô hình hướng đến cửa hàng cung cấp sản phẩm trực tiếp cho khách hàng, với giao diện
+phùhợpchocảtracứuvàmuasắm.
+Mỹphẩmcónhiềuthuộctínhcầnthểhiệnrõnhưcôngdụng,thànhphần,loạidaphùhợp,
+dung tích, thương hiệu và giá bán. Các thuộc tính này vừa phục vụ hiển thị vừa tạo điều
+kiệntìmkiếm.Việcchuẩnhóadữliệugiúpngườidùngsosánhsảnphẩmvàgiúpứngdụng
+xácđịnhđiềukiệntruyvấn.
+
+PDF PAGE 29
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 8
+Một quy trình mua sắm cơ bản gồm lựa chọn sản phẩm, thêm vào giỏ hàng, cung cấp
+thông tin nhận hàng, chọn phương thức thanh toán và xác nhận đơn. Phía cửa hàng tiếp
+nhận, kiểm tra khả năng đáp ứng và cập nhật tiến trình xử lý. Các trường hợp hủy hoặc
+hoàntrảcầnđượcphânbiệtvớiquytrìnhgiaothànhcông.
+Dữ liệu giao dịchphải phản ánhthông tin tại thời điểm phátsinh. Vìvậy, tên sản phẩm,
+đơn giá và số lượng trong đơn cần được lưu để tra cứu lịch sử, thay vì chỉ phụ thuộc vào
+dữliệusảnphẩmhiệnhành.Địachỉnhậnhàngcũngcầnđượcghinhậntheođơnđểtránh
+thayđổikhikháchhàngcậpnhậtthôngtincánhân.
+ĐốivớiMyPhamAI,tưvấnlàbướchỗtrợtrướchoặctrongquátrìnhmuasắm.Gợiýtừ
+AI không tự tạo đơn; khách hàng vẫn lựa chọn sản phẩm và xác nhận giao dịch qua giao
+diện.Cáchtổchứcnàyduytrìquyềnkiểmtracủangườidùngtrướckhiphátsinhnghĩavụ
+thanhtoán.
+1.3.2 Quản lý sản phẩm, bán hàng và tồn kho
+a) Quản lý sản phẩm và lô hàng
+Sản phẩm làdữ liệu trung tâm, được liênkếtvớigiỏ hàng, đơn hàng, chứng từ và thông
+tinphụcvụtưvấn.Mỗisảnphẩmcầncómãđịnhdanhvàcácthuộctínhnhấtquán.Những
+biếnthểcógiáhoặcsốlượngquảnlýriêngcầnđượcphânbiệtđểtránhgộpsaidữliệu.
+Thôngtinsảnphẩmvàlôhàngcóvaitròkhácnhau.Sảnphẩmmôtảmặthàng,trongkhi
+lôphảnánhmộtnhómhàngcụthểcóngàysảnxuất,hạnsửdụnghoặcgiánhậptươngứng.
+Mộtsảnphẩmcóthểthuộcnhiềulô,cònsốlượngtồncầnxácđịnhtheophạmvikhovàlô
+đangquảnlý.
+Mã vạch hỗ trợ biểu diễn dữ liệu định danh để thiết bị có thể đọc. Theo GS1, mã định
+danh sản phẩm và ký hiệu mã vạch có liên hệ nhưng không đồng nhất: mã định danh xác
+địnhmặthàng,cònmãvạchlàphươngtiệnbiểudiễnđểthunhậntựđộng.[25]
+b) Đơn hàng và thanh toán
+
+PDF PAGE 30
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 9
+Đơnhàngghinhậnyêucầumuavàtiếntrìnhthựchiện,cònthanhtoánphảnánhtìnhtrạng
+thutiền.Hainhómtrạngtháicóliênquannhưngcầnđượctheodõiriêng.Mộtđơnđãthanh
+toánchưađồngnghĩađãxuấtkhohoặcgiaothànhcông.
+Các giá trị như tổng tiền, tiền giảm và phí vận chuyển phải được xác định bằng quy tắc
+thống nhất tại máy chủ. Dữ liệu do trình duyệt gửi cần được kiểm tra lại, đặc biệt khi có
+thayđổigiáhoặckhuyếnmãigiữathờiđiểmxemhàngvàxácnhận.
+c) Nhập xuất và kiểm kê
+Trongcùngkỳvàphạmviquảnlý,sốlượngtồncóthểđốichiếutheoquanhệ:
+Tồncuốikỳ=Tồnđầukỳ+Tổngnhập−Tổngxuất+Điềuchỉnhtăng−Điềuchỉnhgiảm.
+Điều chỉnh phải có căn cứ, chẳng hạn kết quả kiểm kê hoặc nghiệp vụ xử lý hàng hóa.
+Mỗibiếnđộngcầnlưuthôngtinliên quanđến thời điểm,ngườithựchiện vàchứngtừ để
+phụcvụtruyvết.
+Cần phân biệt tồn thực tế với lượng có thể tiếp tục bán. Khi áp dụng giữ hàng cho đơn,
+lượng khả dụng được xác định bằng tồn thực tế trừ lượng đang giữ. Thời điểm giữ, giải
+phóngvàtrừkhophảithốngnhấtđểtránhtínhtrùng.
+d) Nhất quán dữ liệu
+Xácnhậnchứngtừthườngliênquanđếnnhiềuthayđổi:trạngtháiphiếu,sốlượngtồnvà
+lịchsử.Nhữngthayđổinàycầnđượcxửlýđồngbộđểtránhlưumộtphầnnghiệpvụ.Đồng
+thời, ứng dụng phải kiểm tra yêu cầu gửi lặp và trường hợp nhiều thao tác cùng tác động
+đếnmộtlượnghàng.
+Kiểmkêlàquátrìnhsosánhsốlượngghisổvớikếtquảkiểmđếm.Chênhlệchcầnđược
+kiểmtranguyênnhântrướckhiđiềuchỉnh.Việcquétđúngmãchỉhỗtrợnhậndạng,không
+tựchứngminhsốlượngthựctếhoặcthaythếphêduyệtnghiệpvụ.
+1.3.3. Trí tuệ nhân tạo và tư vấn dựa trên dữ liệu
+Trongđềtài,AIđượcsửdụngđểxửlýyêucầubằngngônngữtựnhiênvàtạophảnhồi.
+TìmkiếmbằngAIhỗtrợxácđịnhđiềukiệntừcâungườidùngnhập;hộithoạihỗtrợgiải
+
+PDF PAGE 31
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 10
+thích và gợi ý theo nhu cầu. Đây là hình thức ứng dụng mô hình có sẵn thông qua API,
+khôngphảitựhuấnluyệnmôhìnhtừđầu.
+Một giới hạn cần xem xét là khả năng tạo nội dung thiếu căn cứ. Nghiên cứu của Lewis
+vàcộngsựđềxuấtkếthợpmôhìnhsinhvớicơchếtruyxuấtthôngtin,thườngđượcgọilà
+Retrieval-AugmentedGeneration,nhằmkhaithácnguồntrithứcbênngoàikhitạocâutrả
+lời.[21]
+ĐốivớiMyPhamAI,địnhhướngphùhợplàlấydữliệusảnphẩmliênquanlàmngữcảnh.
+Ứngdụngtiếpnhậncâuhỏi,xácđịnhđiềukiện,truyxuấtdữliệuvàchuẩnbịnộidunggửi
+đếnmôhình.Phảnhồicầnđượcxửlýtrướckhihiểnthị.Mứcđộtươngđồngvớimộtkiến
+trúc RAG cụ thể phải căn cứ vào cách triển khai; việc truy vấn cơ sở dữ liệu không mặc
+nhiênđồngnghĩasửdụngtìmkiếmvector.
+Các điều kiện có thể xác định chính xác như mã sản phẩm, khoảng giá, trạng thái kinh
+doanhvàsốlượngkhảdụngcầnđượckiểmtrabằngphầnmềm.Môhìnhhỗtrợphântích
+ngônngữ vàdiễngiải,không đượcxem lànguồnquyếtđịnhduynhấtchocácgiátrịgiao
+dịch.
+Khithiếuthôngtin,hệthốngcầnhỏibổsunghoặcnêugiớihạn.Nộidungtư vấnchỉhỗ
+trợlựachọnmỹphẩm,khôngđượctrìnhbàynhưchẩnđoánhoặcchỉđịnhđiềutrị.Những
+thôngtinvềthànhphầnvàcôngdụngphảiđượcchuẩnhóatheonguồncóthểkiểmchứng.
+Đánh giá chức năng AI cần tách khả năng xử lý của ứng dụng khỏi chất lượng phản hồi
+môhình.Kiểmthửmôphỏngcóthểkiểmtraviệcđọcdữliệu,truyvấnvàxửlýlỗi;đánh
+giágợiýthựctếcầncócâuhỏi,tiêuchíchấmvàphảnhồitừdịchvụthật.
+1.3.4. Internet vạn vật và thiết bị hỗ trợ quản lý kho
+Internetvạnvật,hayIoT,liênquanđếncácthiếtbịcóphầncứng,phầnmềmvàkhảnăng
+kếtnốiđểtươngtác,traođổidữliệu.Tronghệthốngquảnlý,thiếtbịcóthểcungcấpthông
+tinhoặcthựchiệnhànhđộngtheotrạngtháinhậnđược.[24]
+PhạmviIoTcủađềtàitậptrungvàothiếtbịESP32-S3kếtnốivớimáychủvàđiềukhiển
+LED báo hiệu. Camera hoặc máy quét đảm nhiệm thu nhận mã vạch; máy chủ đối chiếu
+
+PDF PAGE 32
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 11
+sản phẩm; thiết bị nhận trạng thái để thể hiện kết quả. Những vai trò này cần được phân
+biệttrongmôtảhệthống.
+Mộtcáchtraođổilàtruyvấnđịnhkỳ,trongđóthiếtbịchủđộnggửiyêucầuđểlấytrạng
+tháimới. Cáchnàythuậntiện triểnkhai trongphạmvinhỏ,nhưngđộtrễvàsốlượng yêu
+cầuphụthuộcchukỳtruyvấn.Khimởrộngnhiềuthiếtbị,cầnxemxétkhảnăngphânbiệt
+thiếtbịvàphânphốiđúngtrạngthái.
+Dữ liệu thiết bị phải được kiểm tra theo mục đích sử dụng. Mã nhận dạng không hợp lệ
+khôngđượclàmphátsinhthayđổikho.Mấtkếtnốibáohiệucũngcầnđượcphânbiệtvới
+lỗi nghiệp vụ: chứng từ đã lưu hợp lệ không được thay đổi chỉ vì LED chưa nhận được
+trạngthái.
+Ưuđiểmcủagiảipháplàbổsungtínhiệuhỗtrợnhânviênvàliênkếtthaotácnhậndạng
+với phần mềm. Giới hạn là chưa thay thế kiểm đếm, kiểm tra chất lượng hoặc xác nhận
+chứngtừ.Hiệuquảthựctếcầnđượcđánhgiábằngthửnghiệmthiếtbị,kếtnốivàquytrình
+sửdụng.
+1.3.5. Dự báo nhu cầu và đề xuất nhập hàng
+Dữliệuxuấtkhotheothờigiancóthểđượcsửdụngđểphântíchbiếnđộngvàhỗtrợlập
+kế hoạch. Theo NIST, chuỗi thời gian có thể chứa cấu trúc như xu hướng, tương quan và
+biến động mùa vụ; những yếu tố này cần được xem xét khi lựa chọn phương pháp phân
+tích.[13]
+Trungbìnhtrượtsửdụngcácquansáttrongmộtkhoảngđểlàmgiảmảnhhưởngcủabiến
+động ngắn hạn. Với trọng số khác nhau, dữ liệu có thể được ưu tiên theo mục đích phân
+tích.Tuynhiên,bướclàmtrơndữliệuvàphươngántạodựbáocầnđượcgiảithíchriêng,
+tránhxemmộtcôngthứctrungbìnhlàmôhìnhđãđượcchứngminhphùhợp.[12]
+Trongđề tài, dữliệu xuất90ngày đượctổnghợpthànhbakhoảng30ngàyvàgántrọng
+sốưutiênkhoảnggầnnhất.Kếtquảđượcđiềuchỉnhbằnghệsốxuhướng,sauđókếthợp
+
+PDF PAGE 33
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 12
+tồnan toàn vàtồn hiện tại đểtính lượng đề xuấtnhập. Công thức vàtham sốcụ thể được
+trìnhbàytạiChương2.
+Phươngpháp cóưuđiểmđơngiản, dễtriểnkhaivàtruy vết.Hạnchếlàchưaxétđầyđủ
+mùavụ,khuyếnmãi,thờigiancungứngvàhàngđangnhập.Lượngxuấtcũngcóthểthấp
+hơnnhucầuthựcnếusảnphẩmtừnghếthàng,vìvậycầnthậntrọngkhidiễngiải.
+Kết quảphảiđược đánh giábằng dữ liệu ởcáckỳ tiếp theovà so sánh với phương pháp
+cơ sở.Ví dụ phép tính hoặc ảnh giao diện chỉ minh họa hoạt động. AI có thể diễn giải số
+liệu,nhưngkhôngthaythếphéptínhhoặcbằngchứngvềđộchínhxác.
+1.4 Công nghệ và công cụ sử dụng
+1.4.1. Công nghệ xây dựng ứng dụng web
+MyPhamAIsửdụngASP.NETCoreMVCvàngônngữC#đểxâydựngứngdụng.Theo
+Microsoft, MVC phân chia ứng dụng thành Model, View và Controller. Yêu cầu được
+chuyển đến Controller để phốihợp xử lý, làm việc với dữ liệuvàlựachọn kếtquảtrả về.
+Sựphânchianàyhỗtrợtổchứctráchnhiệmvàkiểmthửtừngthànhphần.[2]
+Trong đề tài, giao diện được xây dựng bằng Razor View kết hợp HTML, CSS và
+JavaScript. Giao diện tiếp nhận thao tác và hiển thị dữ liệu, còn những quyết định ảnh
+hưởngđếnquyềntruycập,giátrịđơnvàtồnkhođượckiểmtratạimáychủ.Cácnghiệpvụ
+đượctổchứcquathànhphầnxửlýđểhạnchếtậptrungtoànbộlogicvàoController.
+Ứng dụng phân biệt xác thực và phân quyền. Xác thực xác định danh tính; phân quyền
+xác định người dùng được phép thực hiện hành động nào. Đây là hai nhiệm vụ liên quan
+nhưngkhácnhautrongASP.NETCore.[7]
+Cácnhómquyền củaMyPhamAI được xácđịnhtheo phạm vikhách hàng,nhânviênvà
+quảntrịviên.Ngoàikiểmsoáttruycậpchứcnăng,máychủcầnkiểmtraquyềnđốivớidữ
+liệucụthể,chẳnghạnkháchhàngchỉđượcxemđơnthuộctàikhoảncủamình.
+
+PDF PAGE 34
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 13
+Ưuđiểmcủaphươngánlàthuậntiệnxâydựngbiểumẫuvàquảnlýnghiệpvụtrongmột
+ứng dụng thốngnhất.Tuy nhiên,việcsử dụng nềntảngkhông tự bảođảm tính đúng đắn;
+cácquytắcxửlý,kiểmtradữliệuvàtổchứcmãnguồnvẫncầnđượcthiếtkếvàkiểmthử.
+1.4.2. Hệ quản trị cơ sở dữ liệu và công cụ truy cập dữ liệu
+SQLServerđượcsửdụngđểtổchứcdữliệuquanhệ.Dữliệuđượclưutrongbảngvàliên
+kếttheocấutrúcphụcvụtruyvấn,cậpnhật.Đâylàcơsởđểxâydựngcácnhómthôngtin
+ngườidùng,sảnphẩm,đơnhàngvàchứngtừcủađềtài.[3]
+EntityFrameworkCorelàcôngcụánhxạđốitượng–quanhệ,chophépứngdụng.NET
+làmviệcvớicơsởdữ liệuthôngquacáclớpđốitượng. Môhình gồmcáclớp thựcthểvà
+đốitượng ngữ cảnh phụcvụ truy vấn,lưu dữ liệu; migration hỗ trợ thayđổicấu trúc theo
+môhình.[6]
+MyPhamAIsửdụngcácquanhệđểliênkếtđơnvớichitiết,sảnphẩmvớithuộctính,kho
+vớilôvàchứngtừ.Khóangoạihỗtrợkiểmsoátthamchiếu,cònràngbuộcduynhấtđược
+xemxétđốivớimãnghiệpvụvàcáccặpdữliệukhôngđượctrùng.
+Cácgiátrịtổnghợpnhưtổngtiền,chênhlệchkiểmkêvàsốlượngtồnphảituântheoquy
+tắcthốngnhất.Dữliệulưutạithờiđiểmgiaodịchcầnđượcphânbiệtvớidữliệuhiệnhành
+đểbảotoànkhảnăngtracứulịchsử.
+Trongmôitrườngtrựctuyến,đềtàisửdụngAzureSQLDatabase.Microsoftmôtảđâylà
+dịchvụcơsởdữliệuquanhệđượcquảnlýtrênAzure.[15]
+Ưuđiểmcủaphươngánlàthuậntiệnliênkếtcácdữliệunghiệpvụ.Hạnchếcầnchúýlà
+độphứctạpkhidữliệutăngvànhiềuthaotáccậpnhậtđồngthời.ViệcdùngEFCorekhông
+thaythếcáckiểmtratrạngthái,giaodịchvàđiềukiệnsốlượng.
+1.4.3. Công nghệ tích hợp AI, thanh toán và thiết bị
+a) Dịch vụ DeepSeek
+DeepSeek cungcấpAPI đểứngdụnggửiyêucầuvànhậnphảnhồitừmôhình. Tàiliệu
+hướngdẫnsửdụngkhóaAPIvànộidungthôngđiệptronglờigọidịchvụ.[8]
+
+PDF PAGE 35
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 14
+Trong MyPhamAI, yêu cầu được chuẩn bị và gửi từ máy chủ. Dữ liệu đầu vào gồm câu
+hỏivàngữcảnhcầnthiết;phảnhồiđượcxử lýđểphụcvụtìmkiếm hoặchộithoại.Khóa
+dịchvụđượcquảnlýphíamáychủ,khôngđưavàomãgiaodiệncôngkhai.
+Cáchtíchhợpgiúptậptrungvàobàitoánứngdụngmàkhôngcầntựhuấnluyệnmôhình.
+Đổilại,chấtlượngvàthờigianphảnhồiphụthuộcdịchvụbênngoài.Hệthốngcầnxửlý
+lỗikếtnối,quáthờigianchờvàphảnhồikhôngphùhợp.
+b) Thanh toán PayOS
+PayOS cung cấptàiliệu tích hợp tạo liên kết thanh toán,tiếpnhậnwebhook và kiểm tra
+chữ ký dữ liệu. Những cơ chế này là cơ sở cho việc kết nối ứng dụng với dịch vụ thanh
+toán.[23]
+Đối với đề tài, máy chủ tạo giao dịch từ thông tin đơn và kiểm tra kết quả trước khi cập
+nhật.Nộidungtrảvềcầnđượcđốichiếuvớisốtiềnvàđơntươngứng.Trạngtháiđãxửlý
+phảiđượckiểmtrakhithôngbáogửilặpđểhạnchếghinhậnnhiềulần.
+c) Thiết bị ESP32-S3
+ESP32-S3đượcsửdụngtrongchứcnăngbáohiệu.TàiliệuEspressifmôtảkhảnăngthực
+hiệnyêucầuHTTPvàHTTPStừứngdụngtrênthiếtbị,cungcấpcơsởthamkhảochotrao
+đổidữliệuvớimáychủ.[22]
+Trong phạm vi triển khai, thiết bị truy vấn trạng thái do MyPhamAI cung cấp và điều
+khiển LED RGB. Máy chủ chịu trách nhiệm xử lý tra cứu và nghiệp vụ; thiết bị thể hiện
+trạng thái nhận được. Cần kiểm tra kết nối,xácthực và cách phân biệt trạng thái để tránh
+báohiệukhôngđúngtìnhhuống.
+1.4.4. Công cụ phát triển, triển khai và kiểm thử
+Quátrìnhpháttriểnsửdụngmôitrườnglậptrình.NET,côngcụlàmviệcvớiSQLServer
+vàGitđểquảnlýphiênbản.Cáccôngcụđượcsửdụngnhằmxâydựngứngdụng,kiểmtra
+dữliệu,theodõithayđổivàxửlýlỗitrongquátrìnhthựchiện.
+ỨngdụngđượctriểnkhaitrênAzureAppService.Đâylàdịchvụhỗtrợlưutrữứngdụng
+webvàAPItheomôhìnhđượcquảnlý.[14]
+
+PDF PAGE 36
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 15
+Việctriểnkhaitrựctuyếntạođiềukiệnthửnghiệmtrênmáytínhvàđiệnthoại,đồngthời
+kếtnốivớidịchvụAI,thanhtoánvàthiếtbị.Tuynhiên,kếtquảthửnghiệmphảiđượcdiễn
+giảitronggiớihạntàinguyênvàmôitrườngsửdụng,khôngmặcnhiênthểhiệnkhảnăng
+phụcvụquymôlớn.
+Kiểmthử được tổchứctheo cácnhómbánhàng, quảnlýkho,AI, thanhtoán, thiếtbịvà
+phânquyền.Mỗitrườnghợpcầncódữliệuđầuvào,kếtquảmongđợivàkếtquảthựctế.
+Những tình huống quan trọng gồm xuất vượt tồn, xác nhận lặp, dữ liệu không hợp lệ và
+dịchvụbênngoàikhôngkhảdụng.
+Kiểm thử tự động giúp lặp lại các tình huống xử lý với dữ liệu xác định. Kiểm thử tích
+hợpthựctếcầnđượcthựchiệnđểđánhgiádịchvụvàphầncứng.Việcphânbiệthaiphạm
+vi giúp báo cáo phản ánh đúng bằng chứng, tránh dùng kết quả mô phỏng để kết luận về
+chấtlượngtưvấnhoặcđộổnđịnhthiếtbị.
+Những kiến thức và công nghệ trên là cơ sở cho quá trình phân tích yêu cầu, lựa chọn
+phươngánvàthiếtkếMyPhamAIởChương2.Kếtquảtriểnkhaivàgiớihạnthựcnghiệm
+đượctrìnhbàytạiChương3.
+Chương 2: PHƯƠNG PHÁP THỰC HIỆN
+2.1 Phân tích yêu cầu hệ thống
+- Phân tích yêu cầu là bước xác định đối tượng sử dụng, chức năng và các điều kiện vận
+hành mà hệ thống cần đáp ứng. Đối với MyPhamAI, nội dung phân tích tập trung vào ba
+
+PDF PAGE 37
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 16
+nhómhoạtđộngchính:hỗtrợkháchhàngtìmhiểuvàlựachọnmỹphẩm;quảnlýsảnphẩm,
+bánhàngvànhậpxuấtkho;kếtnốidịchvụAIvàthiếtbịIoT.
+-Cácyêucầuđượcxâydựngtheođịnhhướngliênkếtdữliệugiữacácthànhphần.Thông
+tinsửdụngtrongtưvấncầngắnvớidanhmụcsảnphẩmđangquảnlý,trongkhicácgiao
+dịchnhậpxuấtphảiđượckiểmtravàghinhậnđểbảođảmtínhnhấtquáncủasốlượngtồn
+kho.
+2.1.1. Các tác nhân sử dụng hệ thống
+Tác nhân là người dùng hoặc hệ thống bên ngoài có tương tác với MyPhamAI. Các tác
+nhânđượcxácđịnhtheovaitròvàphạmvithựchiệnnghiệpvụ.
+a) Khách truy cập
+Khách truy cập là người chưa đăng nhập vào hệ thống. Tác nhân này có thể xem danh
+mục, tìm kiếm và tra cứu thông tin sản phẩm. Khách truy cập cũng có thể tiếp cận chức
+năng tư vấn theo phạm vi được cho phép và đăng ký tài khoản để sử dụng các chức năng
+cầnxácthực.
+b) Khách hàng
+Kháchhànglàngườicótàikhoảnvàđãđăngnhập.Ngoàicácchứcnăngtracứusảnphẩm,
+kháchhàngcóthểquảnlýthôngtincánhân,sửdụnggiỏhàng,đặthàngvàtheodõilịchsử
+muasắmcủamình.
+Trongquátrìnhtưvấn,kháchhàngcungcấpnhucầu,ngânsáchvàthôngtinliênquanđể
+hệthốnghỗtrợlựachọnsảnphẩm.Kháchhàngcótráchnhiệmkiểmtrathôngtinđơntrước
+khixácnhậnđặthàng.
+c) Nhân viên bán hàng
+Nhân viên bán hàng thực hiện các công việc liên quan đến tiếp nhận và xử lý đơn hàng.
+Tácnhânnàyđượcphéptracứusảnphẩm,kiểmtratìnhtrạngcònhàng,cậpnhậttiếntrình
+xửlýđơnvàhỗtrợkháchhàngtrongphạmviđượcphânquyền.
+d) Nhân viên kho
+Nhân viên kho phụ trách các nghiệp vụ nhập hàng, xuất hàng, kiểm tra tồn kho và đối
+chiếusố lượng thực tế.Khi sử dụng thiếtbịIoT, nhânviênkho kiểm tra dữliệuđược ghi
+nhận,bổsungthôngtincầnthiếtvàxácnhậnchứngtừtheoquytrình.
+
+PDF PAGE 38
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 17
+Vaitrònhânviênbánhàngvànhânviênkhocóthểđượcgiaochocùngmộtngườitrong
+môhìnhcửahàngnhỏ,nhưngquyềnthaotácvẫncầnđượcxácđịnhrõ.
+e) Quản trị viên
+Quảntrịviênchịutráchnhiệmquảnlýtàikhoản,phânquyền,danhmụcvàthôngtinsản
+phẩm. Tác nhân này đồng thời theo dõi hoạt động của hệ thống, xem báo cáo và quản lý
+nhữngcấuhìnhđượccungcấp.
+Cácthaotácảnhhưởngđếndữliệunghiệpvụcầnđượckiểmsoátvàlưulịchsửđểphục
+vụkiểmtra.
+f) Dịch vụ AI
+DịchvụAIlàtácnhân bênngoàitiếpnhậnyêucầutư vấndomáychủgửiđếnvàtrảvề
+nộidungphảnhồi.Dịchvụnàyđượccungcấpngữcảnhcầnthiếtđểhỗtrợgiảiđáp,diễn
+giảivàđềxuấtsảnphẩm.
+AI không được trực tiếp thay đổi giá bán, số lượng tồn kho hoặc trạng thái đơn hàng.
+Những thay đổi nghiệp vụ phải được thực hiện thông qua chức năng của MyPhamAI và
+quyềncủangườidùngtươngứng.
+g) Thiết bị IoT
+Thiết bị IoT hỗ trợ thu thập hoặc nhận dạng thông tin hàng hóa và truyền dữ liệu về hệ
+thống. Dữ liệu này là đầu vào phục vụ nghiệp vụ nhập xuất kho, cần được kiểm tra trước
+khighinhậnvàochứngtừ.
+2.1.2. Yêu cầu chức năng
+Cácyêucầuchứcnăngđượcphânchiatheonhómnghiệpvụnhưsau:
+Mã yêu cầu Nhóm chức năng Nội dung yêu cầu
+CN01 Quảnlýtàikhoản
+Chophépđăngký,đăng
+nhập,đăngxuấtvàcậpnhật
+thôngtincánhân;kiểm
+soáttruycậptheovaitrò.
+CN02 Tracứusảnphẩm Hiểnthịdanhsách,chitiết
+sảnphẩm;hỗtrợtìmkiếm
+
+PDF PAGE 39
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 18
+vàlọctheocácthuộctính
+đượcquảnlý.
+CN03 TưvấnmỹphẩmbằngAI
+Tiếpnhậncâuhỏi,xácđịnh
+nhucầu,yêucầubổsung
+thôngtinvàhỗtrợđềxuất
+sảnphẩmdựatrêndữliệu
+hệthống.
+CN04 Quảnlýgiỏhàng
+Chophépthêm,xóasản
+phẩm,thayđổisốlượngvà
+tínhgiátrịgiỏhàngtheodữ
+liệuhiệnhành.
+CN05 Đặthàng
+Tiếpnhậnthôngtinnhận
+hàng,kiểmtrasảnphẩm,số
+lượngvàgiátrướckhitạo
+đơn.
+CN06 Theodõiđơnhàng
+Chophépkháchhàngxem
+lịchsử,chitiếtvàtrạngthái
+cácđơnthuộctàikhoảncủa
+mình.
+CN07 Xửlýđơnhàng
+Chophépngườicóquyền
+xácnhận,cậpnhậttiến
+trìnhvàhủyđơntheođiều
+kiệnnghiệpvụ.
+CN08
+Quảnlýdanhmục,sản
+phẩm
+Hỗtrợthêm,sửa,cậpnhật
+trạngtháikinhdoanhvà
+
+PDF PAGE 40
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 19
+quảnlýthôngtinphụcvụ
+bánhàng,tưvấn.
+CN09 Quảnlýnhậpkho
+Lập,kiểmtra,xácnhận
+phiếunhậpvàcậpnhậttồn
+khotheochứngtừhợplệ.
+CN10 Quảnlýxuấtkho
+Lập,kiểmtra,xácnhận
+phiếuxuất;kiểmsoátsố
+lượngkhảdụngtrướckhi
+xuất.
+CN11 Tracứutồnkho
+Hiểnthịsốlượngtồnvà
+lịchsửnhậpxuấttheosản
+phẩm,thờigianvàđiều
+kiệntìmkiếm.
+CN12 TiếpnhậndữliệuIoT
+Nhậndữliệutừthiếtbị,
+xácthựcnguồngửi,đối
+chiếusảnphẩmvàkiểmtra
+dữliệutrùnglặp.
+CN13 Thốngkê,báocáo
+Tổnghợptìnhhìnhbán
+hàng,nhậpxuấtvàtồnkho
+theodữliệuđãghinhận.
+CN14 Quảntrịvàphânquyền
+Quảnlýngườidùng,quyền
+thaotácvàcáccấuhình
+thuộcphạmvihệthống.
+Bảng2.1.bảngyêucầuchứcnăngđượcphânchiatheonhómnghiệpvụ
+Đốivớichứcnăngtưvấn,nộidungphảnhồicầndựatrênthôngtinsảnphẩmcótronghệ
+thống.Giábánvàtìnhtrạngcònhàngphảiđượctracứubằngchứcnăngxửlýdữliệu,tránh
+
+PDF PAGE 41
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 20
+đểmôhìnhAItựtạocácgiátrịnày.Khikhôngđủdữliệu,hệthốngcầnthôngbáorõvàđề
+nghịngườidùngbổsungthôngtinnếucầnthiết.
+Đối với chức năng kho, việc lưu nháp chứng từ không làm thay đổi số lượng tồn. Chỉ
+chứngtừ đượcxácnhậnhợplệ mớiphátsinh biến độnghàng hóa.Cácgiaodịchđãđược
+sử dụng cần được lưu lịch sử; việc ngừng kinh doanh sản phẩm không được làm mất dữ
+liệucủanhữnggiaodịchtrướcđó.
+2.1.3. Yêu cầu phi chức năng
+a) Tính dễ sử dụng
+Giaodiệncầnđượctrìnhbàyrõràng,sửdụngthuậtngữthốngnhấtvàphùhợpvớivaitrò
+ngườidùng.Nhữngthôngtinnhưgiábán,sốlượng,trạngtháiđơnvàkếtquảxửlýphảidễ
+nhậnbiết.
+Biểu mẫu cần có hướng dẫn nhập liệu và thông báo lỗi cụ thể. Các thao tác quan trọng
+như xác nhận xuất kho hoặc hủy chứng từ phải thể hiện rõ đối tượng và kết quả dự kiến
+trướckhithựchiện.
+b) Hiệu năng
+Cácchứcnăngtracứucầnhỗtrợphântrang,lọcdữliệuvàtruyvấnphùhợpđểtránhtải
+toànbộdanhsáchkhidữliệutăng.Thờigianxửlýđượcđánhgiátrongđiềukiệnkiểmthử
+xácđịnh,cóghinhậnquymôdữliệuvàsốlượngyêucầuđồngthời.
+Đối với dịch vụ AI và thiết bị IoT, hệ thống cần có thời gian chờ giới hạn và thông báo
+trạngtháixửlý.Sựcốcủadịchvụbênngoàikhôngđượclàmgiánđoạncácchứcnăngđộc
+lậpnhưxemsảnphẩmhoặctracứuchứngtừ.
+c) Bảo mật và phân quyền
+Hệ thống phải xác thực người dùng trước khi cho phép truy cập chức năng cần bảo vệ.
+Quyềnthaotácđượckiểmtratạiphíamáychủ;kháchhàngchỉđượcxemdữliệucánhân
+vàđơnhàngthuộcphạmvicủamình.
+Mậtkhẩucầnđượcbảovệbằngcơchếbămphùhợp.KhóatruycậpdịchvụAIvàthông
+tin xác thực thiết bị phải được quản lý phía máy chủ, tránh xuất hiện trong mã giao diện
+hoặcnộidungphảnhồi.
+Dữliệuđầuvàocầnđượckiểmtravàxửlýphùhợpnhằmhạnchếtruycậptráiphép,chèn
+mãvàgiảmạoyêucầu.
+
+PDF PAGE 42
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 21
+d) Tính toàn vẹn và nhất quán dữ liệu
+Cácquanhệgiữasảnphẩm,đơnhàngvàchứngtừkhophảiđượcbảođảmbằngràngbuộc
+dữ liệu. Những thao tác liên quan cần được thực hiện trong giao dịch để tránh tình trạng
+chứngtừđãghinhậnnhưngtồnkhochưađượccậpnhật,hoặcngượclại.
+Hệ thống phải kiểm soát trường hợp nhiều yêu cầu cùng tác động đến một sản phẩm và
+hạnchếviệcghinhậnlặpkhingườidùnggửilạiyêucầuhoặcthiếtbịtruyềnlạidữliệu.
+e) Độ tin cậy và khả năng phục hồi
+Khiphátsinhlỗi,hệthốngcầnthôngbáophùhợpvàlưuthôngtinphụcvụkiểmtra.Dữ
+liệunghiệpvụcầncóphươngánsaolưuvàkhôiphục.
+ĐốivớikếtnốiIoT,cầnphânbiệtdữliệuđãtiếpnhậnvớinghiệpvụđãhoàntất.Việcgửi
+lạidữliệusaukhimấtkếtnốikhôngđượctạothêmmộtgiaodịchđãđượcghinhậntrước
+đó.
+f) Khả năng bảo trì và mở rộng
+Mãnguồncầnđượctổchứctheotráchnhiệmcủatừngthànhphần.ChứcnăngtưvấnAI,
+giaotiếpthiếtbịvàxửlýnghiệpvụnêncóranhgiớirõràngđểthuậntiệnkhisửalỗihoặc
+thayđổinhàcungcấpdịchvụ.
+g) Chất lượng nội dung tư vấn
+Phảnhồicầnrõràng,phùhợpvớithôngtinđượccungcấpvàthểhiệngiớihạnkhichưa
+đủcăncứ.Hệthốngkhôngđượctrìnhbàygợiýmỹphẩmnhưkếtluậnchẩnđoánhoặcchỉ
+địnhđiềutrị.Dữliệucánhânsửdụngchotưvấncầnđượcgiớihạntheomụcđíchcủachức
+năng.
+2.1.4. Quy trình nghiệp vụ
+a) Quy trình tra cứu và tư vấn mỹ phẩm
+1.Kháchhàngtruycậpchứcnăngtracứuhoặctưvấn.
+2.Kháchhàngnhậpcâuhỏi,nhucầuvàcácđiềukiệnlựachọn.
+3.Hệthốngkiểmtranộidung,xácđịnhthôngtinđãcóvàthôngtincònthiếu.
+4.Nếucầnthiết,hệthốngyêucầukháchhàngbổsungdữliệu.
+5.Hệthốngtruyxuấtcácsảnphẩmđápứngđiềukiệnvàkiểmtrathôngtinkinhdoanhliên
+quan.
+6.DữliệuphùhợpđượccungcấpchodịchvụAIđểtạonộidungtưvấn.
+
+PDF PAGE 43
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 22
+7.Hệthốngxửlýphảnhồivàhiểnthịgợiýkèmthôngtinsảnphẩm.
+8.Kháchhàngtiếptụctraođổi,xemchitiếthoặclựachọnsảnphẩmđểmua.
+Nếu không tìm thấy sản phẩm phù hợp, hệ thống thông báo kết quả và có thể đề nghị
+kháchhàngđiềuchỉnhđiềukiệntìmkiếm.KhidịchvụAIgặplỗi,ngườidùngvẫncóthể
+sửdụngchứcnăngtracứuthôngthường.
+b) Quy trình đặt hàng và xử lý đơn
+1.Kháchhànglựachọnsảnphẩm,thêmvàogiỏhàngvàđiềuchỉnhsốlượng.
+2.Hệthốngkiểmtratìnhtrạngkinhdoanh,giábánvàsốlượngkhảdụng.
+3.Kháchhàngcungcấpthôngtinnhậnhàng,lựachọnphươngthứcthanhtoánđượchỗtrợ
+vàxácnhậnđặthàng.
+4.Hệthốngtạođơn,lưuthôngtingiaodịchvàthôngbáokếtquả.
+5.Nhânviênkiểmtrađơnvàxácnhậnkhảnăngđápứng.
+6.Khixácnhậnđơn,hệthốnggiữsốlượnghàngtươngứngtheoquytắcđãthiếtlập.
+7.Nhânviênchuẩnbịhàng;nghiệpvụxuấtkhođượcthựchiệnvàliênkếtvớiđơn.
+8.Đơnđượccậpnhậttheotiếntrìnhgiaohàngvàkếtquảthựchiện.
+Theophươngánnày,việcgiữhànglàmgiảmsốlượngkhảdụngnhưngchưalàmgiảmtồn
+thực tế. Khi xuất kho được xác nhận, hệ thống giảm tồn thực tế và giải phóng lượng giữ
+tươngứng.Đơnbịhủytrướckhixuấtkhophảiđượcgiảiphónglượnghàngđãgiữ;trường
+hợpđãxuấtcầnthựchiệnnghiệpvụhoàntrảphùhợp.
+c) Quy trình nhập kho có hỗ trợ IoT
+1.Nhânviênkhotiếpnhậnhàngvàkiểmtrachứngtừliênquan.
+2.Nhânviêntạophiếunhậpởtrạngtháinháp.
+3. Thiết bị IoT ghi nhận thông tin nhận dạng hoặc dữ liệu hàng hóa trong phạm vi được
+thiếtkế.
+4.Hệthốngxácthựcthiếtbị,kiểmtradữliệuvàđốichiếuvớidanhmụcsảnphẩm.
+5.Nhânviênkiểmtra,bổsungsốlượngcùngthôngtinlô,hạnsửdụngnếucóquảnlý.
+6.Hệthốngkiểmtratínhhợplệcủaphiếunhập.
+7.Nhânviêncóquyềnxácnhậnchứngtừ.
+8.Hệthốnglưugiaodịch,tăngtồnkhovàghinhậnngườithựchiện,thờiđiểmxửlý.
+
+PDF PAGE 44
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 23
+Dữliệutừthiếtbịkhôngxácđịnhđượcsảnphẩmphảiđượcđưavàotrạngtháichờxửlý.
+Việc nhận dạng sản phẩm không mặc nhiên xác định số lượng; số lượng cần căn cứ vào
+khảnăngthiếtbịvàkếtquảkiểmtrathựctế.
+d) Quy trình xuất kho có hỗ trợ IoT
+1.Nhânviêntạophiếuxuấthoặctiếpnhậnyêucầuxuấttừđơnhàngđãxácnhận.
+2.Nhânviênlựachọnhàngvàsửdụngthiếtbịđểhỗtrợnhậndạng.
+3.Hệthốngđốichiếudữliệuvớisảnphẩmcầnxuất.
+4.Nhânviênkiểmtrasốlượngvàcácthôngtinliênquan.
+5.Hệthốngkiểmtralượnghàngđượcphépxuất,cóxétđếnphầnđãgiữchocácđơnkhác.
+6.Ngườicóquyềnxácnhậnphiếuxuất.
+7.Hệthốnglưuchứngtừ,cậpnhậttồnkhovàtrạngtháiliênquantrongcùnggiaodịch.
+8.Kếtquảđượcphảnhồiđểnhânviêntiếptụcbàngiaohàng.
+Nếu thiếu hàng, sai sản phẩm hoặc dữ liệu chưa hợp lệ, hệ thống chưa cho phép hoàn tất
+chứngtừvàthôngbáonộidungcầnxửlý.
+e) Quy trình kiểm kê và xử lý chênh lệch
+1.Nhânviênxácđịnhphạmvikiểmkêvàthờiđiểmđốichiếu.
+2.Hệthốngcungcấpsốlượngghisổtheophạmviđãchọn.
+3.Nhânviênkiểmđếmthựctế,cóthểsửdụngthiếtbịhỗtrợ.
+4. Hệ thống tổng hợp chênh lệch giữa số lượng thực tế và số lượng ghi sổ, đồng thời xét
+cácgiaodịchphátsinhtrongthờigiankiểmkê.
+5.Ngườicótráchnhiệmkiểmtranguyênnhânvàđềxuấtcáchxửlý.
+6.Ngườicóquyềnphêduyệtđiềuchỉnh.
+7.Hệthốngghinhậnchứngtừđiềuchỉnhvàlưucăncứthayđổi.
+f) Quy trình thống kê và báo cáo
+Ngườicóquyềnlựachọnloạibáocáo,khoảngthờigianvàđiềukiệnlọc.Hệthốngtổng
+hợpdữliệutừcácgiaodịchđápứngtrạngtháiquyđịnh,sauđóhiểnthịkếtquảđểtracứu
+vàđốichiếu.
+
+PDF PAGE 45
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 24
+2.2 Lựa chọn công nghệ và phương án thực hiện
+Việc lựa chọn công nghệvà phương án thựchiện được xem xét dựa trên các yêu cầu về
+bánhàngtrựctuyến,tưvấnmỹphẩmbằngAIvàquảnlýnhậpxuấtkhocóhỗtrợthiếtbị.
+Phươngáncầnbảođảmkhảnăngliênkếtdữliệu,phùhợpvớiphạmviđồánvàthuậntiện
+choquátrìnhpháttriển,kiểmthử.
+Các tiêu chí lựa chọn gồm mức độ đáp ứng nghiệp vụ, khả năng tích hợp dịch vụ bên
+ngoài, tính nhất quáncủadữ liệu, điều kiện triển khai và khả năng bảo trì. Trên cơ sở đó,
+đềtàixemxétcáchướnggiảiquyếtvàxácđịnhphươngánthiếtkếchoMyPhamAI.
+2.2.1 Các phương án giải quyết bài toán
+a) Sử dụng các công cụ độc lập
+Phươngánnàysửdụngmộtcôngcụphụcvụbánhàng,mộtcôngcụtưvấnvàphầnmềm
+hoặc bảng tính riêng để quản lý kho. Thông tin giữa các công cụ được trao đổi thủ công
+hoặcthôngquachứcnăngxuất,nhậpdữliệu.
+Ưu điểm của phương án là có thể tận dụng các công cụ sẵn có và triển khai từng phần.
+Tuy nhiên, dữ liệu sản phẩm, đơn hàng và tồn kho có thể bị phân tán. Việc cập nhật tại
+nhiều nơi làm tăng khối lượng đối chiếu và có thể gây chậm đồng bộ. Chức năng tư vấn
+cũngkhókiểmtratìnhtrạnghànghóanếukhôngcókếtnốivớidữliệukho.
+b) Sử dụng và mở rộng nền tảng có sẵn
+Phương án này lựa chọn một nền tảng bán hàng hoặc quản lý cửa hàng, sau đó tích hợp
+thêmchứcnăngAIvàkếtnốithiếtbị.
+Hướng tiếp cận này giúp tận dụng các nghiệp vụ đã được cung cấp. Tuy nhiên, mức độ
+tùy chỉnh phụ thuộc vào khả năng mở rộng, API và điều kiện sử dụng của từng nền tảng.
+Việc thiết kế quy trình quét mã, báo hiệuqua ESP32 và kiểm soát cập nhậtkho cần được
+đánhgiátheokhảnăngtíchhợpthựctế.
+c) Xây dựng ứng dụng web tích hợp
+PhươngánnàyxâydựngMyPhamAIthànhmộtứngdụngweb,sửdụngdữliệutậptrung
+cho sản phẩm, khách hàng, đơn hàng và chứng từ kho. Chức năng tìm kiếm, tư vấn AI,
+thanhtoánPayOSvàkếtnốithiếtbịđượctíchhợpthôngquacácthànhphầngiaotiếpriêng.
+
+PDF PAGE 46
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 25
+Ưu điểm là có thể chủ động thiết kế quy trình và kiểm soát quan hệ giữa các nghiệp vụ.
+Thôngtindùngđểtưvấnđượctruyxuấttừdanhmụcsảnphẩm;việcxácnhậnđơnvàxuất
+hàngđượcliênkếtvớidữliệutồnkho.
+Hạnchếlàcầntựxâydựng,kiểmthửvàbảotrìcácchứcnăng.Dođó,phạmvitriểnkhai
+phảiđượcxácđịnhrõ,ưutiêncácnghiệpvụchínhtrướckhimởrộng.
+Tiêu chí Công cụ độc lập Mở rộng nền tảng
+có sẵn
+Xây dựng ứng
+dụng tích hợp
+Khả năng triển khai
+banđầu
+Thuận lợi khi từng
+côngcụđãsẵnsàng
+Phụ thuộc cấu hình
+vàtíchhợp
+Cần thời gian xây
+dựng
+Quảnlýdữliệu Dễphântán Phụ thuộc nền tảng
+vàkếtnối
+Chủ động tổ chức
+tậptrung
+Tùychỉnhnghiệpvụ Hạn chế ở khâu liên
+kết
+Theo khả năng nền
+tảngcungcấp
+Theo yêu cầu thiết
+kế
+Tích hợpAIvà thiết
+bị
+Cần cơ chế kết nối
+bổsung
+Phụ thuộc API và
+quyềnmởrộng
+Chủ động xây dựng
+giaotiếp
+Tráchnhiệmbảotrì Trải trên nhiều công
+cụ
+Chiasẻvớinhàcung
+cấp
+Chủyếudobênphát
+triển
+Mứcđộphùhợpvới
+mụctiêuđồán
+Phù hợp để mô
+phỏngtừngphần
+Phùhợpnếucóđiều
+kiệnmởrộng
+Phù hợp để nghiên
+cứu toàn bộ quy
+trình
+Bảng2.2.Sosánhcácphươngánthựchiện
+Từcácphântíchtrên,đềtàilựachọnhướngxâydựngứngdụngwebtíchhợp.Phươngán
+nàyphùhợpvớimụctiêunghiêncứusựphốihợpgiữabánhàng,tưvấnAIvàquảnlýkho,
+đồngthờitạođiềukiệnđánhgiátừngthànhphầntrongmộtquytrìnhthốngnhất.
+2.2.2 Lựa chọn công nghệ
+Việc lựa chọn công nghệ tập trung vào khả năng xây dựng ứng dụng, lưu trữ dữ liệu và
+kếtnốicácdịchvụ.Cácthànhphầntrongphươngánthiếtkếđượcxácđịnhnhưsau.
+a) Công nghệ xây dựng ứng dụng web
+
+PDF PAGE 47
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 26
+ASP.NET Core MVC và ngôn ngữ C# đượclựachọn cho phần xử lý phíamáy chủ. Mô
+hình MVC hỗ trợ tổ chức mã nguồn thành các thành phần dữ liệu, giao diện và điều phối
+yêucầu.Cácnghiệpvụnhưđặthàng,xácnhậnchứngtừvàcậpnhậttồnkhođượctổchức
+trongcácdịchvụxửlýđểhạnchếtậptrungquánhiềulogicvàoController.
+RazorViewkếthợpHTML,CSSvàJavaScriptđượcsửdụngđểxâydựnggiaodiện.Cách
+tiếp cận này phù hợp với ứng dụng có nhiều màn hình biểu mẫu và chức năng quản trị,
+đồngthờichophépbổsungcáctươngtácnhưtìmkiếm,tưvấnvànhậnkếtquảquét.
+b) Công nghệ lưu trữ và truy cập dữ liệu
+PhươngáncơsởdữliệuđượcđềxuấtlàSQLServer,kếthợpEntityFrameworkCoređể
+truycậpdữliệutừứngdụng.NET.
+Cơ sở dữ liệu quan hệ phù hợp với các liên kết giữa khách hàng, đơn hàng, chi tiết đơn,
+sảnphẩmvàchứngtừkho.Cácràngbuộcgiúpkiểmsoátdữliệuthamchiếu,trongkhicơ
+chếgiaodịchhỗtrợxửlýnhữngthayđổicầnhoànthànhcùngnhau.
+Entity Framework Core được lựa chọn nhằm ánh xạ các thực thể, thực hiện truy vấn và
+quảnlýthayđổidữliệu.Nhữngnghiệpvụquantrọngvẫnphảibổsungkiểmtratrạngthái,
+điềukiệnsốlượngvàcơchếkiểmsoátcậpnhậtđồngthời.
+c) Công nghệ tích hợp AI
+Hệ thống lựa chọn tích hợp mô hình ngôn ngữ thông qua API thay vì tự huấn luyện mô
+hìnhtừ đầu.Hướngtiếpcậnnàyphù hợpvớiphạmviđồán,cho phéptậptrung vàocách
+chuẩnbịdữliệu,xâydựngyêucầuvàđánhgiáchấtlượngphảnhồi.
+ChứcnăngAIđượckếthợpvớitruyxuấtdữliệusảnphẩm.Cácđiềukiệnnhưgiábánvà
+lượng hàng khả dụng do phần mềm kiểm tra; mô hình hỗ trợ phân tích ngôn ngữ và diễn
+giải kết quả. Nhà cung cấp và phiên bản mô hình được xác định theo cấu hình triển khai,
+khảnăngđápứngvàkếtquảthửnghiệm.
+d) Công nghệ thanh toán và kết nối thiết bị
+PayOSđượclựachọnđểhỗtrợthanhtoántrựctuyếntheophạmvichứcnăngđãxácđịnh.
+Việctạogiaodịchvàxácminhkếtquảđượcthựchiệntạimáychủ.
+
+PDF PAGE 48
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 27
+Thiết bị quét mã vạch hoặc camera phục vụ nhận dạng sản phẩm. ESP32 được sử dụng
+chochứcnăngbáohiệukếtquả.Cơchếgiaotiếpcụthểcầnphùhợpvớithiếtbịtriểnkhai
+vàphảiphânbiệtđượctrạngtháinhậndạngvớikếtquảxácnhậnnghiệpvụkho.
+e) Công cụ phát triển và kiểm thử
+Nhómcôngcụphụcvụtriểnkhaigồmmôitrườnglậptrình.NET,côngcụquảnlýcơsở
+dữliệu,GitvàcôngcụkiểmtrayêucầuHTTP.Côngcụdànhchonhàpháttriểncủatrình
+duyệtđượcsửdụngđểkiểmtragiaodiện,yêucầumạngvàlỗiphíakhách.
+Việckiểmthửđượcthựchiệntheocáctìnhhuốngnghiệpvụ,chútrọngdữliệukhônghợp
+lệ,thaotáclặp,cậpnhậtđồngthờivàlỗikếtnốidịchvụbênngoài.
+2.2.3. Lựa chọn phương án thiết kế
+a) Kiến trúc ứng dụng tập trung, phân chia theo chức năng
+MyPhamAIđượcđịnhhướngxâydựngthànhmộtứngdụngtriểnkhaitậptrung,bêntrong
+phânchiathànhcácnhómchứcnăngnhưtàikhoản,sảnphẩm,bánhàng,kho,tưvấnAIvà
+báocáo.
+Phươngánnàygiúpgiảmyêucầuvậnhànhnhiềudịchvụriêngtrongphạmviđồán.Việc
+phânchiatráchnhiệmtrongmãnguồnvẫncầnđượcduytrìđểthuậntiệnkhikiểmthửvà
+mởrộng.
+Cácthànhphầnlogicgồm:
+-Giaodiện:tiếpnhậnthaotácvàhiểnthịkếtquả.
+-Điềuphốiyêucầu:kiểmtradữliệuđầuvào,xácthựcvàgọichứcnăngxửlý.
+-Xửlýnghiệpvụ:thựchiệnquytắcbánhàng,kho,thanhtoánvàtưvấn.
+-Truycậpdữliệu:truyvấn,lưutrữvàquảnlýgiaodịch.
+-Tíchhợpbênngoài:giaotiếpvớiAI,PayOSvàthiếtbị.
+b) Sử dụng dữ liệu sản phẩm thống nhất
+Danh mục sản phẩm được sử dụng chung cho tra cứu, tư vấn, đặt hàng và quản lý kho.
+Giátạithờiđiểm giaodịch đượclưutrong chitiếtđơn, tránhthay đổilịchsử khigiá hiện
+hànhđượccậpnhật.
+Nếuquảnlýhàngtheolô,thôngtinlôvàhạnsửdụngđượctổchứcriêng,liênkếtvớisản
+phẩmvàchứngtừtươngứng.
+c) Tách biệt trạng thái đơn hàng, thanh toán và kho
+
+PDF PAGE 49
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 28
+Trạng thái đơn phản ánh tiến trình thực hiện; trạng thái thanh toán phản ánh kết quả thu
+tiền; chứng từ kho phản ánh biến động hàng hóa. Ba nhóm thông tin có liên kết nhưng
+khôngthaythếnhau.
+Theophươngánnghiệpvụ,đơnchờxácnhậnchưagiữhàng.Khixácnhận,hệthốngkiểm
+tralạivàgiữhàng;khixuấtkho,hệthốnggiảmtồnthựctếvàgiảiphónglượnggiữtương
+ứng.Cácbướcphảicócơchếkiểmsoátđồngthờiphùhợp.
+d) Giới hạn quyền tác động của AI
+AIhỗtrợtìmkiếmvàtưvấn,khôngtrựctiếpthayđổiđơnhàng,thanhtoánhoặctồnkho.
+KếtquảphântíchcủaAIphảiđượckiểmtratrướckhisửdụnglàmđiềukiệntruyvấn.
+Việcchọnsảnphẩmđểmuavàxácnhậngiaodịchvẫnđượcthựchiệnquagiaodiệncùng
+cácquytắcnghiệpvụcủahệthống.
+e) Phân biệt dữ liệu thiết bị và chứng từ đã xác nhận
+Kếtquảquétchỉcungcấpthôngtinnhậndạng.Nhânviêncầnkiểmtrasảnphẩm,sốlượng
+vàxácnhậnchứngtừtheoquyềntrướckhitồnkhothayđổi.
+Lỗi báo hiệu ESP32 không làm thay đổi kết quả nghiệp vụ đã được lưu. Ngược lại, tín
+hiệuquétthànhcôngkhôngđượchiểulàthaotácnhậphoặcxuấtkhođãhoàntất.
+f) Kiểm soát lỗi và lưu lịch sử
+Các giao dịch quan trọng cần được kiểm tra trạng thái và chống ghi nhận lặp. Lỗi trong
+quátrìnhlưunhiềuthayđổiliênquanphảiđượcxửlýbằngcơchếhoàntácphùhợp.
+Hệthốnglưulịchsửđốivớixácnhậnđơn,thanhtoán,nhậpxuấtvàđiềuchỉnhkho.Những
+thôngtinnàyhỗtrợkiểmthử,đốichiếudữliệuvàđánhgiákếtquảtriểnkhai.
+2.3 Thiết kế hệ thống
+2.3.1 Thiết kế tổng thể
+HệthốngMyPhamAIđượcthiếtkếtheokiếntrúcứngdụngwebtậptrung,phânchiathành
+các thành phần có trách nhiệm riêng. Các chức năng bán hàng, quản lý kho và tư vấn mỹ
+phẩmsửdụngnguồndữliệuthốngnhất,đồngthờikếtnốivớidịchvụAI,cổngthanhtoán
+PayOSvàthiếtbịhỗtrợnghiệpvụkho.
+Thiếtkếtổngthểhướngđếnbảođảmtínhnhấtquáncủadữliệu,kiểmsoátquyềntruycập
+và thuận tiện cho việc bảo trì. Các dịch vụ bên ngoài được kết nối thông qua thành phần
+
+PDF PAGE 50
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 29
+tíchhợp,giúpphầnxửlýnghiệpvụhạnchếphụthuộctrựctiếpvàotừngnhàcungcấphoặc
+thiếtbị.
+a) Kiến trúc tổng thể của hệ thống
+Cácthànhphầnchínhvàquanhệtraođổidữliệuđượcthểhiệntrongsơđồsau:
+Hình2.1.SơđồkiếntrúctổngthểhệthốngMyPhamAI.
+Sơđồ thể hiệnsự phânchia theo trách nhiệm logic. Cácthànhphầncóthểđược tổchức
+trongcùngmộtứngdụng,khôngbắtbuộctriểnkhaithànhcácdịchvụđộclập.
+b) Thành phần giao diện người dùng
+Thành phần giao diện là nơi người dùng tương tác với hệ thống, được tổ chức theo các
+nhómchứcnăng:
+-Giaodiệnmuasắm:hiểnthịsảnphẩm,bàiviết,tìmkiếm,tưvấnAI,giỏhàng,đặthàng
+vàtheodõiđơn.
+- Giao diện nhân viên: hỗ trợ xử lý đơn, trao đổi với khách hàng, quét mã và thực hiện
+nghiệpvụkho.
+- Giao diện quản trị: hỗ trợ quản lý người dùng, sản phẩm, danh mục, khuyến mãi, nội
+dungvàbáocáo.
+
+PDF PAGE 51
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 30
+Giaodiệncónhiệmvụtiếpnhậnthôngtin,kiểmtrasơbộvàhiểnthịkếtquả.Nhữngquyết
+địnhảnhhưởngđếngiátrịgiaodịch,quyềntruycậpvàtồnkhophảiđượckiểmtratạimáy
+chủ.
+c) Thành phần điều phối yêu cầu, xác thực và phân quyền
+Controller và các điểm tiếp nhận API nhận yêu cầu từ trình duyệt, dịch vụ hoặc thiết bị.
+Thànhphầnnàykiểmtrađịnhdạngdữliệu,xácđịnhngườigửivàchuyểnyêucầuđếnchức
+năngxửlýphùhợp.
+Cơ chế xác thực xác định danh tính người dùng; cơ chế phân quyền kiểm soát phạm vi
+thaotác. Vídụ,khách hàngchỉđượctra cứuđơn thuộc tàikhoảncủa mình, cònxác nhận
+chứngtừkhophảidongườicóquyềnthựchiện.
+ĐốivớiyêucầutừPayOSvàthiếtbị,hệthốngápdụngcơchếkiểmtranguồngửitương
+ứng.Việcmộtđiểmtiếpnhậncóthểtruycậpquamạngkhôngđồngnghĩamọidữliệugửi
+đếnđềuđượcchấpnhận.
+d) Thành phần xử lý nghiệp vụ
+Cácquytắcchínhđượctổchứcthànhnhữngnhómxửlýsau:
+Nhóm thành phần Trách nhiệm
+Tàikhoảnvàngườidùng Quảnlýthôngtintàikhoản,địachỉ,trạng
+tháivàquyềnsửdụng.
+Sảnphẩmvànộidung Quảnlýdanhmục,thôngtinsảnphẩm,bài
+viếtvàdữliệuphụcvụtracứu.
+Giỏhàngvàđơnhàng Kiểm tra giỏ hàng, tính giá trị đơn, áp
+dụng khuyến mãi, xử lý trạng thái và phối
+hợpthanhtoán.
+Nhậpxuấtvàtồnkho Kiểm tra chứng từ, giữ hàng, ghi nhận
+biếnđộngvàđốichiếutồnkho.
+TìmkiếmvàtưvấnAI Chuẩn bị dữ liệu,gọidịch vụAIvàxử lý
+kếtquảtìmkiếm,tưvấn.
+Thốngkêvàdựbáo Tổng hợp dữ liệu theo điều kiện và cung
+cấpkếtquảphụcvụtheodõi,lậpkếhoạch.
+
+PDF PAGE 52
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 31
+Bảng2.3.bảngthànhphầnnghiệpvụ
+Cácnhómchứcnăngphốihợpthôngquaquytắcnghiệpvụđãxácđịnh.Chẳnghạn,xác
+nhận đơn hàng phải kiểm tra lượngkhảdụng vàgiữ hàng; xuất kho cho đơn phải liên kết
+đúnglượngđãgiữđểtránhtínhtrùng.
+e) Thành phần truy cập và lưu trữ dữ liệu
+Thànhphầntruycậpdữliệuthựchiệntruyvấn,lưuthayđổivàquảnlýgiaodịchvớicơ
+sởdữliệu.Cácnhómdữliệuchínhbaogồm:
+-Tàikhoản,vaitròvàđịachỉkháchhàng.
+-Danhmục,sảnphẩmvànộidung.
+-Giỏhàng,sảnphẩmyêuthích,đơnhàngvàchitiếtđơn.
+-Giaodịchthanhtoánvàkhuyếnmãi.
+-Chứngtừnhậpxuất,dữliệukiểmkêvàthôngtingiữhàng.
+-Đánhgiá,traođổihỗtrợvànhậtkýhoạtđộng.
+Cơ sở dữ liệu sử dụng các khóa và ràng buộc để bảo đảm quan hệ giữa những nhóm dữ
+liệu. Những thay đổi cần hoàn thành cùng nhau được thực hiện trong giao dịch, kết hợp
+kiểmsoátcậpnhậtđồngthời.
+Dữliệugiaodịchcầnphảnánhthôngtintạithờiđiểmphátsinh.Vídụ,đơngiáđượclưu
+trongchitiếtđơnthayvìchỉthamchiếugiáhiệnhànhcủasảnphẩm.
+f) Thành phần tích hợp dịch vụ AI
+Thành phần tích hợp AI tiếp nhận yêu cầu từ chức năng tìm kiếm hoặc tư vấn, chuẩn bị
+nộidungtraođổivàgọidịchvụbênngoài.
+Đốivớitìmkiếm,kếtquảphântíchđượcchuyểnthànhcácđiềukiệntruyvấnđãkiểmtra.
+Đốivớitưvấn,hệthốngtruyxuấtdữliệuliênquanvàcungcấplàmngữcảnhđểtạophản
+hồi.GiábánvàtìnhtrạngcònhàngđượcxácđịnhtừcơsởdữliệucủaMyPhamAI.
+KhóaAPIđượcquảnlýphíamáychủ.Thànhphầntíchhợpcầnxửlýlỗikếtnối,giớihạn
+thờigianchờvàphảnhồikhônghợplệ,tránhlàmgiánđoạncácchứcnăngđộclậpcủaứng
+dụng.
+g) Thành phần tích hợp thanh toán PayOS
+
+PDF PAGE 53
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 32
+Thành phần thanh toán đảm nhiệm việc gửi yêu cầu tạo giao dịch, tiếp nhận kết quả và
+đốichiếuvớiđơnhàng.Hệthốngchỉcậpnhậtthanhtoánthànhcôngsaukhixácminhdữ
+liệutheocơchếcủacổngthanhtoán.
+Kết quả thanh toán và trạng thái thực hiện đơn được lưu riêng. Một giao dịch đã thanh
+toánchưađồngnghĩađơnđãđượcxuấtkhohoặcgiaothànhcông.Khinhậnthôngbáolặp,
+hệthốngphảinhậndiệngiaodịchđãxửlýđểtránhghinhậnnhiềulần.
+h) Thành phần kết nối thiết bị
+Thiếtbịquétmãvạchhoặccameracungcấpmãnhậndạngchoứngdụng.Tùyloạithiết
+bị, dữ liệu có thể được nhập qua giao diện hoặc gửi đến điểm tiếp nhận phù hợp. Sau khi
+đốichiếudanhmục,hệthốnghiểnthịsảnphẩmvàcungcấptrạngtháibáohiệuchoESP32.
+Kếtquảnhậndạng,trạngtháibáohiệuvàkếtquảnghiệpvụđượcphânbiệtrõ:
+-Nhậndạngthànhcông:mãđượcđốichiếuvớisảnphẩm.
+-Báohiệu:ESP32thểhiệntrạngtháixửlýbằngcơchếthiếtbịđượcthiếtkế.
+-Nghiệpvụthànhcông:chứngtừđãđượcxácnhậnvàdữliệukhođượccậpnhậthợplệ.
+Dođó,tínhiệuquétthànhcôngkhôngthaythếbướcxácnhậnnhậpxuấtkho.Khithiếtbị
+báohiệumấtkếtnối,giaodiệnvẫncầnthểhiệnkếtquảđểnhânviênkiểmtra.
+i) Nguyên tắc phối hợp giữa các thành phần
+Một yêu cầu thông thường được xử lý theo trình tự: tiếp nhận, xác thực và phân quyền,
+kiểmtradữliệu,thựchiệnnghiệpvụ,truycậpdữliệuhoặcgọidịchvụcầnthiết,sauđótrả
+kếtquả.
+Cácgiaodịchquantrọngphảikiểmtralạitrạngtháitrướckhighinhận.Hệthốngkhông
+duytrìgiaodịchcơsởdữliệukéodàitrongthờigianchờkháchhàngthanhtoánhoặcchờ
+dịchvụAIphảnhồi.Việcxử lýkếtquảtừbênngoàiđượcthựchiệnởbướcriêng,cóđối
+chiếuvàkiểmsoátyêucầulặp.
+2.3.2 Sơ đồ Use Case tổng quát
+SơđồUseCasetổngquátmôtảcácchứcnăngchínhcủaMyPhamAIvàmốiliênhệgiữa
+hệthốngvớicáctácnhân.Phạmvihệthốngbaogồmhoạtđộngbánmỹphẩmtrựctuyến,
+tưvấnvà tìmkiếmbằng AI, quản lýnhập xuất kho,hỗ trợ khách hàngvàquảntrị.Ngoài
+các tác nhân người dùng, hệ thống còn tương tác với cổng thanh toán PayOS, dịch vụ AI
+vàcácthiếtbịhỗtrợnghiệpvụkho.
+
+PDF PAGE 54
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 33
+Hình2.2.SơđồUseCasetổngquátcủahệthốngMyPhamAI.
+a) Các tác nhân tham gia hệ thống
+Cáctácnhânvàvaitròđượcxácđịnhtheosơđồnhưsau:
+STT Tácnhân Vaitrò
+1 Kháchvãnglai Truy cập hệ thống để xem,
+tìm kiếm sản phẩm, tìm
+
+PDF PAGE 55
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 34
+kiếm bằngAI, xem bài viết
+vàđăngkýtàikhoản.
+2 Kháchhàng Sử dụng các chức năng tra
+cứu, tư vấn, quản lý thông
+tincánhânvàthựchiệncác
+hoạtđộngmuasắm.
+3 Nhânviên Xử lý đơnhàng, hỗ trợ trực
+tuyến, quét mã vạch, thực
+hiện nghiệp vụ kho và theo
+dõitồnkho,dựbáo.
+4 Quảntrịviên Quản lý người dùng, sản
+phẩm, danh mục, dữ liệu
+kho, khuyến mãi, nội dung
+và theo dõi thống kê, nhật
+ký.
+5 CổngthanhtoánPayOS Phối hợp xử lý thanh toán
+trực tuyến và cung cấp kết
+quả thanh toán cho hệ
+thống.
+6 DịchvụAI Hỗ trợ chức năng tìm kiếm
+bằngAI và tư vấn lựa chọn
+mỹphẩm.
+7 Thiết bị quét mã
+vạch/camera
+Cungcấpdữliệunhậndạng
+mã vạch phục vụ thao tác
+củanhânviên.
+
+PDF PAGE 56
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 35
+8 ThiếtbịESP32 Tương tác với hệ thống để
+cungcấptrạngtháibáohiệu
+kếtquảquét.
+Bảng2.4.Bảngtácnhânvàvaitrò
+b) Nhóm chức năng dành cho khách vãng lai và khách hàng
+Kháchvãnglaicóthểtiếpcậnthôngtinthôngquachứcnăngxem,tìmkiếmsảnphẩmvà
+xembàiviết.ChứcnăngtìmkiếmbằngAIhỗtrợngườidùngdiễnđạtnhucầubằngngôn
+ngữtựnhiên.Ngườidùngcóthểđăngkýtàikhoảnvàđăngnhậpđểsửdụngcácchứcnăng
+dànhchokháchhàng.
+KháchhàngđượcsửdụngchứcnăngtưvấnmỹphẩmbằngAIđểtraođổivềnhucầuvà
+thamkhảocácgợiýsảnphẩm.Bêncạnhđó,kháchhàngcóthểquảnlýtàikhoản,địachỉ
+nhậnhàng,giỏhàngvàdanhsáchsảnphẩmyêuthích.
+Trong quá trình mua sắm, khách hàng thực hiện đặt hàng, lựa chọn phương thức COD
+hoặcPayOS và thanhtoántheo phương thứctương ứng. Sau khiđặthàng,kháchhàngcó
+thểtheodõi,yêucầuhủyđơntheođiềukiệnnghiệp vụvàđánhgiásảnphẩm. Chứcnăng
+traođổihỗtrợtrựctuyếntạokênhliênhệgiữakháchhàngvớinhânviênkhicầngiảiđáp
+hoặchỗtrợxửlývấnđề.
+c) Nhóm chức năng dành cho nhân viên
+Nhânviênthamgiaxửlýđơnhàngvàtraođổihỗtrợtrựctuyếnvớikháchhàng.Đốivới
+hoạtđộngkho,nhânviênthựchiệnnhậphàng,xuấthàngvàkiểmkê;đồngthờitracứutồn
+khovàxemthôngtindựbáođểhỗtrợlậpkếhoạchhànghóa.
+Chức năng quét mã vạch được sử dụng để hỗ trợ nhận dạng sản phẩm. Thiết bị quét mã
+vạch hoặc camera cung cấp dữ liệu đầu vào, giúp nhân viên giảm thao tác nhập mã thủ
+công. Dữ liệu nhận dạng cần được đối chiếu với danh mụcvà kiểm tra trong từng nghiệp
+vụtrướckhighinhậnthayđổihànghóa.
+d) Nhóm chức năng dành cho quản trị viên
+Quảntrịviênthựchiệnquảnlýngườidùngvàcácdữliệuphụcvụhoạtđộngcủahệthống,
+gồmsảnphẩm,danhmục,dữliệukho,khuyếnmãivànộidung.
+
+PDF PAGE 57
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 36
+Chức năng thống kê cung cấp thông tin tổng hợp để theo dõi hoạt động kinh doanh và
+quảnlý.Nhậtkýhoạtđộnghỗtrợtracứucácthaotácđãđượcghinhận,phụcvụkiểmtra
+vàxácđịnhnguyênnhânkhiphátsinhvấnđề.
+e) Các chức năng tích hợp với hệ thống bên ngoài
+CổngthanhtoánPayOSliênkếtvớichứcnăngthanhtoántrựctuyếnvàtiếpnhậnkếtquả
+thanh toán. Kết quả nhận được cần được kiểm tra tính hợp lệ và đối chiếu với giao dịch
+tươngứngtrướckhicậpnhậttrạngtháithanhtoán.
+DịchvụAIthamgiahaichứcnăng:tìmkiếmbằngAIvàtưvấnmỹphẩmbằngAI.Trong
+đó,tìmkiếmhỗtrợxácđịnhsảnphẩmtheoyêucầuđượcdiễnđạtbằngngônngữtựnhiên;
+tưvấnhỗtrợtraođổivàtrìnhbàycácgợiýdựatrênnhucầucùngdữliệusảnphẩm.
+Nhóm thiết bị hỗ trợ kho gồm thiết bị quét mã vạch/camera và ESP32. Thiết bị quét mã
+vạch/cameraphụcvụthunhậnthôngtinnhậndạng;ESP32thamgiabáohiệukếtquảquét
+theotrạngtháidohệthốngxửlý.
+f) Các mối quan hệ trong sơ đồ
+Đường liên kết giữa tác nhân và Use Case thể hiện sự tham gia của tác nhân vào chức
+năngtươngứng.Cáctácnhânnằmngoàiđườngbao,còncácUseCasenằmtrongphạmvi
+hệthốngMyPhamAI.
+UseCase“Ápdụngmãgiảmgiá”cóquanhệmởrộng«extend»vớiUseCase“Đặthàng”.
+Quan hệ này thể hiện việc áp dụng mã giảm giá là hành vi tùy chọn, phát sinh khi khách
+hàngsửdụngmãvàđápứngcácđiềukiệnkhuyếnmãi.Kháchhàngvẫncóthểhoànthành
+đặthàngmàkhôngápdụngmã.
+SơđồtổngquátlàcơsởđểlựachọncácUseCasecầnđặctảchitiết,xácđịnhquyềncủa
+từngtácnhânvàxâydựngcácluồngxửlýởnhữngphầntiếptheo.
+Đặc tả các Use Case chính
+Dựa trên sơ đồ Use Case tổng quát, các chức năng chính được đặc tả nhằm xác định tác
+nhânthamgia,điềukiệnthựchiện,luồngxử lývàkếtquảmongđợi.Nộidungđặctảtập
+trung vào các nghiệp vụ mua sắm, tìm kiếm và tư vấn bằng AI, thanh toán trựctuyến, xử
+lýđơnhàngvàquảnlýkho.
+a) Use Case đăng nhập
+
+PDF PAGE 58
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 37
+Đặc tả use case
+Tên Use Case:Đăngnhập
+Actor:Kháchhàng,nhânviên,quảntrịviên
+Mô tả:Chophépngườidùngxácthựctàikhoảnđểsửdụngcácchứcnăngtheoquyền
+đượccấp.
+Tiền điều kiện:Ngườidùngcótàikhoảnhợplệvàchưađăngnhập.
+Hậu điều kiện:Đăngnhậpthànhcông,phiênlàmviệcđượcthiếtlậpvàngườidùngđược
+truycậpcácchứcnăngphùhợp.
+Luồng sự kiện chính
+Actor Hệ thống
+1.Chọnchứcnăng“Đăngnhập”.
+2.Hiểnthịbiểumẫuđăngnhập.
+3.Nhậpthôngtintàikhoảnvànhấn“Đăng
+nhập”.
+4.Kiểmtradữliệu,thôngtinxácthựcvà
+trạngtháitàikhoản.
+5.Thiếtlậpphiênđăngnhậpvàchuyểnđến
+trangphùhợp.
+Luồng sự kiện thay thế
+Tình huống Mô tả
+4.1.Thiếuthôngtinbắtbuộc Thôngbáotrườngcònthiếuvàyêucầubổ
+sung.
+4.2.Saithôngtinxácthực Thôngbáođăngnhậpkhôngthànhcôngvà
+chophépnhậplại.
+
+PDF PAGE 59
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 38
+4.3.Tàikhoảnbịkhóa Từchốiđăngnhậpvàthôngbáotàikhoản
+khôngđượcphéphoạtđộng.
+Bảng2.5.Bảngđặctảusecaseđăngnhập
+b) Đặc tả Use Case tìm kiếm bằng AI
+Đặc tả use case
+Tên Use Case:TìmkiếmbằngAI
+Actor:Kháchvãnglai,kháchhàng;dịchvụAIhỗtrợxửlý
+Mô tả:Chophépngườidùngtìmkiếmsảnphẩmbằngcáchmôtảnhucầubằngngônngữ
+tựnhiên.
+Tiền điều kiện:NgườidùngtruycậpđượcchứcnăngtìmkiếmbằngAI.
+Hậu điều kiện:Hiểnthịdanhsáchsảnphẩmphùhợphoặcthôngbáokhôngtìmthấykết
+quả.
+Luồng sự kiện chính
+Actor Hệ thống
+1.Chọnchứcnăng“TìmkiếmbằngAI”.
+2.Hiểnthịkhuvựcnhậpyêucầutìmkiếm.
+3.Nhậpnhucầuvàgửiyêucầu.
+4.Kiểmtranộidungvàgửiyêucầuphân
+tíchđếndịchvụAI.
+5.Tiếpnhậnkếtquảphântích,kiểmtracác
+điềukiệntìmkiếmvàtruyvấnsảnphẩm.
+6.Hiểnthịdanhsáchsảnphẩmphùhợp.
+7.Chọnxemchitiếtsảnphẩmhoặcđiều
+chỉnhyêucầu.
+Luồng sự kiện thay thế
+
+PDF PAGE 60
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 39
+Tình huống Mô tả
+4.1.Nộidungtrốnghoặcchưarõ Yêucầunhậphoặcbổsungthôngtintìm
+kiếm.
+4.2.DịchvụAIgặplỗi Thôngbáovàchophépthửlạihoặcsửdụng
+tìmkiếmthôngthường.
+5.1.Khôngcósảnphẩmphùhợp Thôngbáokhôngtìmthấyvàđềnghịđiều
+chỉnhđiềukiện.
+Bảng2.6.bảngđặctảusecasetìmkiếmbằngAI
+c) Đặc tả Use Case nhận tư vấn mỹ phẩm bằng AI
+Đặc tả use case
+Tên Use Case:NhậntưvấnmỹphẩmbằngAI
+Actor:Kháchhàng;dịchvụAIhỗtrợxửlý
+Mô tả:Hỗtrợgiảiđápvàgợiýmỹphẩmdựatrênnhucầucủakháchhàngcùngdữliệu
+sảnphẩm.
+Tiền điều kiện:Kháchhàngđãđăngnhậpvàtruycậpđượcchứcnăngtưvấn.
+Hậu điều kiện:Nộidungtưvấnđượchiểnthị;khôngtựđộngtạođơnhoặcthayđổitồn
+kho.
+Luồng sự kiện chính
+Actor Hệ thống
+1.MởchứcnăngtưvấnmỹphẩmbằngAI.
+2.Hiểnthịgiaodiệnhộithoại.
+3.Nhậpcâuhỏi,nhucầuhoặcthôngtinlựa
+chọnsảnphẩm.
+4.Kiểmtrathôngtinvàtruyxuấtdữliệu
+sảnphẩmliênquan.
+
+PDF PAGE 61
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 40
+5.Gửicâuhỏicùngngữcảnhcầnthiếtđến
+dịchvụAI.
+6.Tiếpnhận,xửlýphảnhồivàhiểnthịnội
+dungtưvấn.
+7.Tiếptụctraođổihoặcxemsảnphẩm
+đượcgợiý.
+Luồng sự kiện thay thế
+Tình huống Mô tả
+4.1.Thiếuthôngtin Đặtcâuhỏibổsungđểlàmrõnhucầu.
+4.2.Khôngcósảnphẩmđápứng Thôngbáogiớihạncủadanhmụcvàđề
+nghịđiềuchỉnhnhucầu.
+5.1.Câuhỏivượtphạmvi Nêurõgiớihạntưvấn,khôngđưarakết
+luậnchẩnđoánhoặcchỉđịnhđiềutrị.
+6.1.DịchvụAIkhôngphảnhồi Thôngbáolỗivàchophépgửilạiyêucầu.
+Bảng2.7bảngđặctảusecasenhậntưvấnmỹphẩmbằngAI
+d) Đặc tả Use Case đặt hàng
+Đặc tả use case
+Tên Use Case:Đặthàng
+Actor:Kháchhàng
+Mô tả:ChophépkháchhàngtạođơntừgiỏhàngvàlựachọnphươngthứcCODhoặc
+PayOS.
+Tiền điều kiện:Kháchhàngđãđăngnhập;giỏhàngcósảnphẩm.
+Hậu điều kiện:Đơnhàngvàchitiếtđơnđượclưuvớithôngtingiaodịchtạithờiđiểmđặt
+hàng.
+Luồng sự kiện chính
+
+PDF PAGE 62
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 41
+Actor Hệ thống
+1.Mởgiỏhàngvàchọnđặthàng.
+2.Kiểmtrasảnphẩm,giábán,sốlượngkhả
+dụngvàhiểnthịthôngtinđặthàng.
+3.Nhậphoặcchọnđịachỉnhậnhàng,lựa
+chọnCODhoặcPayOS.
+4.Kiểmtrathôngtinvàhiểnthịtổnggiátrị
+đơn.
+5.Kiểmtravàxácnhậnđặthàng.
+6.Kiểmtralạidữliệu,lưuđơnvàchitiết
+đơn.
+7.Hiểnthịkếtquả;chuyểnsangthanhtoán
+trựctuyếnnếuchọnPayOS.
+Luồng sự kiện thay thế
+Tình huống Mô tả
+2.1.Khôngđủhàng Thôngbáovàyêucầuđiềuchỉnhsốlượng.
+2.2.Giábánthayđổi Hiểnthịgiámớiđểkháchhàngkiểmtra
+trướckhixácnhận.
+4.1.Thôngtinnhậnhàngchưahợplệ Yêucầusửahoặcbổsung.
+4.2.Ápdụngmãgiảmgiá ThựchiệnUseCasemởrộng“Ápdụngmã
+giảmgiá”vàtínhlạigiátrịđơnnếumãhợp
+lệ.
+
+PDF PAGE 63
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 42
+6.1.Yêucầugửilặp Kiểmtrađểhạnchếtạonhiềuđơntừcùng
+mộtyêucầu.
+Bảng2.8bảngđặctảusecaseđặthàng
+e) Đặc tả Use Case áp dụng mã giảm giá
+Đặc tả use case
+Tên Use Case:Ápdụngmãgiảmgiá
+Actor:Kháchhàng
+Mô tả:Chophépkháchhàngsửdụngmãkhuyếnmãitrongquátrìnhđặthàng.ĐâylàUse
+Casemởrộngcủa“Đặthàng”.
+Tiền điều kiện:Kháchhàngđangđặthàngvàđơncóđủdữliệuđểkiểmtrađiềukiện
+khuyếnmãi.
+Hậu điều kiện:Nếumãhợplệ,giátrịgiảmđượcápdụngvàtổngtiềnđượccậpnhật;nếu
+khônghợplệ,đơnvẫncóthểtiếptụcmàkhôngdùngmã.
+Luồng sự kiện chính
+Actor Hệ thống
+1.Nhậpmãgiảmgiávàchọn“Ápdụng”.
+2.Kiểmtrasựtồntại,thờihạn,giớihạnsử
+dụngvàđiềukiệnápdụng.
+3.Tínhgiátrịgiảmtheoquytắckhuyến
+mãi.
+4.Cậpnhậttổngtiềnvàhiểnthịkếtquả.
+5.Tiếptụcxácnhậnđặthàng.
+Luồng sự kiện thay thế
+Tình huống Mô tả
+2.1.Mãkhôngtồntạihoặchếthạn Thôngbáomãkhônghợplệ.
+
+PDF PAGE 64
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 43
+2.2.Đơnchưađápứngđiềukiện Thôngbáođiềukiệnchưađạt.
+2.3.Mãhếtlượtsửdụng Từchốiápdụngvàcậpnhậtlạikếtquảkhi
+xácnhậnđơn.
+4.1.Giỏhàngthayđổi Kiểmtralạimãvàtínhlạigiátrịgiảm.
+Bảng2.9bảngđặctảusecaseápdụngmãgiảmgiá
+f) Đặc tả Use Case thanh toán trực tuyến qua Payos
+Đặc tả use case
+Tên Use Case:ThanhtoántrựctuyếnquaPayOS
+Actor:Kháchhàng,cổngthanhtoánPayOS
+Mô tả:Chophépkháchhàngthanhtoántrựctuyếnvàhệthốngtiếpnhận,xácminhkếtquả
+giaodịch.
+Tiền điều kiện:Đơntồntại,đượcphépthanhtoánvàchưathanhtoánthànhcông.
+Hậu điều kiện:Trạngtháithanhtoánđượccậpnhậttheokếtquảđãxácminhvàthôngtin
+giaodịchđượclưu.
+Luồng sự kiện chính
+Actor Hệ thống
+1.KháchhàngchọnthanhtoánquaPayOS.
+2.Kiểmtrađơnvàgửiyêucầutạogiaodịch
+đếnPayOS.
+3.PayOStrảthôngtinthanhtoán.
+4.Hiểnthịthôngtinhoặcchuyểnđếngiao
+diệnthanhtoán.
+5.Kháchhàngthựchiệnthanhtoán.
+6.PayOScungcấpkếtquảgiaodịch.
+
+PDF PAGE 65
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 44
+7.Xácminhnguồngửi,mãgiaodịch,đơn
+hàngvàsốtiền.
+8.Cậpnhậttrạngtháithanhtoánvàhiểnthị
+kếtquả.
+Luồng sự kiện thay thế
+Tình huống Mô tả
+2.1.Khôngtạođượcgiaodịch Thôngbáovàchophépthửlại.
+5.1.Kháchhànghủyhoặcgiaodịchhếthạn Chưaghinhậnthanhtoánthànhcông.
+7.1.Kếtquảchưaxácđịnh Giữtrạngtháichờxácminh.
+7.2.Dữliệukhôngkhớp Khôngcậpnhậtđãthanhtoán;lưuthôngtin
+đểkiểmtra.
+8.1.Nhậnthôngbáolặp Khôngghinhậngiaodịchthànhcôngnhiều
+lần.
+Bảng2.10.bảngđặctảusecasethanhtoántrựctuyếnquaPayOS
+g) Đặc tả Use Case xử lý đơn hàng
+Đặc tả use case
+Tên Use Case:Xửlýđơnhàng
+Actor:Nhânviên
+Mô tả:Chophépnhânviênkiểmtra,xácnhậnvàcậpnhậttiếntrìnhthựchiệnđơn.
+Tiền điều kiện:Nhânviênđãđăngnhập,cóquyềnxửlý;đơnhàngtồntại.
+Hậu điều kiện:Trạngtháiđơnvàdữliệuliênquanđượccậpnhậtnhấtquán;lịchsử
+xửlýđượclưu.
+Luồng sự kiện chính
+Actor Hệ thống
+
+PDF PAGE 66
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 45
+1.Chọnchứcnăngxửlýđơnhàng.
+2.Hiểnthịdanhsáchđơn.
+3.Chọnmộtđơnđểkiểmtra.
+4.Hiểnthịchitiếtđơn,thanhtoánvàtình
+trạnghànghóa.
+5.Chọnxácnhậnđơn.
+6.Kiểmtratrạngthái,lượngkhảdụng;xác
+nhậnvàgiữhàngtheoquytắcquảnlý.
+7.Tổchứcchuẩnbị,xuấthàngvàcậpnhật
+tiếntrìnhgiaohàng.
+8.Kiểmtrachuyểntrạngthái,lưukếtquảvà
+lịchsửthaotác.
+Luồng sự kiện thay thế
+Tình huống Mô tả
+6.1.Khôngđủhàng Chưaxácnhậnđơnvàthôngbáođểnhân
+viênxửlý.
+6.2.Đơnđãđượccậpnhật Yêucầutảilạidữliệutrướckhitiếptục.
+7.1.Hủyđơntrướckhixuất Kiểmtrađiềukiệnhủyvàgiảiphónglượng
+đãgiữ.
+7.2.Hàngđãxuấtcầnhoàntrả Thựchiệnnghiệpvụhoàntrảtheothựctế;
+khôngtựđộngcộngtồnchỉbằngđổitrạng
+thái.
+Bảng2.11.bảngđặctảusecasexửlýđơnhàng
+
+PDF PAGE 67
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 46
+h) Đặc tả Use Case nhập, xuất và kiểm kê kho
+Đặc tả use case
+Tên Use Case:Nhập,xuấtvàkiểmkêkho
+Actor:Nhânviên
+Mô tả:Chophéplậpchứngtừnhập,xuấtvàghinhậnkếtquảkiểmkêhànghóa.
+Tiền điều kiện:Nhânviênđãđăngnhập,cóquyềnthựchiệnnghiệpvụ;sảnphẩmđược
+quảnlýtronghệthống.
+Hậu điều kiện:Chứngtừđượclưu;tồnkhochỉthayđổikhinghiệpvụđượcxácnhậnhợp
+lệ.
+Luồng sự kiện chính
+Actor Hệ thống
+1.Chọnnghiệpvụnhập,xuấthoặckiểmkê.
+2.Hiểnthịbiểumẫutươngứng.
+3.Chọnsảnphẩmhoặcsửdụngkếtquảquét
+mãvạch.
+4.Hiểnthịthôngtinsảnphẩmvàsốlượng
+liênquan.
+5.Nhậpsốlượngvàthôngtinchứngtừ;với
+kiểmkê,nhậpsốlượngthựctế.
+6.Kiểmtradữliệu;kiểmtralượngđược
+phépxuấthoặctínhchênhlệchkiểmkê.
+7.Kiểmtravàxácnhậntheoquyềnđược
+cấp.
+8.Ghinhậnchứngtừ,cậpnhậttồntheo
+nghiệpvụvàlưulịchsửtrongcùnggiao
+dịch.
+
+PDF PAGE 68
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 47
+Luồng sự kiện thay thế
+Tình huống Mô tả
+4.1.Khôngtìmthấysảnphẩm Yêucầukiểmtramãhoặcdanhmục.
+6.1.Sốlượngkhônghợplệ Thôngbáovàyêucầusửa.
+6.2.Khôngđủlượngđượcphépxuất Từchốixácnhậnphiếuxuất.
+7.1.Kiểmkêcóchênhlệch Yêucầuxácđịnhnguyênnhânvàphêduyệt
+điềuchỉnhtheoquyền.
+8.1.Chứngtừđãxácnhận Khôngcậpnhậttồnlầnthứhai.
+8.2.Lỗighidữliệu Hoàntáccácthayđổicủagiaodịch.
+Bảng2.12.bảngđặctảusecasenhập,xuấtvàkiểmkêkho
+i) Đặc tả Use Case quét mã vạch
+Đặc tả use case
+Tên Use Case:Quétmãvạch
+Actor:Nhânviên,thiếtbịquétmãvạch/camera;ESP32hỗtrợbáohiệukếtquả
+Mô tả:Hỗtrợnhậndạngsảnphẩmvàcungcấptrạngtháikếtquảquétchothiếtbịbáo
+hiệu.
+Tiền điều kiện:Nhânviênmởchứcnăngquét;thiếtbịcầnthiếtsẵnsàng.
+Hậu điều kiện:Kếtquảnhậndạngđượchiểnthị;trạngtháibáohiệuđượccungcấpcho
+ESP32;chưatựđộngthayđổitồnkho.
+Luồng sự kiện chính
+Actor Hệ thống
+1.Nhânviênkíchhoạtchứcnăngquét.
+2.Sẵnsàngtiếpnhậndữliệumãvạch.
+
+PDF PAGE 69
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 48
+3.Thiếtbịquéthoặccamerathunhậnvà
+cungcấpmã.
+4.Kiểmtramãvàđốichiếudanhmụcsản
+phẩm.
+5.Hiểnthịkếtquả,cungcấptrạngtháicho
+ESP32đểbáohiệu.
+6.Nhânviênkiểmtravàsửdụngkếtquả
+trongnghiệpvụđangthựchiện.
+Luồng sự kiện thay thế
+Tình huống Mô tả
+3.1.Khôngđọcđượcmã Yêucầuquétlạihoặcnhậpmãthủcông.
+4.1.Mãkhôngtồntại Thôngbáokhôngtìmthấysảnphẩm.
+4.2.Nhậndữliệulặpngoàidựkiến Kiểmtratrướckhithêmdònghoặctăngsố
+lượng.
+5.1.ESP32mấtkếtnối Vẫnhiểnthịkếtquảtrêngiaodiệnvàthông
+báotìnhtrạngthiếtbị.
+Bảng2.13bảngđặctảusecasequétmãvạch
+2.3.3 Bảng cơ sở dữ liệu
+CơsởdữliệuMyPhamAIđượctổchứctheomôhìnhquan hệ,phụcvụlưutrữ thôngtin
+người dùng, sản phẩm, đơn hàng, thanh toán, nhập xuất kho và các dữ liệu hỗ trợ tư vấn
+mỹphẩm.Cácbảngđượcliênkếtthôngquakhóađịnhdanhnhằmbảođảmkhảnăngtruy
+xuấtvàđốichiếugiữacácnghiệpvụ.
+Phầnnàytrìnhbàydanhsáchđầyđủcácbảngnghiệpvụtrongsơđồvàđặctảnhữngbảng
+chính. Hai bảng kỹ thuật sysdiagrams và __EFMigrationsHistory được trình bày riêng vì
+khôngtrựctiếplưudữliệunghiệpvụ.
+
+PDF PAGE 70
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 49
+Trong các bảng đặc tả, PK là khóa chính, FK là khóa ngoại. Những thông tin như khả
+năng nhậngiátrịNULL, giá trị mặc định, chỉ mụcvà quy tắc xóaliênquan cần được đối
+chiếuvớicấutrúccơsởdữliệuthựctếvìchưathểhiệnđầyđủtronghình.
+a) Danh sách các bảng cơ sở dữ liệu
+STT Tên bảng Chức năng
+1 NguoiDungs Lưutàikhoản,thôngtincá
+nhân,vaitròvàtrạngthái
+ngườidùng.
+2 DiaChiGiaoHangs Lưucácđịachỉnhậnhàng
+củangườidùng.
+3 SanPhams Lưuthôngtinmôtả,giá
+bánvàtrạngtháisảnphẩm.
+4 DanhMucs Phânloạisảnphẩmtheo
+danhmục.
+5 ThuongHieus Lưuthôngtinthươnghiệu
+sảnphẩm.
+6 HinhAnhSanPhams Lưuhìnhảnhvàthứtự
+hiểnthịcủasảnphẩm.
+7 LoaiDas Lưudanhsáchloạida.
+8 SanPhamLoaiDas Liênkếtsảnphẩmvớicác
+loạidaphùhợp.
+9 ThanhPhans Lưuthôngtinthànhphần
+mỹphẩm.
+10 SanPhamThanhPhans Liênkếtsảnphẩmvớicác
+thànhphần.
+
+PDF PAGE 71
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 50
+11 CongDungs Lưudanhsáchcôngdụng
+củasảnphẩm.
+12 SanPhamCongDungs Liênkếtsảnphẩmvớicác
+côngdụng.
+13 GioHangs Lưuthôngtingiỏhàngcủa
+ngườidùng.
+14 ChiTietGioHangs Lưusảnphẩm,sốlượngvà
+đơngiátronggiỏhàng.
+15 SanPhamYeuThichs Lưudanhsáchsảnphẩm
+đượcngườidùngyêuthích.
+16 DonHangs Lưuthôngtinđặthàng,
+giaonhận,tổngtiềnvà
+trạngtháiđơn.
+17 ChiTietDonHangs Lưucácsảnphẩmvàgiá
+trịtừngdòngtrongđơn
+hàng.
+18 ThanhToans Lưugiaodịchvàkếtquả
+thanhtoáncủađơnhàng.
+19 MaGiamGias Lưumãgiảmgiávàđiều
+kiệnápdụng.
+20 LichSuSuDungMaGiamGias Theodõiviệcsửdụngmã
+giảmgiátheongườidùng
+vàđơnhàng.
+21 DanhGias Lưuđiểmđánhgiávànhận
+xétsảnphẩmcủakhách
+
+PDF PAGE 72
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 51
+hàng.
+22 Khos Lưuthôngtincáckho
+hàng.
+23 NhaCungCaps Lưuthôngtinnhàcung
+cấp.
+24 LoSanPhams Quảnlýlôsảnphẩm,ngày
+sảnxuất,hạnsửdụngvà
+giánhập.
+25 TonKhos Lưusốlượngtồncủatừng
+lôtạitừngkho.
+26 PhieuNhaps Lưuthôngtinchungcủa
+chứngtừnhậpkho.
+27 ChiTietPhieuNhaps Lưusảnphẩm,lô,sốlượng
+vàgiátrịnhậpcủatừng
+dòngchứngtừ.
+28 PhieuXuats Lưuthôngtinchungcủa
+chứngtừxuấtkho.
+29 ChiTietPhieuXuats Lưusảnphẩm,lôvàsố
+lượngxuất.
+30 PhieuKiemKes Lưuthôngtinchungvà
+trạngtháiđợtkiểmkê.
+31 ChiTietKiemKes Lưusốlượnghệthống,số
+lượngthựctếvàchênh
+lệchkiểmkê.
+
+PDF PAGE 73
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 52
+32 LichSuTonKhos Ghinhậnbiếnđộngsố
+lượnghànghóavàchứng
+từliênquan.
+33 KetQuaDuBaoTonKhos Lưukếtquảdựbáonhu
+cầuvàđềxuấtnhậphàng.
+34 CuocTroChuyens Quảnlýphiênhộithoạivà
+thôngtinphâncônghỗtrợ.
+35 TinNhans Lưunộidungtinnhắn
+trongtừngcuộctròchuyện.
+36 AnhTinNhans Lưuthôngtintệpảnhđính
+kèmtinnhắn.
+37 BaiViets Lưunộidungbàiviếtvà
+thôngtintácgiả.
+38 Banners Quảnlýhìnhảnhquảngbá,
+liênkếtvàthờigianhiển
+thị.
+39 NhatKyHoatDongs Ghinhậncácthaotácquan
+trọngcủangườidùng.
+Bảng2.14.DanhsáchcácbảngnghiệpvụcủaMyPhamAI.
+b) Đặc tả các bảng chính
+Bảng NguoiDungs
+Bảng lưu thông tin tài khoản và vai trò sử dụng hệ thống. Dữ liệu người dùng được liên
+kếtvớiđơnhàng,địachỉ,hộithoạivàcácchứngtừdonhânviênthựchiện.
+Tên trường Kiểu dữ liệu Khóa Mô tả
+
+PDF PAGE 74
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 53
+Id int PK Mãđịnhdanh
+ngườidùng.
+TenDangNhap nvarchar(50) — Tênđăngnhập.
+Email nvarchar(150) — Địachỉthưđiệntử.
+MatKhauMaHoa nvarchar(MAX) — Giátrịmậtkhẩuđã
+đượcxửlýbảovệ;
+khônglưumậtkhẩu
+thuần.
+HoTen nvarchar(100) — Họtênngườidùng.
+SoDienThoai nvarchar(20) — Sốđiệnthoạiliên
+hệ.
+VaiTro nvarchar(30) — Vaitròsửdụnghệ
+thống.
+DangHoatDong bit — Trạngtháihoạt
+độngcủatàikhoản.
+NgayTao datetime2 — Thờiđiểmtạotài
+khoản.
+NgayCapNhat datetime2 — Thờiđiểmcậpnhật
+thôngtin.
+Bảng2.15.bảngcơsởdữliệungườidùng
+Bảng SanPhams
+Bảnglưudữliệutrungtâmvềsảnphẩm,đượcsửdụngtrongtracứu,tưvấn,bánhàngvà
+quảnlýkho.
+Tên trường Kiểu dữ liệu Khóa Mô tả
+
+PDF PAGE 75
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 54
+Id int PK Mãđịnhdanhsản
+phẩm.
+MaSanPham nvarchar(50) — Mãquảnlýsản
+phẩm.
+MaVach nvarchar(100) — Mãvạchphụcvụ
+nhậndạng.
+TenSanPham nvarchar(255) — Tênsảnphẩm.
+DuongDan nvarchar(300) — Đườngdẫnđịnh
+danhsảnphẩmtrên
+website.
+DanhMucId int FK Thamchiếubảng
+DanhMucs.
+ThuongHieuId int FK Thamchiếubảng
+ThuongHieus.
+MoTaNgan nvarchar(500) — Nộidunggiớithiệu
+ngắn.
+MoTaChiTiet nvarchar(MAX) — Nộidungmôtảchi
+tiết.
+ThanhPhan nvarchar(MAX) — Thôngtinthành
+phầndạngvănbản.
+HuongDanSuDung nvarchar(MAX) — Hướngdẫnsửdụng
+sảnphẩm.
+XuatXu nvarchar(150) — Thôngtinxuấtxứ.
+
+PDF PAGE 76
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 55
+DungTich nvarchar(100) — Dungtíchhoặcquy
+cáchsảnphẩm.
+DonVi nvarchar(50) — Đơnvịtính.
+GiaBan decimal(18,2) — Giábánđượclưu
+chosảnphẩm.
+GiaKhuyenMai decimal(18,2) — Giákhuyếnmãi
+theocấuhình.
+GiaNhapThamKhao decimal(18,2) — Giánhậptham
+khảo.
+MucTonToiThieu int — Ngưỡngtồntối
+thiểuphụcvụtheo
+dõihànghóa.
+TrangThai nvarchar(30) — Trạngtháisản
+phẩm.
+NoiBat bit — Đánhdấusảnphẩm
+nổibật.
+SanPhamMoi bit — Đánhdấusảnphẩm
+mới.
+DaXoa bit — Đánhdấuxóamềm.
+NgayTao datetime2 — Thờiđiểmtạodữ
+liệu.
+NgayCapNhat datetime2 — Thờiđiểmcậpnhật
+dữliệu.
+Bảng2.16.bảngcơsởdữliệusảnphẩm
+
+PDF PAGE 77
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 56
+Bảng DonHangs
+Bảnglưuthôngtinchungcủađơnhàng.Thôngtinngườinhậnđượclưutạiđơnđểphản
+ánhdữliệugiaonhậntạithờiđiểmđặthàng.
+Tên trường Kiểu dữ liệu Khóa Mô tả
+Id int PK Mã định danh đơn
+hàng.
+MaDonHang nvarchar(50) — Mãđơnphụcvụtra
+cứu.
+NguoiDungId int FK Tham chiếu người
+đặt hàng trong
+NguoiDungs.
+MaGiamGiaId int FK Tham chiếu mã
+giảm giá áp dụng
+trong
+MaGiamGias.
+HoTenNguoiNhan nvarchar(100) — Họtênngườinhận.
+SoDienThoai nvarchar(20) — Số điện thoại nhận
+hàng.
+DiaChiGiaoHang nvarchar(500) — Địa chỉ giao hàng
+củađơn.
+TamTinh decimal(18,2) — Giá trị hàng hóa
+trước các khoản
+điềuchỉnh.
+TienGiam decimal(18,2) — Giá trị giảm của
+đơn.
+PhiVanChuyen decimal(18,2) — Phívậnchuyển.
+TongTien decimal(18,2) — Tổng giá trị cần
+thanhtoán.
+
+PDF PAGE 78
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 57
+PhuongThucThanhToan nvarchar(30) — Phương thức thanh
+toánđượclựachọn.
+TrangThaiThanhToan nvarchar(30) — Trạng thái thanh
+toáncủađơn.
+TrangThaiDonHang nvarchar(30) — Trạng thái xử lý
+đơnhàng.
+GhiChu nvarchar(1000) — Ghichúliênquan.
+NgayTao datetime2 — Thờiđiểmtạođơn.
+NgayCapNhat datetime2 — Thời điểm cập nhật
+đơn.
+Bảng2.17.bảngcơsởdữliệuđơnhàng
+Bảng ChiTietDonHangs.
+Tên trường Kiểu dữ liệu Khóa Mô tả
+Id int PK Mã định danh dòng
+chitiết.
+DonHangId int FK Tham chiếu bảng
+DonHangs.
+SanPhamId int FK Tham chiếu bảng
+SanPhams.
+TenSanPham nvarchar(255) — Tên sản phẩm tại
+thời điểm ghi nhận
+đơn.
+SoLuong int — Sốlượngđặtmua.
+DonGia decimal(18,2) — Đơngiáápdụngcho
+dònghàng.
+ThanhTien decimal(18,2) — Giá trị của dòng
+hàng.
+Bảng2.18.bảngcơsởdữliệuchitiếtđơnhàng
+Việc lưutênvà đơngiá tạichi tiếtđơngiúp bảo toàn thông tin giao dịchkhi dữ liệu sản
+phẩmđượccậpnhậtvềsau.
+
+PDF PAGE 79
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 58
+Bảng ThanhToans
+Tên trường Kiểu dữ liệu Khóa Mô tả
+Id int PK Mã định danh bản
+ghithanhtoán.
+DonHangId int FK Tham chiếu bảng
+DonHangs.
+NhaCungCap nvarchar(50) — Nhà cung cấp dịch
+vụthanhtoán.
+MaGiaoDich nvarchar(150) — Mã giao dịch dùng
+đểđốichiếu.
+SoTien decimal(18,2) — Số tiền của giao
+dịch.
+TrangThai nvarchar(30) — Trạng thái thanh
+toán.
+PhuongThuc nvarchar(50) — Phương thức thanh
+toán.
+DuongDanThanhToan nvarchar(1000) — Đường dẫn thực
+hiệnthanhtoán.
+NgayThanhToan datetime2 — Thời điểm thanh
+toánđượcghinhận.
+NgayTao datetime2 — Thời điểm tạo bản
+ghi.
+Bảng2.19.bảngcơsởdữliệuthanhtoán
+Bảnghỗtrợtheodõigiaodịchriêngvớitrạngtháixửlýđơn.Cáccậpnhậtcầnkiểmsoát
+mãgiaodịchđểtránhghinhậnlặp.
+Bảng MaGiamGias
+Tên trường Kiểu dữ liệu Khóa Mô tả
+Id int PK Mã định danh
+khuyếnmãi.
+
+PDF PAGE 80
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 59
+Ma nvarchar(50) — Mã giảm giá nhập
+khiđặthàng.
+LoaiGiam nvarchar(20) — Hìnhthứcgiảmgiá.
+GiaTriGiam decimal(18,2) — Giá trị giảm theo
+loạiđãxácđịnh.
+GiaTriDonToiThieu decimal(18,2) — Giá trị đơn tối thiểu
+đểápdụng.
+MucGiamToiDa decimal(18,2) — Giới hạn số tiền
+đượcgiảm.
+NgayBatDau datetime2 — Thời điểm bắt đầu
+ápdụng.
+NgayKetThuc datetime2 — Thời điểm kết thúc
+ápdụng.
+GioiHanSuDung int — Số lượt sử dụng tối
+đa theo quy tắc hệ
+thống.
+SoLuotDaDung int — Số lượt sử dụng đã
+ghinhận.
+DangHoatDong bit — Trạng thái hoạt
+động.
+Bảng2.20.bảngcơsởdữliệumãgiảmgiá
+Lịch sử áp dụng được lưu tại LichSuSuDungMaGiamGias, liên kết mã giảm giá với
+ngườidùngvàđơnhàng.Việccậpnhậtsốlượtphảithốngnhấtvớiquytrìnhđặthoặchủy
+đơn.
+Bảng Khos
+Tên trường Kiểu dữ liệu Khóa Mô tả
+Id int PK Mãđịnhdanhkho.
+MaKho nvarchar(50) — Mãquảnlýkho.
+TenKho nvarchar(150) — Tênkho.
+
+PDF PAGE 81
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 60
+DiaChi nvarchar(500) — Địachỉkho.
+DangHoatDong bit — Trạng thái hoạt
+động.
+NgayTao datetime2 — Thời điểm tạo dữ
+liệu.
+Bảng2.21.bảngcơsởdữliệukho
+Bảng NhaCungCaps
+Tên trường Kiểu dữ liệu Khóa Mô tả
+Id int PK Mã định danh nhà
+cungcấp.
+MaNhaCungCap nvarchar(50) — Mã quản lý nhà
+cungcấp.
+TenNhaCungCap nvarchar(200) — Tênnhàcungcấp.
+NguoiLienHe nvarchar(100) — Người đại diện liên
+hệ.
+SoDienThoai nvarchar(20) — Số điện thoại liên
+hệ.
+Email nvarchar(150) — Địachỉthưđiệntử.
+DiaChi nvarchar(500) — Địa chỉ nhà cung
+cấp.
+DangHoatDong bit — Trạng thái hoạt
+động.
+NgayTao datetime2 — Thời điểm tạo dữ
+liệu.
+Bảng2.22.bảngcơsởdữliệunhàcungcấp
+Bảng LoSanPhams
+Bảngquảnlýthôngtinlô,phụcvụtheodõinguồnnhậpvàhạnsửdụngcủahànghóa.
+Tên trường Kiểu dữ liệu Khóa Mô tả
+
+PDF PAGE 82
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 61
+Id int PK Mãđịnhdanh lôsản
+phẩm.
+SanPhamId int FK Tham chiếu bảng
+SanPhams.
+NhaCungCapId int FK Tham chiếu bảng
+NhaCungCaps.
+SoLo nvarchar(100) — Sốlôhàng.
+NgaySanXuat datetime2 — Ngày sản xuất của
+lô.
+HanSuDung datetime2 — Hạnsửdụngcủalô.
+GiaNhap decimal(18,2) — Giá nhập được lưu
+cholô.
+SoLuongNhap int — Số lượng nhập được
+ghinhậncholô.
+Bảng2.23.bảngcơsởdữliệulôsảnphẩm
+SoLuongNhapphảnánhdữliệunhậpcủalô,khôngđượcsửdụngthaychosốlượngtồn
+hiệntạitạitừngkho.
+Bảng TonKhos
+Tên trường Kiểu dữ liệu Khóa Mô tả
+Id int PK Mã định danh bản
+ghitồnkho.
+KhoId int FK Tham chiếu bảng
+Khos.
+LoSanPhamId int FK Tham chiếu bảng
+LoSanPhams.
+SoLuong int — Số lượng tồn của lô
+tạikho.
+NgayCapNhat datetime2 — Thời điểm cập nhật
+gầnnhất.
+Bảng2.24.bảngcơsởdữliệutồnkho
+
+PDF PAGE 83
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 62
+Mỗicặp KhoIdvà LoSanPhamIdcầnđượcquảnlýduynhấtđểtránhchiatáchsốlượng
+củacùngmộtlôtạicùngkhothànhnhiềubảnghingoàidựkiến.Sảnphẩmcủabảnghitồn
+đượcxácđịnhthôngqualô.
+Bảng PhieuNhaps
+Tên trường Kiểu dữ liệu Khóa Mô tả
+Id int PK Mã định danh phiếu
+nhập.
+MaPhieuNhap nvarchar(50) — Mã chứng từ nhập
+kho.
+NhaCungCapId int FK Tham chiếu bảng
+NhaCungCaps.
+KhoId int FK Tham chiếu kho
+nhận hàng trong
+Khos.
+NhanVienId int FK Tham chiếu nhân
+viên trong
+NguoiDungs.
+TrangThai nvarchar(30) — Trạng thái xử lý
+phiếu.
+TongTien decimal(18,2) — Tổnggiátrịnhập.
+GhiChu nvarchar(1000) — Ghi chú của chứng
+từ.
+NgayTao datetime2 — Thờiđiểmtạophiếu.
+NgayXacNhan datetime2 — Thời điểm xác nhận
+phiếu.
+Bảng2.25.bảngcơsởdữliệuphiếunhập
+Bảng ChiTietPhieuNhaps
+Tên trường Kiểu dữ liệu Khóa Mô tả
+
+PDF PAGE 84
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 63
+Id int PK Mã định danh dòng
+nhập.
+PhieuNhapId int FK Tham chiếu bảng
+PhieuNhaps.
+SanPhamId int FK Tham chiếu bảng
+SanPhams.
+LoSanPhamId int FK Tham chiếu bảng
+LoSanPhams.
+SoLuong int — Sốlượngnhập.
+DonGiaNhap decimal(18,2) — Đơn giá nhập tại
+dòngchứngtừ.
+ThanhTien decimal(18,2) — Giá trị của dòng
+nhập.
+Bảng2.26.bảngcơsởdữliệuchitiếtphiếunhập
+Sảnphẩmđượclưutạidòngchứngtừphảitrùngvớisảnphẩmcủalôđượcthamchiếu.
+Bảng PhieuXuats
+Tên trường Kiểu dữ liệu Khóa Mô tả
+Id int PK Mã định danh phiếu
+xuất.
+MaPhieuXuat nvarchar(50) — Mã chứng từ xuất
+kho.
+KhoId int FK Tham chiếu kho
+xuấttrongKhos.
+NhanVienId int FK Tham chiếu nhân
+viên trong
+NguoiDungs.
+DonHangId int FK Tham chiếu đơn
+hàngliênquantrong
+DonHangs.
+
+PDF PAGE 85
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 64
+TrangThai nvarchar(30) — Trạng thái xử lý
+phiếu.
+GhiChu nvarchar(1000) — Ghi chú của chứng
+từ.
+NgayTao datetime2 — Thờiđiểmtạophiếu.
+NgayXacNhan datetime2 — Thời điểm xác nhận
+phiếu.
+Bảng2.27.bảngcơsởdữliệuphiếuxuất
+Bảng ChiTietPhieuXuats
+Tên trường Kiểu dữ liệu Khóa Mô tả
+Id int PK Mã định danh dòng
+xuất.
+PhieuXuatId int FK Tham chiếu bảng
+PhieuXuats.
+SanPhamId int FK Tham chiếu bảng
+SanPhams.
+LoSanPhamId int FK Tham chiếu bảng
+LoSanPhams.
+SoLuong int — Số lượng xuất của
+dòngchứngtừ.
+Bảng2.28.bảngcơsởdữliệuchitiếtphiếuxuất
+Sốlượngxuấtphảiđượckiểmtravớilượngđượcphépxuấttạikho.Việcxácnhậnphiếu
+vàcậpnhậttồncầnthựchiệntrongcùnggiaodịch.
+Bảng PhieuKiemKes
+Tên trường Kiểu dữ liệu Khóa Mô tả
+Id int PK
+Mãđịnhdanhphiếu
+kiểmkê.
+
+PDF PAGE 86
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 65
+MaPhieuKiemKe nvarchar(50) —
+Mãchứngtừkiểm
+kê.
+KhoId int FK
+Thamchiếukho
+đượckiểmkêtrong
+Khos.
+NhanVienId int FK
+Thamchiếunhân
+viêntrong
+NguoiDungs.
+TrangThai nvarchar(30) —
+Trạngtháixửlý
+kiểmkê.
+GhiChu nvarchar(1000) —
+Ghichúcủađợt
+kiểmkê.
+NgayTao datetime2 —
+Thờiđiểmtạo
+phiếu.
+NgayXacNhan datetime2 —
+Thờiđiểmxácnhận
+phiếu.
+Bảng2.29.bảngcơsởdữliệuphiếukiểmkê
+Bảng ChiTietKiemKes
+Tên trường Kiểu dữ liệu Khóa Mô tả
+Id int PK Mã định danh dòng
+kiểmkê.
+PhieuKiemKeId int FK Tham chiếu bảng
+PhieuKiemKes.
+SanPhamId int FK Tham chiếu bảng
+SanPhams.
+
+PDF PAGE 87
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 66
+LoSanPhamId int FK Tham chiếu bảng
+LoSanPhams.
+SoLuongHeThong int — Số lượng ghi sổ
+dùngđểđốichiếu.
+SoLuongThucTe int — Số lượng kiểm đếm
+thựctế.
+ChenhLech int — Chênh lệch giữa
+thựctếvàhệthống.
+Bảng2.30.bảngcơsởdữliệuchitiếtkiểmkê
+Chênhlệchđượcxácđịnhtheocôngthức:
+Chênhlệch=Sốlượngthựctế−Sốlượnghệthống.
+Việcđiềuchỉnhtồndựatrênchênhlệchcầntuânthủtrạngtháixácnhậnvàquyềnxửlý.
+Bảng LichSuTonKhos
+Bảnglưudấuvếtbiếnđộnghànghóa,hỗtrợđốichiếusốlượngtrướcvàsaumỗinghiệp
+vụ.
+Tên trường Kiểu dữ liệu Khóa Mô tả
+Id int PK Mã định danh lịch
+sử.
+KhoId int FK Tham chiếu bảng
+Khos.
+SanPhamId int FK Tham chiếu bảng
+SanPhams.
+LoSanPhamId int FK Tham chiếu bảng
+LoSanPhams.
+LoaiGiaoDich nvarchar(50) — Loạibiếnđộnghàng
+hóa.
+SoLuongTruoc int — Số lượng trước giao
+dịch.
+
+PDF PAGE 88
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 67
+SoLuongThayDoi int — Mức thay đổi số
+lượng theo quy ước
+nghiệpvụ.
+SoLuongSau int — Số lượng sau giao
+dịch.
+LoaiChungTu nvarchar(50) — Loại chứng từ phát
+sinhbiếnđộng.
+MaChungTu nvarchar(50) — Mã chứng từ liên
+quan.
+NhanVienId int FK Tham chiếu người
+thực hiện trong
+NguoiDungs.
+GhiChu nvarchar(1000) — Thôngtinbổsung.
+NgayTao datetime2 — Thời điểm ghi nhận
+biếnđộng.
+Bảng2.31.bảngcơsởdữliệulịchsửtồnkho
+KhiSoLuongThayDoiđượcquyướccódấu,dữliệucầnthỏamãn:
+Sốlượngsau=Sốlượngtrước+Sốlượngthayđổi.
+LoaiChungTuvàMaChungTuphụcvụtruyvếtnghiệpvụ;khôngmặcnhiênlàkhóangoại
+đếnmộtbảngchứngtừduynhất.
+Bảng LoaiDas
+Tên trường Kiểu dữ liệu Khóa Mô tả
+Id int PK Mã định danh loại
+da.
+TenLoaiDa nvarchar(100) — Tênloạida.
+MoTa nvarchar(500) — Môtả đặcđiểm loại
+da.
+Bảng2.32.bảngcơsởdữliệuloạida
+Bảng ThanhPhans
+
+PDF PAGE 89
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 68
+Tên trường Kiểu dữ liệu Khóa Mô tả
+Id int PK Mã định danh thành
+phần.
+TenThanhPhan nvarchar(100) — Tên thành phần mỹ
+phẩm.
+MoTa nvarchar(500) — Thông tin mô tả
+thànhphần.
+Bảng2.33.bảngcơsởdữliệuthànhphần
+Bảng CongDungs
+Tên trường Kiểu dữ liệu Khóa Mô tả
+Id int PK
+Mãđịnhdanhcông
+dụng.
+TenCongDung nvarchar(100) — Têncôngdụng.
+MoTa nvarchar(500) —
+Nộidungmôtả
+côngdụng.
+Bảng2.34.bảngcơsởdữliệucôngdụng
+Cácbảngloạida,thànhphầnvàcôngdụngcungcấpdữliệucócấutrúcphụcvụlọc,tìm
+kiếm và chuẩn bị ngữ cảnh tư vấn. Thông tin cần được kiểm tra trước khi sử dụng để tạo
+gợiýchokháchhàng.
+Cácbảngliênkếtdữliệusảnphẩm
+Ba bảng dưới đây biểu diễn quan hệ nhiều – nhiều. Mỗi sản phẩm có thể gắn với nhiều
+loạida,thànhphầnvàcôngdụng;mỗithuộctínhcũngcóthểđượcsửdụngchonhiềusản
+phẩm.
+Tên bảng Tên trường Kiểu dữ liệu Vai trò
+SanPhamLoaiDas SanPhamId int FK tham chiếu
+SanPhams.
+SanPhamLoaiDas LoaiDaId int FK tham chiếu
+LoaiDas.
+
+PDF PAGE 90
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 69
+SanPhamThanhPhans SanPhamId int FK tham chiếu
+SanPhams.
+SanPhamThanhPhans ThanhPhanId int FK tham chiếu
+ThanhPhans.
+SanPhamCongDungs SanPhamId int FK tham chiếu
+SanPhams.
+SanPhamCongDungs CongDungId int FK tham chiếu
+CongDungs.
+Bảng2.35.bảngcơsởdữliệuliênkếtdữliệusảnphẩm
+Mỗicặpkhóangoạicầnđượcbảođảmkhôngtrùngbằngkhóachínhghéphoặcràngbuộc
+duynhấttheocấuhìnhthựctế.
+Bảng CuocTroChuyens
+Bảngquảnlýphiêntraođổivàthôngtinliênquanđếnviệctiếpnhậnhỗtrợ.
+Tên trường Kiểu dữ liệu Khóa Mô tả
+Id int PK Mã định danh cuộc
+tròchuyện.
+NguoiDungId int FK Tham chiếu người
+dùng trong
+NguoiDungs.
+MaPhien nvarchar(100) — Mã nhận diện phiên
+traođổi.
+TieuDe nvarchar(255) — Tiêu đề cuộc trò
+chuyện.
+NgayTao datetime2 — Thời điểm tạo
+phiên.
+NgayCapNhat datetime2 — Thời điểm cập nhật
+gầnnhất.
+Loai nvarchar(30) — Loại cuộc trò
+chuyện theo quy
+
+PDF PAGE 91
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 70
+ướchệthống.
+NgayDong datetime2 — Thời điểm đóng
+cuộctròchuyện.
+NgayNhan datetime2 — Thờiđiểmtiếpnhận
+hỗtrợ.
+NhanVienPhuTrachId int FK Tham chiếu nhân
+viênphụtráchtrong
+NguoiDungs.
+TrangThai nvarchar(30) — Trạng thái cuộc trò
+chuyện.
+Bảng2.36.bảngcơsởdữliệucuộctròchuyện
+Bảng TinNhans
+Tên trường Kiểu dữ liệu Khóa Mô tả
+Id int PK Mã định danh tin
+nhắn.
+CuocTroChuyenId int FK Tham chiếu bảng
+CuocTroChuyens.
+VaiTroNguoiGui nvarchar(30) — Vai trò của bên gửi
+tinnhắn.
+NoiDung nvarchar(MAX) — Nộidungtinnhắn.
+NgayTao datetime2 — Thời điểm tạo tin
+nhắn.
+NguoiGuiId int FK Tham chiếu người
+gửi trong
+NguoiDungs khi có
+tàikhoảntươngứng.
+Bảng2.37.bảngcơsởdữliệutinnhắn
+Việc phân biệt hội thoại hỗ trợ và hội thoạiAI cần dựatrênquy ước của trường Loai và
+VaiTroNguoiGuitrongứngdụng.
+Bảng KetQuaDuBaoTonKhos
+
+PDF PAGE 92
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 71
+Bảng lưu kết quả dự báo theo sản phẩm, hỗ trợ tra cứu nhu cầu dự kiến và đề xuất nhập
+hàngtạithờiđiểmtínhtoán.
+Tên trường Kiểu dữ liệu Khóa/liên kết Mô tả
+Id int PK Mã định danh kết
+quảdựbáo.
+SanPhamId int Liênkếtsảnphẩm Mã sản phẩm được
+dựbáo;
+NgayDuBao datetime2 — Mốc ngày dự báo
+đượclưu.
+SoNgayDuBao int — Số ngày thuộc kỳ
+dựbáo.
+TonHienTai int — Số lượng tồn tại
+thờiđiểmtínhtoán.
+NhuCauDuBao decimal(18,2) — Nhu cầu dự kiến
+trongkỳ.
+TonAnToan int — Mức tồn an toàn
+đượcxácđịnh.
+SoLuongDeXuatNhap int — Số lượng đề xuất
+nhậpbổsung.
+MucDoCanhBao nvarchar(30) — Mức cảnh báo theo
+kếtquảtínhtoán.
+ThuatToan nvarchar(100) — Tên hoặc mã
+phương pháp dự
+báo.
+NgayTao datetime2 — Thời điểm tạo bản
+ghikếtquả.
+Bảng2.38.bảngcơsởdữliệukếtquảdựbáotồnkho
+Kếtquảdựbáophảnánhdữliệutạithờiđiểmtínhtoán,khôngthaythếsốlượngtồnhiện
+hànhvàkhôngtrựctiếplàmphátsinhchứngtừnhập.
+c) Các nguyên tắc bảo đảm toàn vẹn dữ liệu
+
+PDF PAGE 93
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 72
+Cácbảngcầnđượcquảnlýtheonhữngnguyêntắcsau:
+- Toàn vẹn tham chiếu:Cáckhóangoạiphảiliênkếtđếnbảnghihợplệ.Việcxóahoặc
+ngừngsửdụngdữliệudanhmụckhôngđượclàmmấtlịchsửgiaodịch.
+- Tính duy nhất:Mãsảnphẩm,mãchứngtừvàcácmãnghiệpvụcầncóràngbuộcphù
+hợp.Cácbảngliênkếtphảingăntrùngcặpkhóa.
+- Tính hợp lệ:Sốlượngvàgiátrịtiềnphảiđápứngquytắccủatừngnghiệpvụ.Sảnphẩm
+tạichitiếtchứngtừphảiphùhợpvớilôđượcchọn.
+- Nhất quán giao dịch: Xác nhận chứng từ, cập nhật tồn và lưu lịch sử phải được thực
+hiệnđồngbộ,cócơchếxửlýkhilỗi.
+- Kiểm soát cập nhật lặp: Thông báo thanh toán hoặc yêu cầu xác nhận được gửi lại
+khôngđượctạothêmbiếnđộngđãghinhận.
+- Thống nhất dữ liệu tổng hợp:Tổngtiền,thànhtiền,chênhlệchkiểmkêvàsốlượtsử
+dụngmãgiảmgiáphảiđượctínhhoặccậpnhậttừquytắcthốngnhất.
+2.3.4 Sơ đồ lớp
+Hình2.3.Sơđồlớp
+Sơđồmôtảcáclớpthựcthể,thuộctínhvàmốiquanhệtronghệthốngMyPhamAI.Các
+lớpđượctổchứctheonhómquảnlýngườidùng,sảnphẩm,bánhàng,thanhtoán,khovà
+hộithoại.Bộisố1,0..1,0..*và1..*thểhiệnsốlượngđốitượngcóthểthamgiavàomỗi
+quanhệ.
+
+PDF PAGE 94
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 73
+2.3.5 Sơ đồ hoạt động
+Sơđồ hoạtđộngmôtảtrình tựxửlý,cácđiềukiện rẽ nhánhvà kếtquảcủatừngnghiệp
+vụ. Trong MyPhamAI, các quy trình tiêu biểu gồm đăng nhập, đặt hàng, thanh toán trực
+tuyến,tưvấnmỹphẩmbằngAIvànhậpxuấtkho.
+Cácsơđồsửdụngnúttrònđặcđểbắtđầu,hìnhchữnhậtbogócđểbiểudiễnhoạtđộng,
+hìnhthoiđểkiểmtrađiềukiệnvànúttrònképđểkếtthúc.
+a) Sơ đồ hoạt động đăng nhập
+Người dùng nhập thông tin tài khoản để hệ thống xác thực. Nếu thông tin hợp lệ và tài
+khoảnđượcphéphoạtđộng,hệthốngxácđịnhvaitròvàđiềuhướngđếngiaodiệntương
+ứng.Ngượclại,hệthốnghiểnthịthôngbáođăngnhậpkhôngthànhcông.
+
+PDF PAGE 95
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 74
+Hình2.4.sơđồhoạtđộngđăngnhập
+b) Sơ đồ hoạt động đặt hàng
+Khách hàng kiểm tra giỏ hàng, cung cấp thông tin nhận hàng và lựa chọn phương thức
+thanh toán. Hệ thống kiểm tra dữ liệu, tính tổng tiền và lưu đơn sau khi khách hàng xác
+nhận.NếuchọnPayOS,quytrìnhtiếptụcchuyểnsangthanhtoántrựctuyến.
+
+PDF PAGE 96
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 75
+
+
+PDF PAGE 97
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 76
+Hình2.5.sơđồhoạtđộngđặthàng
+c) Sơ đồ hoạt động thanh toán trực tuyến qua PayOS
+Hệ thống tạo giao dịch thanh toán cho đơn hàng hợp lệ. Sau khi khách hàng thực hiện
+thanhtoán,kếtquảđượcxácminhtrướckhicậpnhật.Trườnghợpchưaxácđịnhđượckết
+quả,hệthốnggiữtrạngtháichờxácminhđểtiếptụcđốichiếu.
+Hình2.6.sơđồhoạtđộngthanhtoántrựctuyếnquaPayOS
+d) Sơ đồ hoạt động tư vấn mỹ phẩm bằng AI
+Kháchhàngcungcấpcâuhỏivànhucầulựachọnsảnphẩm.Hệthốngkiểmtrathôngtin,
+truyxuấtdữliệuliênquanvàgửingữcảnhđếndịchvụAI.Nộidungphảnhồiđượcxửlý
+trướckhihiểnthịchokháchhàng.
+
+PDF PAGE 98
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 77
+Hình2.7.sơđồhoạtđộngtưvấnmỹphẩmbằngAI
+e) Sơ đồ hoạt động nhập xuất kho có hỗ trợ thiết bị
+
+PDF PAGE 99
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 78
+Nhân viên lập chứng từ và sử dụng máy quét mã vạch hoặc camera để nhận dạng sản
+phẩm.Hệthốnghiểnthịkếtquả,cungcấptrạngtháibáohiệuchoESP32vàkiểmtrachứng
+từtrướckhixácnhận.Tồnkhochỉthayđổikhinghiệpvụđượcghinhậnthànhcông.
+
+
+PDF PAGE 100
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 79
+Hình2.8.sơđồhoạtđộngnhậpxuấtkhocóhỗtrợthiếtbị
+2.3.6 Sơ đồ tuần tự
+Sơđồtuầntựmôtảthứtựtraođổithôngđiệpgiữangườidùng,giaodiện,bộđiềukhiển,
+dịch vụ xử lý và thành phần lưu trữ dữ liệu. Qua đó, sơ đồ làm rõ trách nhiệm của từng
+thànhphầntrongquátrìnhthựchiệnnghiệpvụ.
+a) Sơ đồ tuần tự đăng nhập
+Người dùng gửi thông tin đăng nhập qua giao diện. Bộ điều khiển chuyển yêu cầu đến
+dịch vụ xác thực để kiểm tra tài khoản, mật khẩu và trạng thái hoạt động. Khi hợp lệ, hệ
+thốngthiếtlậpphiênđăngnhậpvàđiềuhướngtheovaitrò.
+Hình2.9.sơđồtuầntựđăngnhập
+b) Sơ đồ tuần tự đặt hàng
+Kháchhàngcung cấpthôngtin nhậnhàng vàlựachọn phươngthức thanh toán.Dịchvụ
+đơnhàngkiểmtragiỏhàng,giábán,sốlượngkhảdụngvàđiềukiệnkhuyếnmãitrướckhi
+lưuđơn.NếulựachọnPayOS,hệthốngchuyểnsangquytrìnhthanhtoántrựctuyến.
+
+PDF PAGE 101
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 80
+Hình2.10.sơđồtuầntựđặthàng
+c) Sơ đồ tuần tự thanh toán trực tuyến qua PayOS
+Quytrìnhgồmhaigiaiđoạn:tạogiaodịchthanhtoánvàtiếpnhậnkếtquả.Thôngbáokết
+quảtừPayOSđượcxửlýđộclậpvớiviệckháchhàngquaylạiwebsite.Hệthốngxácminh
+dữliệuvàkiểmsoátthôngbáolặptrướckhicậpnhậtthanhtoán.
+
+PDF PAGE 102
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 81
+Hình2.11.sơđồtuầntựthanhtoántrựctuyếnquaPayOS
+d) Sơ đồ tuần tự tư vấn mỹ phẩm bằng AI
+
+PDF PAGE 103
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 82
+Dịchvụtưvấnkiểmtrayêucầu,truyxuấtthôngtinsảnphẩmvàchuẩnbịngữcảnhtrước
+khi gọi dịch vụ AI. Phản hồi được kiểm tra, xử lý và liên kết với dữ liệu sản phẩm trước
+khihiểnthị.
+Hình2.12.sơđồtuầntựtưvấnmỹphẩmbằngAI
+e) Sơ đồ tuần tự nhập xuất kho có hỗ trợ thiết bị
+Quátrìnhđượcchiathànhnhậndạngsảnphẩmvàxácnhậnchứngtừ.Kếtquảquétđược
+hiểnthịtrêngiaodiệnvàchuyểnthànhtrạngtháibáohiệuchoESP32.Chỉbướcxácnhận
+chứngtừhợplệmớicậpnhậttồnkho.
+
+PDF PAGE 104
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 83
+Hình2.13.sơđồtuầntựnhậpxuấtkhocóhỗtrợthiếtbị
+2.3.7 Sơ đồ ERD
+SơđồERDmôtảcấutrúcdữliệuvàmốiquanhệgiữacácbảngtronghệthốngMyPhamAI.
+Các bảng được tổ chức thành những nhóm phục vụ quản lý người dùng, sản phẩm, bán
+hàng,thanhtoán,khovàhộithoại.Cácliênkếtkhóachính–khóangoạigiúpbảođảmtính
+toànvẹnthamchiếuvàhỗtrợtruyxuấtdữliệugiữacácnghiệpvụ.
+
+PDF PAGE 105
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 84
+Hình2.14.sơđồERD
+2.3.8 Thiết kế giao diện
+a)Giaodiệntrangchủ
+
+PDF PAGE 106
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 85
+
+
+PDF PAGE 107
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 86
+
+
+PDF PAGE 108
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 87
+
+
+PDF PAGE 109
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 88
+
+
+PDF PAGE 110
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 89
+
+
+PDF PAGE 111
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 90
+Hình2.15.GiaodiệntrangchủhệthốngMyPhamAI.
+b)Giaodiệnđăngkýtàikhoản
+
+PDF PAGE 112
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 91
+Hình2.16.Giaodiệnđăngkýtàikhoản.
+c)Giaodiệnđăngnhập
+Hình2.17.Giaodiệnđăngnhậphệthống.
+d)Giaodiệndanhsáchsảnphẩm
+
+PDF PAGE 113
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 92
+Hình2.18.Giaodiệndanhsáchvàtìmkiếmsảnphẩm.
+e)Giaodiệnchitiếtsảnphẩm
+Hình2.19.Giaodiệnchitiếtsảnphẩm.
+f)GiaodiệntìmkiếmbằngAI
+
+PDF PAGE 114
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 93
+Hình2.20.GiaodiệntìmkiếmsảnphẩmbằngAI.
+g)GiaodiệntưvấnmỹphẩmbằngAI
+Hình2.21.GiaodiệntưvấnmỹphẩmbằngAI.
+h)Giaodiệnsảnphẩmyêuthích
+
+PDF PAGE 115
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 94
+Hình2.22.Giaodiệndanhsáchsảnphẩmyêuthích.
+i)Giaodiệngiỏhàng
+Hình2.23.Giaodiệngiỏhàng.
+j)Giaodiệnđặthàng
+
+PDF PAGE 116
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 95
+Hình2.24.Giaodiệnđặthàngvàápdụngmãgiảmgiá.
+k)GiaodiệnthanhtoánPayOS
+Hình2.25.GiaodiệnthanhtoántrựctuyếnquaPayOS.
+l)Giaodiệntheodõiđơnhàng
+
+PDF PAGE 117
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 96
+Hình2.26.Giaodiệnlịchsửvàtrạngtháiđơnhàngcủakháchhàng.
+m)Giaodiệnchitiếtđơnhàng
+Hình2.27.Giaodiệnchitiếtđơnhàng.
+n)Giaodiệnquảnlýtàikhoảnvàđịachỉ
+
+PDF PAGE 118
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 97
+Hình2.28.Giaodiệnquảnlýthôngtincánhânvàđịachỉnhậnhàng.
+o)Giaodiệnhỗtrợtrựctuyến
+
+PDF PAGE 119
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 98
+Hình2.29.Giaodiệntraođổihỗtrợtrựctuyến.
+p)Giaodiệnbàiviết
+
+PDF PAGE 120
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 99
+Hình2.30.Giaodiệndanhsáchvànộidungbàiviết.
+q)Giaodiệntổngquanquảntrị
+Hình2.31.Giaodiệntổngquandànhchoquảntrịviên.
+r)Giaodiệnquảnlýngườidùng
+
+PDF PAGE 121
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 100
+Hình2.32.Giaodiệnquảnlýngườidùngvàphânquyền.
+s)Giaodiệnquảnlýsảnphẩm
+Hình2.33.Giaodiệnquảnlýsảnphẩm.
+t)Giaodiệnquảnlýdanhmụcvàthươnghiệu
+
+PDF PAGE 122
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 101
+Hình2.34.Giaodiệnquảnlýdanhmụcvàthươnghiệusảnphẩm.
+u)Giaodiệnquảnlýđơnhàng
+Hình2.35.Giaodiệnquảnlývàxửlýđơnhàng.
+v)Giaodiệnquảnlýnhậpkho
+
+PDF PAGE 123
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 102
+Hình2.36.Giaodiệnlậpvàquảnlýphiếunhậpkho.
+w)Giaodiệnquảnlýxuấtkho
+Hình2.37.Giaodiệnlậpvàquảnlýphiếuxuấtkho.
+x)Giaodiệnkiểmkêkho
+
+PDF PAGE 124
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 103
+Hình2.38.Giaodiệnkiểmkêvàđốichiếusốlượnghànghóa.
+y)Giaodiệnquétmãvạch
+Hình2.39.Giaodiệnquétmãvạchvàhiểnthịkếtquảnhậndạngsảnphẩm.
+z)Giaodiệntracứutồnkho
+
+PDF PAGE 125
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 104
+Hình2.40.Giaodiệntracứutồnkhotheosảnphẩmvàlôhàng.
+aa)Giaodiệndựbáotồnkho
+Hình2.41.Giaodiệndựbáonhucầuvàđềxuấtnhậphàng.
+ab)Giaodiệnquảnlýmãgiảmgiá
+
+PDF PAGE 126
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 105
+Hình2.42.Giaodiệnquảnlýmãgiảmgiá.
+ac)Giaodiệnquảnlýnộidung
+Hình2.43.Giaodiệnquảnlýbàiviết.
+ad)Giaodiệnthốngkêvàbáocáo
+
+PDF PAGE 127
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 106
+Hình2.44.Giaodiệnthốngkêvàbáocáohoạtđộngkinhdoanh.
+ae)Giaodiệnnhậtkýhoạtđộng
+Hình2.45.Giaodiệntracứunhậtkýhoạtđộngcủahệthống.
+
+PDF PAGE 128
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 107
+2.3.9 Thiết kế chức năng tìm kiếm và tư vấn bằng AI
+ChứcnăngAIcủaMyPhamAIhỗtrợtìmkiếmsảnphẩmbằngngônngữtựnhiênvàtư
+vấnmỹphẩmtheonhucầukháchhàng.HệthốngtíchhợpDeepSeekthôngquaAPI,kết
+hợpcâuhỏicủangườidùngvớidữliệusảnphẩmđểtạophảnhồi.
+a) Tìm kiếm sản phẩm bằng AI
+Ngườidùngnhậpyêucầucóthểbaogồmloạisảnphẩm,loạida,côngdụngvàngân
+sách.HệthốngsửdụngAIđểphântíchnhucầu,chuyểnkếtquảthànhcácđiềukiệntìm
+kiếmvàtruyvấncơsởdữliệu.Thôngtinsảnphẩm,giábánvàtìnhtrạngcònhàngđược
+lấytừhệthốngđểhiểnthịkếtquả.
+b) Tư vấn mỹ phẩm bằng AI
+Hệthốngtiếpnhậncâuhỏivàtruyxuấtdữliệusảnphẩmliênquanđểlàmngữcảnhgửi
+đếnDeepSeek.Môhìnhtạonộidunggiảithíchvàgợiýlựachọndựatrênthôngtinđược
+cungcấp.Khiyêucầuchưarõ,hệthốngcóthểhỏibổsungvềloạida,nhucầuhoặcmức
+giámongmuốn.Nộidungtưvấnmangtínhthamkhảo,khôngthaythếchẩnđoánhoặctư
+vấnchuyênmôn.
+c) Kiểm soát dữ liệu và xử lý lỗi
+YêucầuđếndịchvụAIđượcthựchiệntạimáychủ;khóaAPIđượclưutrongcấuhình
+phíamáychủ.Cácđiềukiệnvềgiávàsốlượngkhảdụngđượckiểmtrabằngdữliệucủa
+ứngdụng.KhikhôngtìmthấysảnphẩmphùhợphoặcdịchvụAIgặplỗi,hệthốngthông
+báochongườidùngvàduytrìchứcnăngtracứuthôngthường.AIkhôngtrựctiếpthay
+đổiđơnhàng,thanhtoánhoặctồnkho.
+2.3.10 Phương pháp dự báo nhu cầu và đề xuất nhập hàng
+Hệthốngsửdụngtrungbìnhtrượtcótrọngsốtrêndữliệuxuấtkhotrong90ngàygần
+nhất,kếthợphệsốxuhướngvàtồnkhoantoàn.Việctínhtoánđượcthựchiệnriêngcho
+từngsảnphẩm.
+a) Dự báo nhu cầu
+
+PDF PAGE 129
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 108
+Gọi Q1,Q2,Q3 lầnlượtlàtổnglượngxuấttrong30ngàygầnnhất,30ngàyliềntrướcvà
+30ngàyxanhất.Lượngxuấttrungbìnhngàyđượctính:
+d=0,6Q1+0,3Q2+0,1Q3
+30
+Cáctrọngsố0,6;0,3;0,1ưutiêndữliệugầnthờiđiểmdựbáo.Đâylàcácthamsốcố
+địnhcủahệthống,chưađượctốiưubằngthựcnghiệm.
+Hệsốxuhướngđượcxácđịnh:
+T=
+min(1,5;max(0,7;Q1/Q2)),Q2>0
+1,15,Q2=0, Q1>0
+1,Q2=0, Q1=0
+Nhucầudựbáotrong Hngàylà:
+DH=Round(d×H×T;2)
+Trongđó, Hnhậncácgiátrị7,14,30,60hoặc90ngày.Cácphéptínhsửdụng(d)chưa
+làmtròn.
+b) Tồn kho an toàn và đề xuất nhập
+Gọi ?làmứctồntốithiểuđượccấuhình, ?làtổngtồnhiệntạicủacáclôchưahếthạn.
+Tồnkhoantoànvàlượngđềxuấtnhậpđượctính:
+?? = max ( ?; ⌈7?⌉)
+? = max ( 0; ⌈??⌉ + ?? − ?)
+Kýhiệu ⌈x⌉làlàmtrònlênsốnguyên.Mứctồnantoàntươngứngítnhất7ngàytiêuthụ
+trungbìnhvàkhôngthấphơnmứctồntốithiểu.
+Vídụ,với(Q1=60),(Q2=40),(Q3=20),(H=30),(M=10)và(I=50)kếtquảlà
+d=49/30; T=1,5; D30=73,50; SS=12; R=36
+
+PDF PAGE 130
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 109
+Nhưvậy,hệthốngđềxuấtnhậpthêm36sảnphẩm.Đâylàvídụminhhọaphéptính,
+khôngphảibằngchứngvềđộchínhxácdựbáo.
+c) Đánh giá và giới hạn
+Độchínhxáccầnđượcđánhgiábằngcáchsửdụng90ngàydữliệutrướcmỗimốcdự
+báo,sauđósosánhvớilượngxuấtthựctếtrong ?ngàytiếptheo.Cóthểsửdụngsaisố
+tuyệtđốitrungbình:
+Trongđó,(yj)làlượngxuấtthựctế,(y^j)làlượngdựbáovàNlàsốtrườnghợpđánhgiá.Kếtquảcần
+đượcsosánhvớiphươngphápcơsở(DH=Q1H/30)trêncùngdữliệu.
+d) Vai trò của AI
+DeepSeekhỗtrợdiễngiảisốliệudựbáovàtrìnhbàynhậnxétbằngngônngữtựnhiên.
+Việctínhtoánđượcthựchiệnbằngthuậttoáncủahệthống;AIkhôngtrựctiếpthayđổi
+tồnkhohoặctạochứngtừnhậphàng.Kếtquảdựbáomangtínhhỗtrợvàcầnđượcđánh
+giálạikhidữliệukinhdoanhthayđổi.
+e) Cơ sở lựa chọn phương pháp và phân tích ưu nhược điểm
+Phương pháp trung bình trượt có trọng số được lựa chọn vì cách tính đơn giản, dễ triển
+khai và thuận tiện giải thích kết quả. Phương pháp sử dụng dữ liệu xuất kho sẵn có, phù
+hợpvớiphạmvithửnghiệmcủađềtàivàkhôngyêucầuhuấnluyệnmôhìnhdựbáoriêng.
+Các trọng số 0,6; 0,3; 0,1 giúp ưu tiên dữ liệu gần thời điểm dự báo nhưng vẫn giữ ảnh
+hưởngcủahaikhoảngthờigiantrướcđó.
+Hệsốxuhướngbổsungkhảnăngđiềuchỉnhtheobiếnđộnggiữahaikhoảng30ngàygần
+nhất.Giớihạntừ0,7đến1,5giúphạnchếmứcđiềuchỉnhquálớnkhilượngxuấtthayđổi
+mạnhhoặckỳtrướccógiátrịnhỏ.Mứctồnantoàndựatrên7ngàytiêuthụtrungbìnhvà
+mứctồn tối thiểu nhằm tạo lượng dựphòng khi lậpkếhoạchnhậphàng. Đâylà cáctham
+
+PDF PAGE 131
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 110
+sốcốđịnhtrongphạmvithửnghiệm,chưađượctốiưuhoặcxácnhậnphùhợpvớimọisản
+phẩm.
+Ưuđiểmcủaphươngpháplàkhốilượngtínhtoánthấp,kếtquảcóthểtruyvếttừdữliệu
+đầuvào vàdễđiềuchỉnh khiyêucầuquản lýthay đổi. Việckết hợpnhu cầudựkiến, tồn
+antoànvàtồnhiệntạigiúpchuyểnkếtquảdựbáothànhlượngđềxuấtnhậpcụthể.Người
+quảnlýcóthểkiểmtratừngthànhphầncủaphéptínhtrướckhiquyếtđịnh.
+Hạnchếlàphươngphápchưaxéttrựctiếpyếutốmùavụ,chươngtrìnhkhuyếnmãi,thời
+giancungứngvàđơnhàngđangnhập.Lượngxuấtlịchsửcũngchưaphảnánhđầyđủnhu
+cầu nếu sản phẩm từng hết hàng. Các sản phẩm có ít dữ liệu hoặc phát sinh nhu cầu bất
+thường có thể cho kết quả chưa phù hợp. Vì vậy, cần đánh giá bằng MAE, so sánh với
+phươngphápcơsởtrêncùngdữliệuvàđiềuchỉnhthamsốtrướckhimởrộngứngdụng.
+
+PDF PAGE 132
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 111
+Chương 3: CÀI ĐẶT THỬ NGHIỆM, KẾT QUẢ VÀ ĐÁNH GIÁ
+3.1 Môi trường và cài đặt thực nghiệm
+Hệ thống MyPhamAI được xây dựng bằng ASP.NET Core MVC, hướng đến nền
+tảng.NET8vàsửdụngEntityFrameworkCoređểtruycậpcơsởdữliệuSQLServer.Ứng
+dụng được triểnkhai trênAzure AppService, gói Free F1,thông qua tàikhoản Azure for
+Students.
+Môi trường thử nghiệm gồm máy tính, điện thoại có camera và thiết bị ESP32-S3. Máy
+tính và điện thoại dùng để truy cập website, thực hiện các chức năng và quét mã vạch;
+ESP32-S3nhậntrạngtháitừhệthốngđểđiềukhiểnLEDbáohiệu.
+Thành phần Công nghệ hoặc cấu hình
+Nềntảngứngdụng ASP.NETCoreMVC,.NET8.
+Truycậpdữliệu EntityFrameworkCore8.0.0.
+Cơsởdữliệu AzureSQLDatabase
+Máychủứngdụng AzureAppService,FreeF1.
+TàikhoảnAzure AzureforStudents.
+DịchvụAI DeepSeekAPI.
+Thanhtoántrựctuyến PayOS.
+ThiếtbịIoT ESP32-S3,LEDRGBWS2812.
+Thiếtbịkiểmthử LaptopLenovochạyWindows11và
+iPhone14ProMax
+Địachỉwebsite https://myphamai-
+eybndac8eqekdfac.eastasia-
+01.azurewebsites.net/
+Bảng3.1.Môitrườngtriểnkhaivàthửnghiệm.
+
+PDF PAGE 133
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 112
+Thôngtinkếtnốicơsởdữliệu,khóaAI,PayOSvàkhóathiếtbịđượcthiếtlậptheomôi
+trườngtriểnkhai.ESP32-S3đượccấuhìnhtruyvấnmáychủmỗigiâyvàbáohiệutheokết
+quảxửlýmãquét.
+3.2. Cài đặt các chức năng chính
+Mã nguồn được tổ chức theo các thư mục Models, Views, Controllers, Services và
+Interfaces.PhầnquảntrịnằmtrongAreas/Admin;chươngtrìnhđiềukhiểnESP32-S3được
+lưutrongthưmụcfirmware.
+Nhóm chức năng Nội dung cài đặt
+Tàikhoản Đăng ký, đăng nhập, quản lý thông tin và
+phânquyền.
+Sảnphẩm Tra cứu, quản lý danh mục, thương hiệu,
+hìnhảnhvàthuộctínhmỹphẩm.
+Bánhàng Giỏhàng,đặthàng,mãgiảmgiávàtheodõi
+đơn.
+Thanhtoán TíchhợpPayOSvàxửlýkếtquảgiaodịch.
+Quảnlýkho Nhập,xuất,kiểmkê,tra cứutồnvàlịch sử
+biếnđộng.
+AI Tìm kiếm bằng ngôn ngữ tự nhiên, tư vấn
+mỹphẩmvàdiễngiảikếtquảdựbáo.
+IoT Quét mã qua camera, đối chiếu sản phẩm
+vàbáohiệubằngESP32-S3.
+Hỗtrợquảnlý Hộithoạitrựctuyến,nộidung,thốngkêvà
+nhậtký.
+Bảng3.2.Cácnhómchứcnăngđượctriểnkhai.
+
+PDF PAGE 134
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 113
+DịchvụAIđượcgọitừmáychủứngdụng,kếthợpvớidữliệusảnphẩmđểtạophảnhồi.
+Đối với IoT, kết quả quét chỉ hỗ trợ nhận dạng; tồn kho thay đổi khi chứng từ được xác
+nhậnhợplệ.
+3.3. Triển khai quy trình nghiệp vụ và luồng dữ liệu
+Hệ thống MyPhamAI liên kết hoạt động mua sắm, tư vấn mỹ phẩm và quản lý kho trên
+cùngnguồndữliệu.Ngườidùngthựchiệnthaotáctrêngiaodiện;máychủtiếpnhận,kiểm
+tradữliệuvàquyềntruycập,xửlýnghiệpvụ,sauđólưuvàtrảkếtquả.Cácquytrìnhchính
+đượctrìnhbàydướiđây.
+3.3.1. Quy trình đặt hàng và thanh toán
+a) Chức năng bán hàng
+Kháchhànglựachọnsảnphẩm,thêmvàogiỏhàngvàcungcấpthôngtinnhậnhàng.Khi
+đặthàng,máychủkiểmtrasảnphẩm,sốlượngkhảdụng,giábánvàđiềukiệnápdụngmã
+giảm giá. Nếu hợp lệ, hệ thống tính tổng tiền và lưu dữ liệu vào bảng DonHangs,
+ChiTietDonHangs.Tênsảnphẩmvàđơngiátạithờiđiểmđặtđượclưuđểbảotoànthông
+tingiaodịch.
+VớiphươngthứcPayOS,máychủgửiyêucầutạogiaodịchvàcungcấpthôngtinthanh
+toán cho khách hàng. Khi nhận kết quả, hệ thống xác minh chữ ký, đơn hàng và số tiền
+trướckhicậpnhậttrạngtháithanhtoán.Thôngbáogửilặpđượckiểmtrađểtránhghinhận
+trùng.Luồng dữliệuđitừ giaodiệnđếnmáychủ,traođổivớiPayOS khicần,sauđócập
+nhậtcơsởdữliệuvàhiểnthịkếtquả.
+Nhân viên tiếp nhận và xác nhận đơn sau khi kiểm tra khả năng đáp ứng. Khi xác nhận,
+hệ thống giữ lượng hàng tương ứng; khi xuất kho hợp lệ, tồn thực tế đượcgiảm và lượng
+giữđượcgiảiphóng.Đơnbịhủytrướckhixuấtđượcgiảiphónglượnggiữ.Nếuthôngtin
+khônghợplệhoặckhôngđủhàng,hệthốngthôngbáođểngườidùngđiềuchỉnh.
+
+PDF PAGE 135
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 114
+Hình3.1.Giaodiệnđặthàngvàtheodõiđơnhàng.
+b) Tiếp nhận và quản lý đơn hàng
+Giao diện quản trị cung cấp các chức năng quản lý người dùng, sản phẩm, đơn hàng,
+khuyến mãi và nội dung. Nhân viên có quyền thực hiện nghiệp vụ nhập, xuất và kiểm kê
+kho. Các màn hình hiển thị thông tin và trạng thái xử lý, hỗ trợ tra cứu, kiểm tra và đối
+chiếudữliệu.
+
+PDF PAGE 136
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 115
+Hình3.2.Giaodiệnquảnlýđơnhàng.
+3.3.2. Quy trình tìm kiếm và tư vấn mỹ phẩm bằng AI
+ChứcnăngtìmkiếmbằngAItiếpnhậnyêucầubằngngônngữtựnhiên,cóthểgồmloại
+sản phẩm, loại da, công dụng và ngân sách. Máy chủ gửi yêu cầu đến DeepSeek để phân
+tíchnhucầu,sauđókiểmtracácđiềukiệnnhậnđượcvàtruyvấncơsởdữliệu.Danhsách
+hiểnthịđượclấytừsảnphẩmthựccótronghệthống.Luồngxửlýgồmtiếpnhậnyêucầu,
+phântíchđiềukiện,kiểmtra,truyvấnvàtrảkếtquả.
+Đốivớitưvấn,hệthốngtiếpnhậncâuhỏi,truyxuấtdữliệusảnphẩmliênquanvàcung
+cấp ngữ cảnh cho DeepSeek. Phản hồi được máy chủ xử lý trước khi hiển thị. Khi thiếu
+thông tin, hệ thống có thể hỏi bổ sung về loại da, nhu cầu hoặc mức giá. Giá bán và tình
+trạngcònhàngđượcxácđịnhtừdữliệuứngdụng;AIhỗtrợgiảithíchvàgợiýlựachọn.
+Nếu không có sản phẩm phù hợp hoặc dịch vụ AI gặp lỗi, hệ thống thông báo hoặc trả
+phản hồi dự phòng, đồng thời duy trì các chức năng độc lập. Nội dung tư vấn mang tính
+thamkhảo;AIkhôngtrựctiếptạođơn,thanhtoánhoặcthayđổitồnkho.
+
+PDF PAGE 137
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 116
+Hình3.3.GiaodiệnvàkếtquảtưvấnmỹphẩmbằngAI.
+3.3.3. Quy trình nhập xuất kho kết hợp thiết bị IoT
+Nhân viên sử dụng camera hoặc máy quét để thu nhận mã vạch. Mã được gửi đến máy
+chủđểđốichiếuvớidanhmụcsảnphẩm.Kếtquảđượchiểnthịtrêngiaodiệnvàcungcấp
+trạngtháichoESP32-S3.ThiếtbịtruyvấnmáychủmỗigiâyđểđiềukhiểnLED:xanhlá
+khi kết quả được chấp nhận, đỏ khi mã không tìm thấy hoặc không đáp ứng điều kiện xử
+lý.
+Khinhậpkho,nhânviênsửdụngkếtquảnhậndạngđểchọnsảnphẩm,bổsungsốlượng,
+thông tin lô vàđơn giá. Sau khi chứng từ được kiểm tra và xác nhận hợp lệ, hệ thống lưu
+phiếunhập,tăngtồnvàghilịchsử.Khixuấtkho,hệthốngkiểmtralượngđượcphépxuất
+trướckhilưuchứngtừvàgiảmtồn.Yêucầuvượttồnbịtừchối;yêucầuxácnhậnlặpđược
+kiểmtrađểtránhcậpnhậtlầnthứhai.
+Luồngdữliệuđượcchiathànhhaiphần:mãvạchđitừthiếtbịthunhậnđếnmáychủ,giao
+diện và thiết bị báo hiệu; dữ liệu chứng từ đi từ thao tác xác nhận của nhân viên đến các
+bảngchứngtừ,TonKhosvàLichSuTonKhos.Quétthànhcôngchỉhỗtrợnhậndạng,chưa
+làmthayđổitồnkho.KhiESP32-S3mấtkếtnối,nhânviênvẫncóthểkiểmtrakếtquảtra
+cứutrêngiaodiện.
+
+PDF PAGE 138
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 117
+
+
+PDF PAGE 139
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 118
+Hình3.4.KếtquảquétmãvạchvàbáohiệuquathiếtbịESP32-S3.
+3.3.4. Quy trình dự báo nhu cầu và đề xuất nhập hàng
+Ngườiquảnlýlựachọnkỳdựbáo;hệthốnglấydữliệuxuấtkhotrong90ngàygầnnhất,
+tồnhiệntạicủacáclôchưahếthạnvàmứctồntốithiểu.Dữliệuxuấtđượctổnghợpthành
+ba khoảng 30 ngày, sau đó áp dụng phương pháp tại mục 2.3.10 để tính lượng xuất trung
+bình,hệsốxuhướng,nhucầudựkiến,tồnantoànvàlượngđềxuấtnhập.
+Luồng dữ liệu bắt đầu từ yêu cầu dự báo, qua bước truy xuất và tổng hợp dữ liệu, thực
+hiệntínhtoán,lưukếtquảtạiKetQuaDuBaoTonKhosvàhiểnthịtrêngiaodiện.DeepSeek
+hỗtrợdiễngiảikhingườiquảnlýyêucầu;cácphéptínhdothuậttoáncủaứngdụngthực
+hiện.Kếtquảkhôngtrựctiếpthayđổitồnkhohoặctạochứngtừnhập.
+Tronghìnhminhhọa,sảnphẩmmặtnạcótồnhiệntại98,nhucầudựbáotrong30ngày
+khoảng 1,38 sản phẩm và lượng đề xuất nhập bằng 0. Kết quả hỗ trợ lập kế hoạch nhưng
+phụthuộcvàodữ liệulịchsử vàtham số tính toán. Độ chính xáccầnđược đánh giá bằng
+cách so sánh dự báo với lượng xuất thực tế; ảnh giao diện chưa đủ để chứng minh chất
+lượngdựbáo.
+Hình3.5.Giaodiệndựbáonhucầuvàđềxuấtnhậphàng.
+
+PDF PAGE 140
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 119
+3.4. Kiểm thử hệ thống
+Hệthốngđượckiểmthửtheocáctìnhhuốngsửdụngnhằmđốichiếukếtquảthựctếvới
+yêucầuđãxácđịnh.Phạmvikiểmthửgồmchứcnăngbánhàng,phânquyền,quảnlýkho,
+thanhtoán,tưvấnAIvàkếtnốithiếtbịIoT.
+Phương pháp kiểm thử chứcnăng đượcápdụngvớidữ liệu hợp lệ, khônghợp lệvàcác
+trường hợp lỗi. Các luồng kết nối PayOS, AI và ESP32-S3 được kiểm tra để đánh giá sự
+phốihợpgiữacácthànhphần.
+Mã Nội dung kiểm
+thử
+Kết quả mong
+đợi
+Kết quả thực tế Đánh giá
+KT01 Đăng nhập
+bằng tài khoản
+hợplệ
+Đăng nhập
+thành công và
+tạo cookie xác
+thực.
+Hệ thống tạo
+cookie xác thực
+cho tài khoản
+hợplệ.
+Đạt
+KT02 Đăng nhập sai
+mậtkhẩu
+Từ chối đăng
+nhập, không tạo
+cookiexácthực.
+Hệthốngtừchối
+đăng nhập và
+không tạo
+cookiexácthực.
+Đạt
+KT03 Khách hàng
+truy cập trang
+quảntrị
+Middleware
+phân quyền
+chặntruycập.
+Tàikhoảnkhách
+hàng bị
+middleware
+phânquyềnchặn
+khi truy cập
+trangquảntrị.
+Đạt
+KT04 Thêmsảnphẩm
+và cập nhật số
+lượngtronggiỏ
+hàng
+Thêm được 2
+sản phẩm, cập
+nhật số lượng
+thành 3 và tính
+đúngtổngtiền.
+Giỏ hàng cập
+nhật số lượng từ
+2 thành 3; tổng
+tiền bằng
+300.000 đồng
+theo dữ liệu thử
+nghiệm.
+Đạt
+
+PDF PAGE 141
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 120
+KT05 Đặt hàng với
+thôngtinhợplệ
+Lưu đơn hàng,
+chi tiết, địa chỉ
+nhận hàng và
+tổng tiền chính
+xác.
+Hệ thống lưu
+được đơn hàng
+cùngchitiết,địa
+chỉ và tổng tiền
+theo dữ liệu thử
+nghiệm.
+Đạt
+KT06 Áp dụng mã
+giảmgiákhông
+tồntại
+Từ chối mã và
+không giảm giá
+trịđơnhàng.
+Mãkhôngtồntại
+không được áp
+dụng;giátrịđơn
+hàng không bị
+giảm.
+Đạt
+KT07 Kiểm thử xử lý
+thanhtoánbằng
+dữ liệu PayOS
+môphỏng
+Xác minh chữ
+ký,sốtiềnvàxử
+lý webhook lặp
+mà không ghi
+nhận trùng giao
+dịch.
+Cáckiểmtrachữ
+ký, số tiền và
+webhook lặp đạt
+yêu cầu trong
+môi trường mô
+phỏng.
+Đạt
+KT08 Xácnhậnphiếu
+nhậphợplệ
+Tăng tồn từ 10
+lên15,lưuphiếu
+và lịch sử biến
+động.
+Tồn kho tăng từ
+10 lên 15; phiếu
+nhập và lịch sử
+biến động được
+ghinhận.
+Đạt
+KT09 Xuất 11 sản
+phẩm khi tồn
+khochỉcó10
+Từ chối xuất
+kho và giữ
+nguyêndữliệu.
+Hệthốngtừchối
+xuất vượt tồn,
+không thay đổi
+dữliệukho.
+Đạt
+KT10 Xác nhận xuất
+kho cho cùng
+một đơn hàng
+hailần
+Chỉ trừ tồn kho
+mộtlần.
+Lầnxácnhậnlặp
+không làm phát
+sinhthêmlầntrừ
+tồnkho.
+Đạt
+
+PDF PAGE 142
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 121
+KT11 Tìm kiếm bằng
+AIvớiphảnhồi
+HTTP mô
+phỏng
+Phân tích điều
+kiệntừ phản hồi
+môphỏngvàlọc
+sản phẩm trong
+cơsởdữliệuthử
+nghiệm.
+Hệ thống phân
+tích được điều
+kiện và lọc sản
+phẩm thực có
+trongdữliệuthử
+nghiệm.
+Đạt
+KT12 Tư vấn AI với
+phản hồi mô
+phỏng yêu cầu
+hỏibổsung
+Truyền yêu cầu
+hỏi bổ sung, lưu
+và trả phản hồi
+chongườidùng.
+Yêu cầu hỏi bổ
+sung được
+truyền; phản hồi
+được lưu và trả
+về.
+Đạt
+KT13 Dịch vụ AI trả
+lỗiHTTP503
+Trả phản hồi dự
+phòng; chức
+năng tra cứu và
+giỏ hàng vẫn
+hoạtđộng.
+Hệ thống trả
+phản hồi dự
+phòng, tra cứu
+sản phẩm và giỏ
+hàng vẫn sử
+dụngđược.
+Đạt
+KT14 Tra cứu mã
+vạchhợplệ
+Trả đúng sản
+phẩm và trạng
+tháiTimThay.
+Kết quả trả về
+đúng sản phẩm
+cùng trạng thái
+TimThay.
+Đạt
+KT15 Tra cứu mã
+vạch không tồn
+tại
+Trả HTTP 404
+và trạng thái
+KhongTimThay,
+không thay đổi
+tồnkho.
+Hệ thống trả
+HTTP404,trạng
+thái
+KhongTimThay;
+tồn kho giữ
+nguyên.
+Đạt
+KT16 Tra cứu mã
+vạch khi không
+có ESP32 truy
+Tra cứu vẫn
+thành công và
+Chức năng tra
+cứu vẫn thành
+công khi không
+Đạt
+
+PDF PAGE 143
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 122
+vấn trạng thái
+định kỳ
+(polling)
+không làm thay
+đổitồnkho.
+có ESP32
+polling; tồn kho
+giữnguyên.
+Bảng3.3.Kếtquảkiểmthửtựđộngcáctrườnghợptiêubiểu.
+Bộkiểmthửtựđộnggồm16trườnghợp,vớikếtquả16đạt,0thấtbạivà0bịbỏqua,
+nhưthểhiệntrongHình3.6.CáctrườnghợpKT07,KT11vàKT12sửdụngdữliệuhoặc
+phảnhồimôphỏng.CáctrườnghợpKT14–KT16kiểmtrakếtquảxửlýmãvạchvàsự
+độclậpcủachứcnăngtracứuvớiESP32polling;chưaxácnhậnhoạtđộngLEDtrênthiết
+bịthựctế.
+Hình3.6.Kếtquảchạy16trườnghợpkiểmthửtựđộng
+3.5. Đánh giá kết quả
+a) Mức độ đáp ứng yêu cầu
+HệthốngMyPhamAIđãtriểnkhaicácnhómchứcnăngquảnlýsảnphẩm,đặthàng,thanh
+toán,nhậpxuấtkhovàtheodõitồnkho.ChứcnăngAIhỗtrợtìmkiếmbằngngônngữtự
+nhiên, tư vấnmỹphẩmvàdiễn giải kếtquảdự báo.Camera hoặcmáy quétphụcvụ nhận
+dạngmãvạch,kếthợpESP32-S3đểbáohiệutrạngtháixửlý.
+Bộkiểmthửtựđộngtạimục3.4gồm16trườnghợp,vớikếtquả16đạt,khôngcótrường
+hợpthấtbạihoặcbịbỏqua.Kếtquảchothấycácchứcnăngđápứngnhữngtìnhhuốngvà
+
+PDF PAGE 144
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 123
+dữliệuđãkiểmtra,gồmxácthực,phânquyền,giỏhàng,đặthàng,xửlýkhovàmộtsốtình
+huốnglỗi.CáctrườnghợpsửdụngAIvàPayOSmôphỏngkiểmtracáchứngdụngxửlý
+phảnhồi,chưathaythếviệcđánhgiáđầyđủvớidịchvụthựctế.
+b) Đánh giá chức năng tìm kiếm và tư vấn bằng AI
+ƯuđiểmcủacáchtíchhợpAIlàchophépngườidùngdiễnđạtnhucầubằngngônngữtự
+nhiên.Ứngdụngkếthợpkhảnăngphântích,diễngiảicủaDeepSeekvớidữliệusảnphẩm
+đểhỗtrợtìmkiếmvàtưvấn.Cácđiềukiệncóthểxácđịnhtừdữliệu,nhưgiábánvàtình
+trạng còn hàng, được xử lý bởi ứng dụng nhằm hạn chế phụ thuộc vào nội dung mô hình
+tạora.
+Hạnchếlàchấtlượngtưvấnphụthuộcvàođộđầyđủcủadữliệuvàphảnhồitừdịchvụ
+AI.Kiểmthửvớiphảnhồimôphỏngchưachứngminhđượcmứcđộphùhợpcủamọigợi
+ý khi sử dụng mô hình thực tế. Hệ thống chưa có bộ câu hỏi đánh giá quy mô lớn và kết
+quả thẩm định chuyên môn, vì vậy chưa đủ cơ sở kết luận về độ chính xác tổng thể của
+chứcnăngtưvấn.
+c) Đánh giá quản lý kho và tích hợp IoT
+Ưuđiểmcủaquytrìnhquảnlýkholàphânbiệtrõbướcnhậndạngsảnphẩmvớibướcxác
+nhậnchứngtừ.Kếtquảquéthỗtrợnhânviênlựachọnvàđốichiếusảnphẩm;tồnkhochỉ
+thay đổi khi nghiệp vụ được xác nhận hợp lệ. Các kiểm thử nhập hàng, xuất vượt tồn và
+xácnhậnxuấtlặpcungcấpbằngchứngchoviệckiểmsoátnhữngtìnhhuốngđãthửnghiệm.
+ESP32-S3 bổ sung tín hiệu báo hiệu để nhân viên nhận biết trạng thái xử lý. Tuy nhiên,
+giảiphápchưatựđộngkiểmđếmsốlượnghoặcthaythếviệcđốichiếuhàngthựctế.Kiểm
+thử tự động mã vạch và trường hợp không có ESP32 polling chưa xác nhận đầy đủ hoạt
+động LED, độ ổn định kết nối hoặc khả năng vận hành đồng thời nhiều thiết bị. Các nội
+dungnàycầnđượckiểmtrathêmtrênphầncứngthựctế.
+d) Đánh giá chức năng dự báo
+Chứcnăngdựbáođãkếtnốidữliệuxuấtkholịchsửvớitồnhiệntạiđểtínhnhucầu,tồn
+antoànvàlượngđềxuấtnhập.Phươngphápcóưuđiểmdễtínhtoán,dễgiảithíchvàphù
+hợplàmcơsởthửnghiệm.DeepSeekhỗtrợdiễngiảikếtquả,trongkhiphéptínhdothuật
+toáncủaứngdụngthựchiện.
+
+PDF PAGE 145
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 124
+Hạnchếlàcácthamsốchưađượctốiưutheodữliệuthựcnghiệmvàphươngphápchưa
+xét đầy đủ những yếu tố ảnh hưởng đến nhu cầu. Ví dụ phép tính và ảnh giao diện mới
+minh họa hoạt động của chức năng, chưa chứng minh độ chính xác dự báo. Cần bổ sung
+đánhgiátrênnhiềumốcthờigian, tínhMAEvàsosánhvớiphươngphápcơsởtrướckhi
+kếtluậnvềhiệuquả.
+e) Đánh giá chung
+MyPhamAI đã hình thành quy trình liên kết giữa mua sắm, tư vấn và quản lý kho trên
+cùngnguồndữliệu.ViệctriểnkhaitrựctuyếntrênAzurehỗtrợtruycậpvàthửnghiệmtừ
+máy tính, điệnthoại. Tuy nhiên, quy mô dữ liệu, thiết bị thử nghiệm và tài nguyên Azure
+FreeF1còngiớihạn;kếtquảhiệntạichưađủđểkếtluậnvềkhảnăngphụcvụlượngtruy
+cậplớnhoặcvậnhànhổnđịnhtrongthờigiandài.
+Trongphạmviđồán,hệthốngđápứngcáctìnhhuốngchứcnăngđãkiểmtravàthểhiện
+khảnăngphốihợpgiữaứngdụngweb,dịchvụAIvàthiếtbịbáohiệu.Trướckhimởrộng
+sử dụng, cần tiếp tục kiểm thử dịch vụ và phần cứng thực tế, đánh giá chất lượng tư vấn,
+độchínhxácdựbáo,hiệunăngvàkhảnăngkhôiphụckhixảyralỗi.
+
+PDF PAGE 146
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 125
+KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+1. Kết quả đạt được
+Đề tài “Nghiên cứu ứng dụng AI trong tư vấn mỹ phẩm kết hợp IoT trong quản lý nhập
+xuất kho” được thực hiện nhằm xây dựng hệ thống hỗ trợ lựa chọn mỹ phẩm và quản lý
+hàng hóa trên một nền tảng thống nhất. Qua quá trình nghiên cứu, phân tích, thiết kế và
+triểnkhai,đềtàiđãhìnhthànhhệthốngMyPhamAIvớicácnhómchứcnăngphụcvụkhách
+hàng,nhânviênvàquảntrịviên.
+Vềmặtphântíchvàthiếtkế,đềtàiđãxácđịnhcáctácnhân,yêucầuchứcnăng,yêucầu
+phichứcnăngvàquytrìnhnghiệpvụ.CácmôhìnhUseCase,sơđồlớp,sơđồhoạtđộng,
+sơđồtuầntựvàsơđồquanhệdữliệuđượcxâydựngđểmôtảcấutrúcvàcáchthứcxửlý
+củahệthống.Cơsởdữliệuđượctổchứcđểliênkếtthôngtinngườidùng,sảnphẩm,đơn
+hàng,thanhtoánvàchứngtừkho.
+Về mặt triển khai, hệ thống được xây dựng bằng ASP.NET Core MVC, sử dụng Entity
+Framework Core để làm việc với SQL Server. Các chức năng đã được tổ chức gồm quản
+lý tài khoản và phân quyền, tra cứu sản phẩm, giỏ hàng, đặt hàng, áp dụng mã giảm giá,
+thanhtoánPayOSvàtheodõiđơnhàng.Phầnquảntrịhỗtrợquảnlýsảnphẩm,danhmục,
+ngườidùng,nộidungvàcácnghiệpvụnhập,xuất,kiểmkêkho.
+Đốivớitrítuệnhântạo,đềtàiđãtíchhợpdịchvụDeepSeekđểhỗtrợtìmkiếmsảnphẩm
+bằng ngôn ngữ tự nhiên và tư vấnmỹ phẩm. Thông tin do người dùng cung cấp được kết
+hợpvớidữliệusảnphẩmđểchuẩnbịyêucầugửiđếnmôhình.Ngoàira,AIcònđượcsử
+dụng để diễn giải kết quả dự báo tồn kho, hỗ trợ người quản lý theo dõi và tham khảo kế
+hoạchhànghóa.
+ĐốivớiIoT,đềtàiđãxâydựngphươngánkếthợpquétmãvạchbằngcameravớithiếtbị
+ESP32-S3 để báo hiệu kết quả xử lý. Thông tin nhận dạng hỗ trợ nhân viên lựa chọn và
+kiểm tra sản phẩm trong nghiệp vụ kho. Hệ thống phân biệt kết quả quét với kết quả xác
+nhậnchứngtừ;tồnkhochỉthayđổikhinghiệpvụđượcxửlýhợplệ.
+Ứng dụng được triển khai trực tuyến trên Azure App Service với gói Free F1, phục vụ
+truy cập và thử nghiệm từ máy tính, điện thoại và thiết bị kết nối mạng. Các tình huống
+kiểm thử được xây dựng để kiểm tra chức năng, phân quyền, dữ liệu đầu vào và sự phối
+
+PDF PAGE 147
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 126
+hợpvớicácdịchvụbênngoài.NhữngkếtquảnàytạocơsởđánhgiákhảnăngkếthợpAI
+vàIoTtrongphạmvimộthệthốngkinhdoanhmỹphẩm.
+2. Kiến thức, kỹ năng và kinh nghiệm tích lũy
+Thôngquaquátrìnhthựchiệnđềtài,emđãcủngcốkiếnthứcvềpháttriểnứngdụngweb,
+cơ sở dữ liệu quan hệ và tổ chức nghiệp vụ trong hệ thống bán hàng. Việc xây dựng mô
+hìnhdữliệuvàxửlýcácquanhệgiữasảnphẩm,đơnhàng,thanhtoánvàkhogiúpemhiểu
+rõhơnvaitròcủatínhtoànvẹnvànhấtquándữliệu.
+Em đã vận dụng kiến thức ASP.NET Core MVC, C#, Entity Framework Core và SQL
+Server để xây dựng các thành phần của ứng dụng. Quá trình phân chia mã nguồn thành
+Controller,Service,InterfacevàViewModelgiúpemrènluyệncáchtổchứcchươngtrình
+theotráchnhiệm,thuậntiệnhơnkhisửalỗivàbổsungchứcnăng.
+ViệctíchhợpdịchvụAIgiúpemtiếpcậnphươngphápgiaotiếpquaAPI,chuẩnbịngữ
+cảnh,xâydựng hướngdẫn cho mô hình và xử lý phản hồi. Qua đó, em nhậnthứcrõ rằng
+khảnăngdiễnđạtcủamôhìnhcầnđikèmdữliệuđángtincậyvàcơchếkiểmtra;nộidung
+phảnhồikhôngthểmặcnhiênđượcxemlàchínhxác.
+ĐốivớiIoT,emđãcóthêmkinhnghiệmlậptrìnhESP32-S3,cấuhìnhkếtnốiWi-Fi,trao
+đổi dữ liệu với máy chủ và điều khiển LED báo hiệu. Quá trình thực hiện giúp em hiểu
+đượcsựkhácbiệtgiữadữliệuthiếtbịthunhận,trạngtháikếtnốivàkếtquảxửlýnghiệp
+vụ.
+Bêncạnhkiếnthứcchuyênmôn,đềtàicòngiúpemrènluyệnkỹnăngkhảosátyêucầu,
+môhìnhhóa,tìmhiểutàiliệukỹthuật,kiểmthửvàtrìnhbàybáocáo.Việctriểnkhaiứng
+dụnglênAzurecũnggiúpemtiếpcậncôngviệccấuhìnhmôitrường,quảnlýthôngtinxác
+thựcvàxửlýnhữngkhácbiệtgiữamáypháttriểnvớimôitrườngtrựctuyến.
+3. Những vấn đề chưa giải quyết
+Mặcdùđã triểnkhaicácnhóm chứcnăngchính, đềtàivẫncònmộtsố giớihạn cầntiếp
+tụcnghiêncứuvàhoànthiện.
+Trướchết,chấtlượngtưvấnAIphụthuộcvàomứcđộđầyđủcủadữliệusảnphẩm,thông
+tinkháchhàngcungcấpvàphảnhồicủadịchvụ.Hệthốngchưađủcơsởđểbảođảmmọi
+gợi ý đều phù hợp với từng cá nhân. Chức năng này chỉ hỗ trợ tham khảo trong lựa chọn
+mỹphẩm,khôngthaythếviệcđánhgiáchuyênmônhoặctưvấncủabácsĩdaliễu.
+
+PDF PAGE 148
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 127
+ViệcđánhgiáchứcnăngAIcòngiớihạntrongphạmvicáctìnhhuốngthửnghiệm.Chưa
+có bộ dữ liệu đánh giá quy mô lớn và quy trình thẩm định chuyên môn để xác định toàn
+diệnchấtlượngtưvấn.Khảnăngduytrìđộchínhxáckhidanhmụcsảnphẩmvànhucầu
+ngườidùngthayđổicũngcầnđượctheodõithêm.
+Đối với IoT, phạmvi triểnkhai tậptrung vào hỗ trợ nhận dạng mãvạchvàbáohiệu kết
+quả.Quátrìnhkiểmđếmsốlượng,đốichiếuhàngthựctếvàxácnhậnchứngtừvẫncầnsự
+thamgiacủanhânviên.Khảnăngquảnlýđồngthờinhiềuthiếtbị,duytrìkếtnốiổnđịnh
+vàphụchồisaugiánđoạncầnđượcthửnghiệmsâuhơn.
+Chứcnăngdựbáotồnkho phụthuộcvàodữliệulịchsửvàphươngpháptínhtoánđược
+sửdụng.Khidữliệuíthoặcnhucầuthayđổibấtthường,kếtquảcóthểchưaphảnánhđầy
+đủ tình hình kinh doanh. Vì vậy, đề xuất nhập hàng vẫn cần được người quản lý xem xét
+cùngcácyếutốthựctế.
+Ngoàira,môitrườngtriểnkhaiAzureFreeF1vàquymôthửnghiệmhiệntạichưađủđể
+kếtluậnvềkhảnăngphụcvụlượngtruycậplớn.Cácnộidungnhưkiểmthửtải,đánhgiá
+bảo mật chuyên sâu, khôi phục dữ liệu và độ ổn định khi vận hành dài hạn cần được tiếp
+tụcthựchiện.
+4. Hướng phát triển
+Trongthờigiantới,hệthốngMyPhamAIcóthểđượcpháttriểntheocáchướngsau:
+Thứnhất,hoànthiệndữliệuvànângcaochấtlượngtưvấnAI.Tiếptụcchuẩnhóathông
+tin thành phần, công dụng, loại da và hướng dẫn sử dụng theo nguồn có thể kiểm chứng.
+Xây dựng bộ câu hỏi đánh giá, tiêu chí chấm kết quả và cơ chế tiếp nhận phản hồi để cải
+thiệnchấtlượngtưvấn.Đồngthời,nghiêncứuphươngpháptruyxuấtdữliệuphùhợpkhi
+danhmụcsảnphẩmmởrộng.
+Thứhai,tăngkhảnăngkiểmsoátphảnhồicủaAI.Bổsungkiểmtrasảnphẩmđượcnhắc
+đến,điềukiệngiávàtìnhtrạngcònhàng.Hoànthiệncáchxửlýcâuhỏingoàiphạmvi,yêu
+cầu thiếu thông tin và nội dung có nguy cơ gây hiểu nhầm. Việccá nhân hóa cần gắn với
+sựđồngýcủangườidùngvàgiớihạndữliệucầnthiết.
+Thứba,hoànthiệnkếtnốivàquảnlýthiếtbịIoT.Bổsungtheodõitrạngtháithiếtbị,thời
+điểm liên lạc và lịch sử sự kiện. Nghiên cứu cơ chế kết nối phù hợp khi số lượng thiết bị
+
+PDF PAGE 149
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 128
+tăng, tăng khả năng xử lý gián đoạn và ngăn dữ liệu lặp. Hoàn thiện xác thực thiết bị và
+kiểmtrachứngthưmáychủkhitriểnkhaingoàimôitrườngthửnghiệm.
+Thứ tư, mở rộng chức năng quản lý kho. Tăng cường cảnh báo hàng sắp hết hạn, hỗ trợ
+lựachọnlôxuấttheohạnsửdụngvàbổsungcácquytrìnhtrảhàng,điềuchuyểngiữakho.
+Các chức năng cần được xây dựng cùng cơ chế phê duyệt, truy vết và kiểm soát cập nhật
+đồngthời.
+Thứ năm, nâng cao chất lượng dự báo. Thu thập thêm dữ liệu bán hàng, xem xét yếu tố
+mùa vụ, chương trình khuyến mãi và thời gian cung ứng. So sánh các phương pháp bằng
+chỉsốđánhgiáphùhợpđểxácđịnhphươngánđápứngđặcđiểmdữliệuthựctế.
+Thứsáu,cảithiệnhiệunăngvàđộtincậy. Thựchiệnkiểmthửtải,tốiưutruyvấnvàtheo
+dõilỗitrongquátrìnhvậnhành.Lựachọntàinguyêntriểnkhaiphùhợpvớisốlượngngười
+dùng;xâydựngvàkiểmtraphươngánsaolưu,khôiphụcdữliệu.
+Thứbảy,tiếptụchoànthiệntrảinghiệmsửdụng.Cảitiếngiaodiệntrênthiếtbịdiđộng,
+rútgọn thaotác nghiệp vụvàbổsunghướngdẫntheo ngữ cảnh. Việc điềuchỉnh cầndựa
+trênphảnhồicủakháchhàngvànhânviênsửdụngthựctế.
+Những hướng phát triển này nhằm tiếp tục hoàn thiện MyPhamAI từ mô hình triển khai
+trongphạmviđồánthànhhệthốngcókhảnăngđápứngtốthơnnhucầusửdụngthựctế.
+
+PDF PAGE 150
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 129
+TÀI LIỆU THAM KHẢO
+[1]Microsoft.(2026,January27). Get started with ASP.NET Core MVC.Microsoft
+Learn. https://learn.microsoft.com/vi-vn/aspnet/core/tutorials/first-mvc-app/start-
+mvc?view=aspnetcore-8.0
+[2] Microsoft. Overview of ASP.NET Core MVC. Microsoft Learn.
+https://learn.microsoft.com/en-us/aspnet/core/mvc/overview
+[3] Microsoft. SQL Server technical documentation. Microsoft Learn.
+https://learn.microsoft.com/en-us/sql/sql-server/
+[4]JulieC. Meloni, HTML, CSS & JavaScript All in One, Sams Publishing, 2019.
+[5] Microsoft. Visual Studio documentation. Microsoft Learn.
+https://learn.microsoft.com/en-us/visualstudio/windows/
+[6]Microsoft,EntityFrameworkCoreDocumentation,MicrosoftDocs,2024.Truycập
+tại:https://learn.microsoft.com/vi-vn/ef/core/
+[7] Microsoft. Introduction to authorization in ASP.NET Core. Microsoft Learn.
+Truy cập tại: https://learn.microsoft.com/en-
+us/aspnet/core/security/authorization/introduction?view=aspnetcore-8.0
+[8] DeepSeek. DeepSeek API Documentation. DeepSeek API Docs. Tài liệu hướng
+dẫn tích hợp DeepSeek API, xác thực bằng API Key và gửi yêu cầu đến các mô hình
+DeepSeektrongứngdụng.Truycậptại:https://api-docs.deepseek.com/
+[9] Microsoft. Introduction to ASP.NET Core. Microsoft Learn. Truy cập tại:
+https://learn.microsoft.com/en-us/aspnet/core/introduction-to-aspnet-core
+[10] Microsoft. Entity Framework Core – Database Providers. Microsoft Learn.
+Truycậptại:https://learn.microsoft.com/en-us/ef/core/providers/
+[11]Microsoft. SQL Server and Azure SQL Documentation.MicrosoftLearn.Truy
+cậptại:https://learn.microsoft.com/en-us/sql/
+
+PDF PAGE 151
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 130
+[12] Hyndman, R. J., & Athanasopoulos, G. (2021). Forecasting: Principles and
+Practice (3rd ed.). OTexts. Chương 3: Time series decomposition, phần Moving
+averages.Truycậptại:https://otexts.com/fpp3/decomposition.html
+[13]NIST/SEMATECH. Introduction to Time Series Analysis.EngineeringStatistics
+Handbook.Tàiliệugiớithiệuphântíchchuỗithờigianvàcáckỹthuậttrungbìnhtrượt.
+Truycậptại:https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm
+[14]Microsoft. Azure App Service Documentation.MicrosoftLearn.Tàiliệuhướng
+dẫn triển khai và vận hành ứng dụng web trên Microsoft Azure. Truy cập tại:
+https://learn.microsoft.com/en-us/azure/app-service/
+[15] Microsoft. Azure SQL Database Documentation. Microsoft Learn. Tài liệu
+hướngdẫnsửdụngvàquảnlýcơsởdữliệuSQLtrênnềntảngMicrosoftAzure.Truy
+cậptại:https://learn.microsoft.com/en-us/azure/azure-sql/database/
+[16]GS1. GS1 General Specifications.GS1.Tàiliệuvềcáctiêuchuẩnmãđịnhdanh,
+mã vạch và ứng dụng trong nhận diện, quản lý sản phẩm. Truy cập tại:
+https://ref.gs1.org/standards/genspecs/
+[17] DeepSeek. Models & Pricing. DeepSeek API Docs. Tài liệu cung cấp thông tin
+vềcácmôhìnhDeepSeek,khảnănghỗtrợ,giớihạnngữcảnhvàchiphísửdụngAPI.
+Truycậptại:https://api-docs.deepseek.com/quick_start/pricing/
+[18] L’Oréal. L’Oréal Paris Beauty Genius. Truy cập ngày 03/12/2026 tại:
+https://www.loreal.com/en/articles/science-and-technology/loreal-paris-beauty-genius/
+[19]KiotViet. Phần mềm quản lý cửa hàng mỹ phẩm.Truycậpngày03/12/2026tại:
+https://www.kiotviet.vn/phan-mem-quan-ly-ban-hang-my-pham
+[20] Sapo. Phần mềm quản lý cửa hàng mỹ phẩm chuyên biệt. Truy cập ngày
+03/12/2026tại:https://www.sapo.vn/phan-mem-quan-ly-cua-hang-my-pham.html
+
+PDF PAGE 152
+NghiêncứuứngdụngAItrongtưvấnmỹphẩm ThS.NguyễnThanhTruyền
+kếthợpIoTtrongquảnlýnhậpxuấtkho
+SVTH:BùiHảiĐường-MSSV:1150080012 131
+[21]Lewis,P.,vàcộngsự.(2020). Retrieval-Augmented Generation for Knowledge-
+Intensive NLP Tasks. arXiv:2005.11401. Truy cập ngày 03/12/2026 tại:
+https://arxiv.org/abs/2005.11401
+[22] Espressif Systems. ESP HTTP Client — ESP32-S3. ESP-IDF Programming
+Guide. Truy cập ngày 03/12/2026 tại: https://docs.espressif.com/projects/esp-
+idf/en/stable/esp32s3/api-reference/protocols/esp_http_client.html
+[23] payOS. Tài liệu tích hợp payOS. Truy cập ngày 03/12/2026 tại:
+https://payos.vn/docs/
+[24] NIST. IoT. Computer Security Resource Center Glossary. Truy cập ngày
+03/12/2026tại:https://csrc.nist.gov/glossary/term/iot
+[25] GS1. (2024). How do GS1 GTINs™ and barcodes work? GS1 GO Customer
+Service Portal. Truy cập ngày 03/12/2026 tại:
+https://support.gs1.org/support/solutions/articles/43000734095-how-do-gs1-gtins-and-
+barcodes-work-

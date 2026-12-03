@@ -1,4 +1,238 @@
 @model MyPhamAI.ViewModels.DatHangViewModel
-@{ViewData["Title"]="Đặt hàng";}
-<h1>Đặt hàng</h1>
-@if(Model.DiaChis.Count==0){<div class="alert alert-warning">Bạn chưa có địa chỉ giao hàng. <a asp-controller="DiaChiGiaoHang" asp-action="ChinhSua">Thêm địa chỉ ngay</a>.</div>}else{<form method="post" class="row g-3"><div class="col-md-7"><div class="card"><div class="card-body"><h5>Địa chỉ nhận hàng</h5>@foreach(var d in Model.DiaChis){<div class="form-check border rounded p-3 mb-2"><input class="form-check-input" type="radio" asp-for="DiaChiGiaoHangId" value="@d.Id" id="dc-@d.Id"/><label class="form-check-label" for="dc-@d.Id">@d.HienThi @if(d.LaMacDinh){<span class="badge text-bg-success">Mặc định</span>}</label></div>}<span asp-validation-for="DiaChiGiaoHangId" class="text-danger"></span><hr/><h5>Thanh toán</h5><div class="form-check"><input class="form-check-input" type="radio" asp-for="PhuongThucThanhToan" value="COD" checked/><label class="form-check-label">Thanh toán khi nhận hàng (COD)</label></div><label asp-for="GhiChu" class="form-label mt-3">Ghi chú</label><textarea asp-for="GhiChu" class="form-control" rows="3"></textarea></div></div></div><div class="col-md-5"><div class="card"><div class="card-body"><h5>Đơn hàng</h5>@foreach(var ct in Model.ChiTiets){<div class="d-flex justify-content-between mb-2"><span>@ct.TenSanPham × @ct.SoLuong</span><span>@ct.ThanhTien.ToString("N0") đ</span></div>}<hr/><div class="d-flex justify-content-between fw-bold"><span>Tổng thanh toán</span><span>@Model.TongTien.ToString("N0") đ</span></div><button class="btn btn-primary w-100 mt-3">Đặt hàng</button></div></div></div></form>}
+
+@{
+    ViewData["Title"] = "Đặt hàng";
+    ViewData["BodyClass"] = "checkout-page";
+}
+
+<header class="checkout-heading">
+    <span>Hoàn tất đơn hàng · Bước cuối cùng</span>
+    <h1>Đặt <em>hàng.</em></h1>
+    <p>Kiểm tra thông tin giao nhận và hoàn tất nghi thức chăm da của bạn.</p>
+</header>
+
+@if (Model.DiaChis.Count == 0)
+{
+    <div class="alert alert-warning">
+        Bạn chưa có địa chỉ giao hàng.
+        <a asp-controller="DiaChiGiaoHang" asp-action="Tao">Thêm địa chỉ ngay</a>.
+    </div>
+}
+else
+{
+    <form method="post" class="checkout-grid" id="form-dat-hang">
+        <div class="checkout-main">
+            <div class="card checkout-card">
+                <div class="card-body">
+                    <div class="checkout-section-title"><span>01</span><div><small>Giao đến đâu?</small><h2>Địa chỉ nhận hàng</h2></div></div>
+                    @foreach (var diaChi in Model.DiaChis)
+                    {
+                        <div class="form-check checkout-address">
+                            <input class="form-check-input"
+                                   type="radio"
+                                   asp-for="DiaChiGiaoHangId"
+                                   value="@diaChi.Id"
+                                   id="dc-@diaChi.Id" />
+                            <label class="form-check-label" for="dc-@diaChi.Id">
+                                @diaChi.HienThi
+                                @if (diaChi.LaMacDinh)
+                                {
+                                    <span class="badge text-bg-success">Mặc định</span>
+                                }
+                            </label>
+                        </div>
+                    }
+                    <span asp-validation-for="DiaChiGiaoHangId" class="text-danger"></span>
+
+                    <div class="checkout-divider"></div>
+                    <div class="checkout-section-title"><span>02</span><div><small>Phương thức thanh toán</small><h2>Thanh toán</h2></div></div>
+                    <div class="form-check checkout-payment">
+                        <input class="form-check-input"
+                               type="radio"
+                               asp-for="PhuongThucThanhToan"
+                               value="COD"
+                               id="payment-cod" />
+                        <label class="form-check-label" for="payment-cod">Thanh toán khi nhận hàng (COD)</label>
+                    </div>
+                    <div class="form-check checkout-payment">
+                        <input class="form-check-input"
+                               type="radio"
+                               asp-for="PhuongThucThanhToan"
+                               value="PAYOS"
+                               id="payment-payos"
+                               disabled="@(!Model.PayOSDaCauHinh)" />
+                        <label class="form-check-label" for="payment-payos">
+                            Chuyển khoản qua PayOS
+                            <small class="d-block text-muted">VietQR / ứng dụng ngân hàng</small>
+                        </label>
+                    </div>
+                    @if (!Model.PayOSDaCauHinh)
+                    {
+                        <small class="text-muted">PayOS đang chờ quản trị viên cấu hình.</small>
+                    }
+                    <span asp-validation-for="PhuongThucThanhToan" class="text-danger"></span>
+
+                    <label asp-for="MaGiamGia" class="form-label checkout-label">Mã giảm giá</label>
+                    <div class="coupon-checker">
+                        <input asp-for="MaGiamGia"
+                               class="coupon-input text-uppercase"
+                               placeholder="Nhập mã giảm giá"
+                               autocomplete="off"
+                               aria-describedby="ket-qua-ma" />
+                        <button class="coupon-button"
+                                type="button"
+                                id="nut-kiem-tra-ma">
+                            Kiểm tra mã
+                        </button>
+                    </div>
+                    <span asp-validation-for="MaGiamGia" class="text-danger"></span>
+                    <div id="ket-qua-ma"
+                         class="coupon-result mt-2"
+                         role="status"
+                         aria-live="polite"></div>
+
+                    <label asp-for="GhiChu" class="form-label checkout-label">Ghi chú cho đơn hàng</label>
+                    <textarea asp-for="GhiChu" class="form-control checkout-note" rows="3" placeholder="Ví dụ: giao hàng trong giờ hành chính..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="checkout-summary-column">
+            <div class="card checkout-summary">
+                <div class="card-body">
+                    <div class="checkout-section-title checkout-section-title--summary"><span>03</span><div><small>Kiểm tra lần cuối</small><h2>Đơn hàng</h2></div></div>
+                    @foreach (var chiTiet in Model.ChiTiets)
+                    {
+                        <div class="checkout-product">
+                            <span><b>@chiTiet.SoLuong.ToString("00")</b>@chiTiet.TenSanPham <small>× @chiTiet.SoLuong</small></span>
+                            <strong>@chiTiet.ThanhTien.ToString("N0") đ</strong>
+                        </div>
+                    }
+                    <div class="checkout-divider"></div>
+                    <div class="checkout-money-row">
+                        <span>Tạm tính</span>
+                        <span id="tam-tinh">@Model.TamTinh.ToString("N0") đ</span>
+                    </div>
+                    <div class="checkout-money-row checkout-discount text-success d-none"
+                         id="dong-giam-gia">
+                        <span>Giảm giá</span>
+                        <span id="tien-giam">-0 đ</span>
+                    </div>
+                    <div class="checkout-total">
+                        <span>Tổng thanh toán</span>
+                        <span id="tong-thanh-toan">@Model.TongTien.ToString("N0") đ</span>
+                    </div>
+                    <small class="checkout-summary-note">
+                        Mã giảm giá sẽ được kiểm tra lại khi xác nhận đơn hàng.
+                    </small>
+                    <button class="checkout-submit" id="nut-dat-hang"><span>Đặt hàng an toàn</span><b>→</b></button>
+                    <div class="checkout-assurance"><span>Thanh toán an toàn</span><i></i><span>Xác nhận qua email</span></div>
+                </div>
+            </div>
+        </div>
+    </form>
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/checkout.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <script>
+        (() => {
+            const form = document.getElementById('form-dat-hang');
+            const input = document.getElementById('MaGiamGia');
+            const button = document.getElementById('nut-kiem-tra-ma');
+            const result = document.getElementById('ket-qua-ma');
+            const discountRow = document.getElementById('dong-giam-gia');
+            const discountValue = document.getElementById('tien-giam');
+            const totalValue = document.getElementById('tong-thanh-toan');
+            const initialTotal = @Model.TamTinh.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            let verifiedCode = '';
+
+            if (!form || !input || !button) return;
+
+            const formatMoney = value =>
+                `${new Intl.NumberFormat('vi-VN').format(value)} đ`;
+
+            const resetDiscount = () => {
+                verifiedCode = '';
+                discountRow.classList.add('d-none');
+                discountValue.textContent = '-0 đ';
+                totalValue.textContent = formatMoney(initialTotal);
+            };
+
+            const showResult = (message, valid) => {
+                result.textContent = message;
+                result.classList.toggle('is-valid', valid);
+                result.classList.toggle('is-invalid', !valid);
+            };
+
+            input.addEventListener('input', () => {
+                resetDiscount();
+                result.textContent = '';
+                result.classList.remove('is-valid', 'is-invalid');
+            });
+
+            button.addEventListener('click', async () => {
+                const code = input.value.trim().toUpperCase();
+                input.value = code;
+                resetDiscount();
+
+                if (!code) {
+                    showResult('Vui lòng nhập mã giảm giá.', false);
+                    input.focus();
+                    return;
+                }
+
+                button.disabled = true;
+                button.textContent = 'Đang kiểm tra...';
+
+                try {
+                    const data = new FormData();
+                    data.append('maGiamGia', code);
+                    data.append('__RequestVerificationToken',
+                        form.querySelector('input[name="__RequestVerificationToken"]').value);
+
+                    const response = await fetch('@Url.Action("KiemTraMaGiamGia", "DatHang")', {
+                        method: 'POST',
+                        body: data,
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                    });
+
+                    if (!response.ok) throw new Error('Không thể kiểm tra mã giảm giá.');
+                    const dataResult = await response.json();
+                    showResult(dataResult.thongBao, dataResult.hopLe);
+
+                    if (dataResult.hopLe) {
+                        verifiedCode = code;
+                        discountValue.textContent = `-${formatMoney(dataResult.tienGiam)}`;
+                        totalValue.textContent = formatMoney(dataResult.tongTien);
+                        discountRow.classList.remove('d-none');
+                    }
+                } catch {
+                    showResult('Không thể kiểm tra mã lúc này. Vui lòng thử lại.', false);
+                } finally {
+                    button.disabled = false;
+                    button.textContent = 'Kiểm tra mã';
+                }
+            });
+
+            input.addEventListener('keydown', event => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    button.click();
+                }
+            });
+
+            form.addEventListener('submit', event => {
+                const code = input.value.trim().toUpperCase();
+                if (code && code !== verifiedCode) {
+                    event.preventDefault();
+                    showResult('Hãy kiểm tra mã giảm giá trước khi đặt hàng.', false);
+                    input.focus();
+                }
+            });
+        })();
+    </script>
+}

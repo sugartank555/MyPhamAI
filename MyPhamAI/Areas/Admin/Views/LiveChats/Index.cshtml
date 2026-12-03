@@ -1,0 +1,52 @@
+@model LiveChatQuanTriViewModel
+@{ ViewData["Title"] = "Quản trị Live Chat"; }
+@section Styles { <link rel="stylesheet" href="~/css/admin-live-chat.css" asp-append-version="true" /> }
+
+@if (TempData["ThongBao"] is string thongBao) { <div class="alert alert-success">@thongBao</div> }
+@if (TempData["Loi"] is string loi) { <div class="alert alert-danger">@loi</div> }
+
+<nav class="admin-chat-summary" aria-label="Trạng thái Live Chat">
+    <a href="#dangCho"><span>Đang chờ</span><strong data-admin-count="Waiting">@Model.DangCho.Count</strong><small>Chưa có nhân viên nhận</small></a>
+    <a href="#dangTuVan"><span>Đang tư vấn</span><strong data-admin-count="Active">@Model.DangTuVan.Count</strong><small>Đang trao đổi realtime</small></a>
+    <a href="#daGiaiQuyet"><span>Đã giải quyết</span><strong data-admin-count="Closed">@Model.DaGiaiQuyet.Count</strong><small>20 phiên đóng gần nhất</small></a>
+    <a href="#lichSu"><span>Lịch sử</span><strong>@Model.LichSu.Count</strong><small>Xem và quản lý dữ liệu</small></a>
+</nav>
+
+<section class="admin-chat-section" id="dangCho">
+    <header><div><span>01 / HÀNG ĐỢI</span><h2>Đang chờ</h2></div><p>Yêu cầu mới chưa được tiếp nhận.</p></header>
+    <div class="admin-chat-grid">
+        @foreach (var cuoc in Model.DangCho) { <partial name="_LiveChatAdminCard" model="cuoc" /> }
+        @if (!Model.DangCho.Any()) { <p class="admin-chat-empty">Không có khách đang chờ.</p> }
+    </div>
+</section>
+
+<section class="admin-chat-section" id="dangTuVan">
+    <header><div><span>02 / ĐANG HOẠT ĐỘNG</span><h2>Đang tư vấn</h2></div><p>Các cuộc trò chuyện đang được nhân viên phụ trách.</p></header>
+    <div class="admin-chat-grid">
+        @foreach (var cuoc in Model.DangTuVan) { <partial name="_LiveChatAdminCard" model="cuoc" /> }
+        @if (!Model.DangTuVan.Any()) { <p class="admin-chat-empty">Không có cuộc tư vấn đang hoạt động.</p> }
+    </div>
+</section>
+
+<section class="admin-chat-section" id="daGiaiQuyet">
+    <header><div><span>03 / HOÀN TẤT</span><h2>Đã giải quyết</h2></div><p>Những phiên tư vấn vừa được đóng.</p></header>
+    <div class="admin-chat-grid">
+        @foreach (var cuoc in Model.DaGiaiQuyet) { <partial name="_LiveChatAdminCard" model="cuoc" /> }
+        @if (!Model.DaGiaiQuyet.Any()) { <p class="admin-chat-empty">Chưa có cuộc tư vấn đã giải quyết.</p> }
+    </div>
+</section>
+
+<section class="admin-chat-section" id="lichSu">
+    <header><div><span>04 / DỮ LIỆU</span><h2>Lịch sử</h2></div><p>Tối đa 200 cuộc trò chuyện cập nhật gần nhất.</p></header>
+    <div class="table-responsive admin-chat-history"><table class="table"><thead><tr><th>Mã</th><th>Khách hàng</th><th>Nhân viên</th><th>Trạng thái</th><th>Tin nhắn</th><th>Cập nhật</th><th></th></tr></thead><tbody>
+        @foreach (var cuoc in Model.LichSu)
+        {
+            <tr data-admin-chat-id="@cuoc.Id" data-admin-chat-status="@cuoc.TrangThai"><td>#@cuoc.Id</td><td><strong>@cuoc.TenKhachHang</strong></td><td>@(cuoc.TenNhanVien ?? "—")</td><td><span class="admin-chat-status admin-chat-status--@cuoc.TrangThai.ToLowerInvariant()">@cuoc.TrangThai</span></td><td>@cuoc.TinNhans.Count</td><td>@(cuoc.TinNhans.LastOrDefault()?.NgayTao.ToLocalTime().ToString("HH:mm dd/MM/yyyy") ?? cuoc.NgayTao.ToLocalTime().ToString("HH:mm dd/MM/yyyy"))</td><td><div class="admin-chat-actions"><a asp-action="ChiTiet" asp-route-id="@cuoc.Id">Xem</a><form asp-action="Xoa" asp-route-id="@cuoc.Id" method="post" data-confirm-delete><button type="submit">Xóa</button></form></div></td></tr>
+        }
+    </tbody></table></div>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+    <script src="~/js/admin-live-chat.js" asp-append-version="true"></script>
+}

@@ -1,3 +1,60 @@
 @model IReadOnlyList<SanPhamDanhSachViewModel>
-@{ViewData["Title"]="Sản phẩm yêu thích";}
-<div class="d-flex justify-content-between align-items-center mb-4"><div><h1 class="h3 mb-1">Sản phẩm yêu thích</h1><p class="text-muted mb-0">Lưu lại những sản phẩm bạn quan tâm.</p></div><a asp-controller="SanPham" asp-action="Index" class="btn btn-outline-primary">Xem sản phẩm</a></div>@if(TempData["ThongBao"] is string t){<div class="alert alert-success">@t</div>}@if(TempData["Loi"] is string l&&!string.IsNullOrEmpty(l)){<div class="alert alert-danger">@l</div>}<div class="row g-4">@if(!Model.Any()){<div class="col-12 text-center text-muted py-5">Bạn chưa có sản phẩm yêu thích.</div>}@foreach(var x in Model){<div class="col-6 col-md-4 col-lg-3"><article class="card h-100 border-0 shadow-sm"><a asp-controller="SanPham" asp-action="ChiTiet" asp-route-duongDan="@x.DuongDan" class="text-decoration-none text-dark"><div class="ratio ratio-1x1 bg-light">@if(x.AnhChinh is not null){<img src="@x.AnhChinh" class="object-fit-cover" alt="@x.TenSanPham"/>}</div><div class="card-body"><small class="text-muted">@x.TenThuongHieu</small><h2 class="h6">@x.TenSanPham</h2><strong>@(x.GiaKhuyenMai??x.GiaBan).ToString("N0") đ</strong></div></a><form asp-action="Xoa" method="post" class="card-footer bg-white border-0"><input type="hidden" name="sanPhamId" value="@x.Id"/><button class="btn btn-sm btn-outline-danger w-100">Bỏ yêu thích</button></form></article></div>}</div>
+
+@{
+    ViewData["Title"] = "Sản phẩm yêu thích";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Sản phẩm yêu thích</h1>
+        <p class="text-muted mb-0">Lưu lại những sản phẩm bạn quan tâm.</p>
+    </div>
+    <a asp-controller="SanPham" asp-action="Index" class="btn btn-outline-primary">Xem sản phẩm</a>
+</div>
+
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="alert alert-success">@thongBao</div>
+}
+
+@if (TempData["Loi"] is string loi && !string.IsNullOrEmpty(loi))
+{
+    <div class="alert alert-danger">@loi</div>
+}
+
+<div class="row g-4">
+    @if (!Model.Any())
+    {
+        <div class="col-12 text-center text-muted py-5">Bạn chưa có sản phẩm yêu thích.</div>
+    }
+
+    @foreach (var sanPham in Model)
+    {
+        <div class="col-6 col-md-4 col-lg-3">
+            <article class="card h-100 border-0 shadow-sm">
+                <a asp-controller="SanPham"
+                   asp-action="ChiTiet"
+                   asp-route-duongDan="@sanPham.DuongDan"
+                   class="text-decoration-none text-dark">
+                    <div class="ratio ratio-1x1 bg-light">
+                        @if (sanPham.AnhChinh is not null)
+                        {
+                            <img src="@sanPham.AnhChinh"
+                                 class="object-fit-cover"
+                                 alt="@sanPham.TenSanPham" />
+                        }
+                    </div>
+                    <div class="card-body">
+                        <small class="text-muted">@sanPham.TenThuongHieu</small>
+                        <h2 class="h6">@sanPham.TenSanPham</h2>
+                        <strong>@((sanPham.GiaKhuyenMai ?? sanPham.GiaBan).ToString("N0")) đ</strong>
+                    </div>
+                </a>
+                <form asp-action="Xoa" method="post" class="card-footer bg-white border-0">
+                    <input type="hidden" name="sanPhamId" value="@sanPham.Id" />
+                    <button class="btn btn-sm btn-outline-danger w-100">Bỏ yêu thích</button>
+                </form>
+            </article>
+        </div>
+    }
+</div>

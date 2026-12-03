@@ -1,0 +1,42 @@
+@model LiveChatCuocTroChuyenViewModel
+@{ ViewData["Title"] = $"Live Chat #{Model.Id}"; }
+@section Styles { <link rel="stylesheet" href="~/css/admin-live-chat.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/live-chat.css" asp-append-version="true" /> }
+
+<div data-admin-current-id="@Model.Id">
+    <div class="admin-chat-detail-head">
+        <div><span>CUỘC TRÒ CHUYỆN #@Model.Id</span><h2>@Model.TenKhachHang</h2><p>@Model.TrangThai · @(Model.TenNhanVien ?? "Chưa phân công")</p></div>
+        <div class="admin-chat-detail-head__actions"><a asp-action="Index">← Quay lại</a><form asp-action="Xoa" asp-route-id="@Model.Id" method="post" data-confirm-delete><button type="submit">Xóa cuộc chat</button></form></div>
+    </div>
+
+    <dl class="admin-chat-meta">
+        <div><dt>Khách hàng</dt><dd>@Model.TenKhachHang</dd></div>
+        <div><dt>Nhân viên phụ trách</dt><dd>@(Model.TenNhanVien ?? "Chưa phân công")</dd></div>
+        <div><dt>Ngày tạo</dt><dd>@Model.NgayTao.ToLocalTime().ToString("HH:mm dd/MM/yyyy")</dd></div>
+        <div><dt>Số tin nhắn</dt><dd>@Model.TinNhans.Count</dd></div>
+    </dl>
+
+    <section class="admin-chat-transcript">
+        <header><span>NỘI DUNG TRAO ĐỔI</span><strong>@Model.TinNhans.Count tin nhắn</strong></header>
+        <div>
+            @foreach (var tin in Model.TinNhans)
+            {
+                <article class="admin-chat-message @(tin.VaiTroNguoiGui == "KhachHang" ? "admin-chat-message--customer" : null)">
+                    <div><strong>@tin.TenNguoiGui</strong><span>@tin.VaiTroNguoiGui</span><time>@tin.NgayTao.ToLocalTime().ToString("HH:mm · dd/MM/yyyy")</time></div>
+                    @if (tin.Anh is not null)
+                    {
+                        <a class="live-chat-image-link" href="@tin.Anh.DuongDanGoc" target="_blank" rel="noopener"><img src="@tin.Anh.DuongDanThumbnail" alt="@tin.Anh.TenTepGoc" loading="lazy" /></a>
+                        <small>@tin.Anh.TenTepGoc · @((tin.Anh.DungLuong / 1024d / 1024d).ToString("0.##")) MB</small>
+                        <a class="live-chat-download" href="@Url.Action("DownloadImage", "LiveChatUpload", new { area = "", id = tin.Anh.Id })">↓ Tải ảnh nguyên bản</a>
+                    }
+                    else { <p>@tin.NoiDung</p> }
+                </article>
+            }
+            @if (!Model.TinNhans.Any()) { <p class="admin-chat-empty">Cuộc trò chuyện chưa có tin nhắn.</p> }
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+    <script src="~/js/admin-live-chat.js" asp-append-version="true"></script>
+}

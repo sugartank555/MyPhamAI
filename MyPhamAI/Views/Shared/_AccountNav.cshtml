@@ -1,0 +1,10 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+}
+<nav class="account-tabs" aria-label="Quản lý tài khoản">
+    <a class="@(controller == "TaiKhoan" && action == "HoSo" ? "is-current" : null)" asp-controller="TaiKhoan" asp-action="HoSo"><span>01</span> Hồ sơ</a>
+    <a class="@(controller == "DonHangCuaToi" ? "is-current" : null)" asp-controller="DonHangCuaToi" asp-action="Index"><span>02</span> Đơn hàng</a>
+    <a class="@(controller == "DiaChiGiaoHang" ? "is-current" : null)" asp-controller="DiaChiGiaoHang" asp-action="Index"><span>03</span> Địa chỉ</a>
+    <a class="@(controller == "TaiKhoan" && action == "DoiMatKhau" ? "is-current" : null)" asp-controller="TaiKhoan" asp-action="DoiMatKhau"><span>04</span> Mật khẩu</a>
+</nav>

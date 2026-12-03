@@ -11,6 +11,7 @@ public interface ISanPhamQuanTriService
     Task<List<ThuongHieu>> LayThuongHieusAsync();
     Task<List<LoaiDa>> LayLoaiDasAsync();
     Task<List<CongDung>> LayCongDungsAsync();
+    Task<List<ThanhPhan>> LayThanhPhansAsync();
     Task<string?> LuuAsync(SanPhamChinhSuaViewModel duLieu);
     Task<string?> XoaMemAsync(int id);
 }

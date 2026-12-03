@@ -1,0 +1,8 @@
+@model LiveChatCuocTroChuyenViewModel
+<article class="admin-chat-card" data-admin-chat-id="@Model.Id" data-admin-chat-status="@Model.TrangThai">
+    <div><span class="admin-chat-status admin-chat-status--@Model.TrangThai.ToLowerInvariant()">@Model.TrangThai</span><small>#@Model.Id</small></div>
+    <h3>@Model.TenKhachHang</h3>
+    <p>@(Model.TinNhans.LastOrDefault()?.NoiDung ?? "Chưa có nội dung")</p>
+    <dl><div><dt>Nhân viên</dt><dd>@(Model.TenNhanVien ?? "Chưa phân công")</dd></div><div><dt>Tin nhắn</dt><dd>@Model.TinNhans.Count</dd></div></dl>
+    <a asp-area="Admin" asp-controller="LiveChats" asp-action="ChiTiet" asp-route-id="@Model.Id">Xem cuộc trò chuyện <span>→</span></a>
+</article>

@@ -1,0 +1,1256 @@
+0 | TRƯỜNG ĐẠI HỌC TÀI NGUYÊN VÀ MÔI TRƯỜNG TP.HCM
+1 | KHOA: CÔNG NGHỆ THÔNG TIN
+2 | 
+3 | 
+4 | 
+5 | 
+6 | 
+7 | 
+8 | 
+9 | 
+10 | 
+11 | 
+12 | 
+13 | ĐỒ ÁN TỐT NGHIỆP
+14 | NGÀNH CÔNG NGHỆ THÔNG TIN
+15 | 
+16 | NGHIÊN CỨU ỨNG DỤNG AI TRONG TƯ VẤN MỸ PHẨM KẾT
+17 | HỢP IOTS TRONG QUẢN LÝ NHẬP/XUẤT KHO
+18 | 
+19 | 
+20 | Giảng viên hướng dẫn: ThS. Nguyễn Thanh Truyền 
+21 | Sinh viên thực hiện:      Bùi Hải Đường
+22 | Mã số sinh viên:   1150080012
+23 | Lớp:      11_DH_CNPM1
+24 | Khoá:      2022 - 2026 
+25 | 
+26 | 
+27 | 
+28 |               TP. Hồ Chí Minh,  tháng 12 năm 2026
+29 | TRƯỜNG ĐẠI HỌC TÀI NGUYÊN VÀ MÔI TRƯỜNG TP.HCM
+30 | KHOA: CÔNG NGHỆ THÔNG TIN
+31 | 
+32 | 
+33 | 
+34 | 
+35 | 
+36 | 
+37 | 
+38 | 
+39 | 
+40 | 
+41 | 
+42 | ĐỒ ÁN TỐT NGHIỆP
+43 | NGÀNH CÔNG NGHỆ THÔNG TIN
+44 | 
+45 | NGHIÊN CỨU ỨNG DỤNG AI TRONG TƯ VẤN MỸ PHẨM KẾT
+46 | HỢP IOTS TRONG QUẢN LÝ NHẬP/XUẤT KHO
+47 | 
+48 | Giảng viên hướng dẫn:ThS. Nguyễn Thanh Truyền
+49 | Sinh viên thực hiện:    Bùi Hải Đường
+50 | Mã số sinh viên: 1150080012
+51 | Lớp:    11_DH_CNPM1
+52 | Khoá:    2022 - 2026 
+53 | 
+54 | 
+55 | 
+56 | 
+57 | 
+58 |        TP. Hồ Chí Minh,  tháng 12 năm 2026
+59 | 
+60 | LỜI CẢM ƠN
+61 | Trong quá trình thực hiện đề tài “Nghiên cứu ứng dụng AI trong tư vấn mỹ phẩm kết hợp IoT trong quản lý nhập xuất kho”, em đã nhận được sự hướng dẫn, hỗ trợ và động viên từ quý thầy cô, gia đình và bạn bè. Đây là nguồn động lực giúp em vận dụng những kiến thức đã học, tìm hiểu các công nghệ liên quan và từng bước hoàn thành đề tài.
+62 | Đặc biệt, em xin gửi lời cảm ơn chân thành đến ThS. Nguyễn Thanh Truyền, người đã trực tiếp hướng dẫn và đồng hành cùng em trong suốt quá trình thực hiện. Những góp ý và định hướng của thầy đã giúp em xác định rõ mục tiêu nghiên cứu, giải quyết các khó khăn và hoàn thiện nội dung cũng như hệ thống của đề tài. Qua đó, em còn học hỏi được tinh thần làm việc nghiêm túc và phương pháp tiếp cận vấn đề một cách khoa học.
+63 | Em xin chân thành cảm ơn quý thầy cô đã tận tình giảng dạy, truyền đạt những kiến thức và kinh nghiệm quý báu trong suốt quá trình học tập. Những kiến thức ấy là nền tảng để em nghiên cứu, vận dụng trí tuệ nhân tạo vào tư vấn mỹ phẩm và công nghệ IoT vào quản lý nhập xuất kho.
+64 | Em cũng xin cảm ơn gia đình và bạn bè đã luôn quan tâm, động viên, chia sẻ và tạo điều kiện thuận lợi để em tập trung học tập, hoàn thành đề tài.
+65 | Mặc dù đã nỗ lực trong quá trình thực hiện, do kiến thức và kinh nghiệm thực tế còn hạn chế, đề tài khó tránh khỏi những thiếu sót. Em kính mong nhận được những ý kiến đóng góp từ quý thầy cô để tiếp tục hoàn thiện và nâng cao kiến thức của bản thân.
+66 | 
+67 | 
+68 | Sinh viên thực hiện
+69 | 
+70 | 
+71 | 
+72 | 
+73 | Bùi Hải Đường
+74 | 
+75 | LỜI CAM ĐOAN
+76 | Em xin cam đoan đề tài “Nghiên cứu ứng dụng AI trong tư vấn mỹ phẩm kết hợp IoT trong quản lý nhập xuất kho” là kết quả nghiên cứu và thực hiện của bản thân em dưới sự hướng dẫn của ThS. Nguyễn Thanh Truyền.
+77 | Các nội dung, số liệu và kết quả trình bày trong báo cáo là trung thực, phản ánh đúng quá trình nghiên cứu và thực hiện đề tài. Những tài liệu, kiến thức, mã nguồn và kết quả nghiên cứu của các tác giả khác được tham khảo, kế thừa trong đề tài đều được ghi rõ nguồn gốc và trích dẫn theo quy định.
+78 | Em xin cam đoan không sao chép công trình của người khác để trình bày như kết quả nghiên cứu của mình. Em xin chịu hoàn toàn trách nhiệm về tính trung thực và nội dung của lời cam đoan này.
+79 | 
+80 | Sinh viên thực hiện
+81 | (ký tên và ghi rõ họ tên)
+82 | 
+83 | 
+84 | 
+85 | 
+86 | 
+87 | 
+88 | 
+89 | 
+90 | 
+91 | 
+92 | 
+93 | 
+94 | 
+95 | 
+96 | NHẬN XÉT 
+97 | (Giảng viên hướng dẫn)
+98 | ………………………………………………………………………………………………
+99 | ………………………………………………………………………………………………
+100 | ………………………………………………………………………………………………
+101 | ………………………………………………………………………………………………
+102 | ………………………………………………………………………………………………
+103 | ………………………………………………………………………………………………
+104 | ………………………………………………………………………………………………
+105 | ………………………………………………………………………………………………
+106 | ………………………………………………………………………………………………
+107 | Kết luận:  (Đồng ý hoặc Không đồng ý cho sinh viên nộp báo cáo)
+108 | ………………………………………………………………………………………………
+109 | 
+110 | TP. Hồ Chí Minh, ngày… tháng….năm  2026GIẢNG VIÊN HƯỚNG DẪN(Ký và ghi rõ học hàm, học vị họ tên)ThS. Nguyễn Thanh TruyềnTP. Hồ Chí Minh, ngày… tháng….năm  2026GIẢNG VIÊN HƯỚNG DẪN(Ký và ghi rõ học hàm, học vị họ tên)ThS. Nguyễn Thanh Truyền
+111 | 
+112 | 
+113 | 
+114 | 
+115 | 
+116 | 
+117 | 
+118 | 
+119 | NHẬN XÉT
+120 | (Giảng viên phản biện)
+121 | ………………………………………………………………………………………………
+122 | ………………………………………………………………………………………………
+123 | ………………………………………………………………………………………………
+124 | ………………………………………………………………………………………………
+125 | ………………………………………………………………………………………………
+126 | ………………………………………………………………………………………………
+127 | ………………………………………………………………………………………………
+128 | ………………………………………………………………………………………………
+129 | ………………………………………………………………………………………………
+130 | 
+131 | Kết luận:  (Đồng ý hoặc Không đồng ý cho sinh viên nộp báo cáo)
+132 | ………………………………………………………………………………………………
+133 | 
+134 | TP. Hồ Chí Minh, ngày… tháng….năm  2026GIẢNG VIÊN PHẢN BIỆN(Ký và ghi rõ học hàm, học vị họ tên)TP. Hồ Chí Minh, ngày… tháng….năm  2026GIẢNG VIÊN PHẢN BIỆN(Ký và ghi rõ học hàm, học vị họ tên)
+135 | 
+136 | 
+137 | 
+138 | 
+139 | 
+140 | 
+141 | 
+142 | 
+143 | LỊCH LÀM VIỆC
+144 | Thời gianNội dungĐịa điểm thực hiệnNhận xét của GV hướng dẫnChữ ký của GV hướng dẫnTuần 1 (24/08 - 30/08/2026)Tìm hiểu yêu cầu đồ án, lựa chọn và xác định hướng thực hiện đề tài; tìm hiểu các công nghệ dự kiến sử dụng.Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí MinhTuần 2 (31/08 - 06/09/2026)Khảo sát website bán mỹ phẩm, quy trình mua hàng, quản lý đơn hàng, nhập kho, xuất kho và xác định yêu cầu hệ thống.Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí MinhTuần 3 (07/09 - 13/09/2026)Phân tích hệ thống, xác định các nhóm người dùng, quy trình nghiệp vụ và các chức năng chính.Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí MinhTuần 4 (14/09 - 20/09/2026)Thiết kế hệ thống, xây dựng sơ đồ Use Case, thiết kế cơ sở dữ liệu và giao diện tổng thể của website.Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí MinhTuần 5 (21/09 - 27/09/2026)Xây dựng cơ sở dữ liệu; cài đặt quản lý tài khoản, đăng ký, đăng nhập, phân quyền, danh mục và thương hiệu.Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí MinhTuần 6 (28/09 - 04/10/2026)Xây dựng chức năng quản lý sản phẩm, hình ảnh, giá bán, loại da, công dụng, tìm kiếm và lọc sản phẩm.Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí MinhTuần 7 (05/10 - 11/10/2026)Xây dựng giỏ hàng, đặt hàng, chi tiết đơn hàng, địa chỉ giao hàng, thanh toán và theo dõi trạng thái đơn hàng.Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí MinhTuần 8 (12/10 - 18/10/2026)Hoàn thiện quản lý đơn hàng, mã giảm giá, đánh giá sản phẩm, sản phẩm yêu thích và các chức năng phía khách hàng.Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí MinhTuần 9 (19/10 - 25/10/2026)Xây dựng phân hệ kho gồm nhà cung cấp, kho hàng, lô sản phẩm, tồn kho và lịch sử biến động số lượng.Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí MinhTuần 10 (26/10 - 01/11/2026)Xây dựng phiếu nhập, phiếu xuất; tích hợp quét mã vạch bằng camera và máy quét USB để nhận diện, đối chiếu sản phẩm.Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí MinhTuần 11 (02/11 - 08/11/2026)Hoàn thiện quy trình nhập/xuất, kiểm kê, dashboard; tích hợp ESP32-S3 nhận trạng thái tra cứu từ API và báo hiệu LED RGB.Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí MinhTuần 12 (09/11 - 15/11/2026)Xây dựng AI Search và AI Chatbot; chuẩn hóa dữ liệu sản phẩm, tích hợp DeepSeek API và kiểm thử các tình huống tìm kiếm, tư vấn.Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí MinhTuần 13 (16/11 - 22/11/2026)Xây dựng dự báo tồn kho bằng trung bình trượt có trọng số, hệ số xu hướng, tồn kho an toàn và DeepSeek hỗ trợ phân tích kết quả.Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí MinhTuần 14 (23/11 - 29/11/2026)Tích hợp và kiểm thử toàn bộ hệ thống; kiểm tra phân quyền, bảo mật, dữ liệu, quy trình nhập/xuất, các chức năng AI và IOTs.Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí MinhTuần 15 (30/11 - 04/12/2026)Khắc phục lỗi, hoàn thiện giao diện và chức năng; hoàn thiện báo cáo, chuẩn bị dữ liệu, thiết bị trình diễn và nội dung bảo vệ.Trường ĐH Tài Nguyên Và Môi Trường TP Hồ Chí Minh
+145 | 
+146 | 
+147 | TÓM TẮT ĐỒ ÁN
+148 | Đề tài “Nghiên cứu ứng dụng AI trong tư vấn mỹ phẩm kết hợp IoT trong quản lý nhập xuất kho” hướng đến xây dựng hệ thống hỗ trợ tư vấn lựa chọn mỹ phẩm và quản lý hoạt động nhập xuất kho. Đề tài kết hợp trí tuệ nhân tạo (AI) và Internet vạn vật (IoT) nhằm hỗ trợ khách hàng tiếp cận thông tin sản phẩm phù hợp với nhu cầu, đồng thời nâng cao hiệu quả quản lý hàng hóa.
+149 | Đối với chức năng tư vấn mỹ phẩm, AI được nghiên cứu ứng dụng để tiếp nhận thông tin, nhu cầu và đặc điểm làn da do người dùng cung cấp, từ đó hỗ trợ đề xuất sản phẩm phù hợp. Nội dung tư vấn mang tính tham khảo, giúp người dùng có thêm thông tin trong quá trình lựa chọn và sử dụng mỹ phẩm.
+150 | Đối với hoạt động quản lý kho, công nghệ IoT được nghiên cứu tích hợp nhằm hỗ trợ ghi nhận dữ liệu hàng hóa trong quá trình nhập và xuất kho. Dữ liệu được kết nối với hệ thống quản lý để phục vụ cập nhật số lượng tồn kho, tra cứu lịch sử giao dịch và theo dõi biến động hàng hóa. Việc kết hợp này hướng đến giảm thao tác thủ công, hạn chế sai sót và hỗ trợ đối chiếu thông tin.
+151 | Thông qua quá trình phân tích yêu cầu, thiết kế, xây dựng và kiểm thử hệ thống, đồ án đánh giá khả năng kết hợp AI và IoT trong lĩnh vực kinh doanh mỹ phẩm. Đây là cơ sở để tiếp tục hoàn thiện chức năng tư vấn, nâng cao độ tin cậy của dữ liệu và mở rộng khả năng ứng dụng trong thực tế.
+152 | 
+153 | 
+154 | 
+155 | Mục lục
+156 | LỜI MỞ ĐẦU1
+157 | Chương 1: TỔNG QUAN TÀI LIỆU3
+158 | 1.1 Tổng quan về đề tài3
+159 | 1.1.1 Bối cảnh và nhu cầu thực tế3
+160 | 1.1.2 Bài toán cần giải quyết4
+161 | 1.2 Khảo sát các hệ thống liên quan5
+162 | 1.2.1 Các hệ thống hiện có6
+163 | 1.2.2 So sánh và đánh giá7
+164 | 1.2.3 Định hướng xây dựng hệ thống MyPhamAI8
+165 | 1.3 Cơ sở lý thuyết9
+166 | 1.3.1 Thương mại điện tử trong lĩnh vực mỹ phẩm10
+167 | 1.3.2 Quản lý sản phẩm, bán hàng và tồn kho11
+168 | 1.3.3 Trí tuệ nhân tạo và ứng dụng trong hệ thống13
+169 | 1.4 Công nghệ và công cụ sử dụng14
+170 | 1.4.1 Công nghệ xây dựng ứng dụng web14
+171 | 1.4.2. Hệ quản trị cơ sở dữ liệu15
+172 | 1.4.3. Công nghệ tích hợp trí tuệ nhân tạo16
+173 | 1.4.4. Công cụ phát triển và kiểm thử17
+174 | Chương 2: PHƯƠNG PHÁP THỰC HIỆN18
+175 | 2.1 Phân tích yêu cầu hệ thống18
+176 | 2.1.1. Các tác nhân sử dụng hệ thống18
+177 | 2.1.2. Yêu cầu chức năng19
+178 | 2.1.3. Yêu cầu phi chức năng22
+179 | 2.1.4. Quy trình nghiệp vụ23
+180 | 2.2 Lựa chọn công nghệ và phương án thực hiện26
+181 | 2.2.1 Các phương án giải quyết bài toán26
+182 | 2.2.2 Lựa chọn công nghệ28
+183 | 2.2.3. Lựa chọn phương án thiết kế29
+184 | 2.3 Thiết kế hệ thống30
+185 | 2.3.1 Thiết kế tổng thể30
+186 | 2.3.2 Sơ đồ Use Case tổng quát34
+187 | 2.3.3 Bảng cơ sở dữ liệu50
+188 | 2.3.4 Sơ đồ lớp74
+189 | 2.3.5 Sơ đồ hoạt động75
+190 | 2.3.6 Sơ đồ tuần tự81
+191 | 2.3.7 Sơ đồ ERD85
+192 | 2.3.8 Thiết kế giao diện86
+193 | 2.3.9 Thiết kế chức năng tìm kiếm và tư vấn bằng AI109
+194 | 2.3.10 Phương pháp dự báo nhu cầu và đề xuất nhập hàng109
+195 | Chương 3: CÀI ĐẶT THỬ NGHIỆM, KẾT QUẢ VÀ ĐÁNH GIÁ112
+196 | 3.1 Môi trường và cài đặt thực nghiệm112
+197 | 3.2. Cài đặt các chức năng chính113
+198 | 3.3 Kết quả triển khai các chức năng114
+199 | 3.3.1. Chức năng bán hàng và quản trị114
+200 | 3.3.2. Chức năng trí tuệ nhân tạo116
+201 | 3.3.3. Chức năng tích hợp IoT116
+202 | 3.3.4 Chức năng dự báo nhu cầu và đề xuất nhập hàng119
+203 | 3.4. Kiểm thử hệ thống120
+204 | 3.5. Đánh giá kết quả123
+205 | 3.6. Tổng kết chương124
+206 | KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN126
+207 | TÀI LIỆU THAM KHẢO130
+208 | 
+209 | 
+210 | 
+211 | 
+212 | 
+213 | 
+214 | 
+215 | 
+216 | 
+217 | 
+218 | 
+219 | 
+220 | 
+221 | 
+222 | 
+223 | 
+224 | 
+225 | 
+226 | 
+227 | 
+228 | 
+229 | 
+230 | 
+231 | DANH MỤC SƠ ĐỒ, HÌNH
+232 | Hình 2.1. Sơ đồ kiến trúc tổng thể hệ thống MyPhamAI.31
+233 | Hình 2.2. Sơ đồ Use Case tổng quát của hệ thống MyPhamAI.35
+234 | Hình 2.3. Sơ đồ lớp74
+235 | Hình 2.4. sơ đồ hoạt động đăng nhập76
+236 | Hình 2.5. sơ đồ hoạt động đặt hàng78
+237 | Hình 2.6. sơ đồ hoạt động thanh toán trực tuyến qua PayOS78
+238 | Hình 2.7. sơ đồ hoạt động tư vấn mỹ phẩm bằng AI79
+239 | Hình 2.8. sơ đồ hoạt động nhập xuất kho có hỗ trợ thiết bị81
+240 | Hình 2.9. sơ đồ tuần tự đăng nhập81
+241 | Hình 2.10. sơ đồ tuần tự đặt hàng82
+242 | Hình 2.11. sơ đồ tuần tự thanh toán trực tuyến qua PayOS83
+243 | Hình 2.12. sơ đồ tuần tự tư vấn mỹ phẩm bằng AI84
+244 | Hình 2.13. sơ đồ tuần tự nhập xuất kho có hỗ trợ thiết bị85
+245 | Hình 2.14. sơ đồ ERD86
+246 | Hình 2.15. Giao diện trang chủ hệ thống MyPhamAI.92
+247 | Hình 2.16. Giao diện đăng ký tài khoản.93
+248 | Hình 2.17. Giao diện đăng nhập hệ thống.93
+249 | Hình 2.18. Giao diện danh sách và tìm kiếm sản phẩm.94
+250 | Hình 2.19. Giao diện chi tiết sản phẩm.94
+251 | Hình 2.20. Giao diện tìm kiếm sản phẩm bằng AI.95
+252 | Hình 2.21. Giao diện tư vấn mỹ phẩm bằng AI.95
+253 | Hình 2.22. Giao diện danh sách sản phẩm yêu thích.96
+254 | Hình 2.23. Giao diện giỏ hàng.96
+255 | Hình 2.24. Giao diện đặt hàng và áp dụng mã giảm giá.97
+256 | Hình 2.25. Giao diện thanh toán trực tuyến qua PayOS.97
+257 | Hình 2.26. Giao diện lịch sử và trạng thái đơn hàng của khách hàng.98
+258 | Hình 2.27. Giao diện chi tiết đơn hàng.98
+259 | Hình 2.28. Giao diện quản lý thông tin cá nhân và địa chỉ nhận hàng.99
+260 | Hình 2.29. Giao diện trao đổi hỗ trợ trực tuyến.100
+261 | Hình 2.30. Giao diện danh sách và nội dung bài viết.101
+262 | Hình 2.31. Giao diện tổng quan dành cho quản trị viên.101
+263 | Hình 2.32. Giao diện quản lý người dùng và phân quyền.102
+264 | Hình 2.33. Giao diện quản lý sản phẩm.102
+265 | Hình 2.34. Giao diện quản lý danh mục và thương hiệu sản phẩm.103
+266 | Hình 2.35. Giao diện quản lý và xử lý đơn hàng.103
+267 | Hình 2.36. Giao diện lập và quản lý phiếu nhập kho.104
+268 | Hình 2.37. Giao diện lập và quản lý phiếu xuất kho.104
+269 | Hình 2.38. Giao diện kiểm kê và đối chiếu số lượng hàng hóa.105
+270 | Hình 2.39. Giao diện quét mã vạch và hiển thị kết quả nhận dạng sản phẩm.105
+271 | Hình 2.40. Giao diện tra cứu tồn kho theo sản phẩm và lô hàng.106
+272 | Hình 2.41. Giao diện dự báo nhu cầu và đề xuất nhập hàng.106
+273 | Hình 2.42. Giao diện quản lý mã giảm giá.107
+274 | Hình 2.43. Giao diện quản lý bài viết.107
+275 | Hình 2.44. Giao diện thống kê và báo cáo hoạt động kinh doanh.108
+276 | Hình 2.45. Giao diện tra cứu nhật ký hoạt động của hệ thống.108
+277 | Hình 3.1. Giao diện đặt hàng và theo dõi đơn hàng.115
+278 | Hình 3.2. Giao diện quản lý đơn hàng.116
+279 | Hình 3.3. Giao diện và kết quả tư vấn mỹ phẩm bằng AI.116
+280 | Hình 3.4. Kết quả quét mã vạch và báo hiệu qua thiết bị ESP32-S3.119
+281 | Hình 3.5. Giao diện dự báo nhu cầu và đề xuất nhập hàng.119
+282 | Hình 3.6. Kết quả chạy 16 trường hợp kiểm thử tự động123
+283 | 
+284 | 
+285 | 
+286 | 
+287 | 
+288 | 
+289 | 
+290 | 
+291 | 
+292 | 
+293 | 
+294 | 
+295 | 
+296 | 
+297 | 
+298 | 
+299 | 
+300 | 
+301 | 
+302 | 
+303 | 
+304 | 
+305 | 
+306 | 
+307 | 
+308 | 
+309 | 
+310 | 
+311 | DANH MỤC BẢNG
+312 | Bảng 1.1. So sánh các hệ thống được khảo sát8
+313 | Bảng 2.1. bảng yêu cầu chức năng được phân chia theo nhóm nghiệp vụ21
+314 | Bảng 2.2. So sánh các phương án thực hiện27
+315 | Bảng 2.3. bảng thành phần nghiệp vụ33
+316 | Bảng 2.4. Bảng tác nhân và vai trò37
+317 | Bảng 2.5. Bảng đặc tả use case đăng nhập40
+318 | Bảng 2.6. bảng đặc tả use case tìm kiếm bằng AI41
+319 | Bảng 2.7 bảng đặc tả use case nhận tư vấn mỹ phẩm bằng AI42
+320 | Bảng 2.8 bảng đặc tả use case đặt hàng44
+321 | Bảng 2.9 bảng đặc tả use case áp dụng mã giảm giá45
+322 | Bảng 2.10 .bảng đặc tả use case thanh toán trực tuyến qua PayOS46
+323 | Bảng 2.11. bảng đặc tả use case xử lý đơn hàng47
+324 | Bảng 2.12 .bảng đặc tả use case nhập, xuất và kiểm kê kho49
+325 | Bảng 2.13 bảng đặc tả use case quét mã vạch50
+326 | Bảng 2.14. Danh sách các bảng nghiệp vụ của MyPhamAI.54
+327 | Bảng 2.15. bảng cơ sở dữ liệu người dùng55
+328 | Bảng 2.16. bảng cơ sở dữ liệu sản phẩm57
+329 | Bảng 2.17. bảng cơ sở dữ liệu đơn hàng59
+330 | Bảng 2.18. bảng cơ sở dữ liệu chi tiết đơn hàng59
+331 | Bảng 2.19. bảng cơ sở dữ liệu thanh toán60
+332 | Bảng 2.20. bảng cơ sở dữ liệu mã giảm giá61
+333 | Bảng 2.21. bảng cơ sở dữ liệu kho62
+334 | Bảng 2.22. bảng cơ sở dữ liệu nhà cung cấp62
+335 | Bảng 2.23. bảng cơ sở dữ liệu lô sản phẩm63
+336 | Bảng 2.24. bảng cơ sở dữ liệu tồn kho63
+337 | Bảng 2.25. bảng cơ sở dữ liệu phiếu nhập64
+338 | Bảng 2.26. bảng cơ sở dữ liệu chi tiết phiếu nhập65
+339 | Bảng 2.27. bảng cơ sở dữ liệu phiếu xuất66
+340 | Bảng 2.28. bảng cơ sở dữ liệu chi tiết phiếu xuất66
+341 | Bảng 2.29. bảng cơ sở dữ liệu phiếu kiểm kê67
+342 | Bảng 2.30. bảng cơ sở dữ liệu chi tiết kiểm kê68
+343 | Bảng 2.31. bảng cơ sở dữ liệu lịch sử tồn kho69
+344 | Bảng 2.32. bảng cơ sở dữ liệu loại da69
+345 | Bảng 2.33. bảng cơ sở dữ liệu thành phần70
+346 | Bảng 2.34. bảng cơ sở dữ liệu công dụng70
+347 | Bảng 2.35. bảng cơ sở dữ liệu liên kết dữ liệu sản phẩm71
+348 | Bảng 2.36. bảng cơ sở dữ liệu cuộc trò chuyện72
+349 | Bảng 2.37. bảng cơ sở dữ liệu tin nhắn72
+350 | Bảng 2.38. bảng cơ sở dữ liệu kết quả dự báo tồn kho73
+351 | Bảng 3.1. Môi trường triển khai và thử nghiệm.112
+352 | Bảng 3.2. Các nhóm chức năng được triển khai.113
+353 | Bảng 3.3. Kết quả kiểm thử tự động các trường hợp tiêu biểu.123
+354 | 
+355 | 
+356 | LỜI MỞ ĐẦU
+357 | Hoạt động kinh doanh mỹ phẩm đòi hỏi sự kết hợp giữa tư vấn lựa chọn sản phẩm và quản lý hàng hóa. Đối với khách hàng, việc lựa chọn mỹ phẩm thường dựa trên nhiều yếu tố như loại da, nhu cầu chăm sóc, thành phần, công dụng và ngân sách. Trong khi đó, cửa hàng cần theo dõi số lượng tồn, lô hàng, hạn sử dụng và các giao dịch nhập xuất để đáp ứng nhu cầu mua sắm. Khi thông tin tư vấn và dữ liệu hàng hóa được quản lý thiếu liên kết, quá trình phục vụ có thể gặp tình trạng giới thiệu sản phẩm không còn hàng, thông tin chưa được cập nhật hoặc mất thời gian đối chiếu.
+358 | 
+359 | Trí tuệ nhân tạo (Artificial Intelligence – AI), đặc biệt là các mô hình ngôn ngữ lớn, cung cấp khả năng tiếp nhận câu hỏi và tạo phản hồi bằng ngôn ngữ tự nhiên. Khi được kết hợp với dữ liệu sản phẩm, công nghệ này có thể hỗ trợ tìm kiếm, giải thích thông tin và đề xuất lựa chọn theo nhu cầu của khách hàng. Tuy nhiên, phản hồi của mô hình có thể chứa sai lệch, vì vậy hệ thống cần kiểm soát dữ liệu đầu vào, phạm vi tư vấn và thông tin sản phẩm được sử dụng. Các điều kiện như giá bán và số lượng khả dụng cần được xác định từ dữ liệu quản lý của cửa hàng.
+360 | Bên cạnh đó, Internet vạn vật (Internet of Things – IoT) cho phép thiết bị kết nối và trao đổi trạng thái với phần mềm, tạo điều kiện hỗ trợ các thao tác nghiệp vụ. Trong phạm vi đề tài, camera trên máy tính hoặc điện thoại phục vụ quét mã vạch để nhận dạng sản phẩm; thiết bị ESP32-S3 kết nối với máy chủ để nhận trạng thái và điều khiển đèn báo hiệu. Kết quả quét hỗ trợ nhân viên kiểm tra hàng hóa, còn việc cập nhật tồn kho được thực hiện khi chứng từ nhập hoặc xuất được xác nhận hợp lệ.
+361 | Từ những yêu cầu trên, em thực hiện đề tài “Nghiên cứu ứng dụng AI trong tư vấn mỹ phẩm kết hợp IoT trong quản lý nhập xuất kho”, dưới sự hướng dẫn của ThS. Nguyễn Thanh Truyền. Đề tài được triển khai dưới hình thức xây dựng hệ thống thử nghiệm MyPhamAI, hướng đến liên kết hoạt động tra cứu, tư vấn, mua sắm và quản lý kho trên một nguồn dữ liệu thống nhất.
+362 | Mục tiêu của đề tài là xây dựng ứng dụng web hỗ trợ khách hàng tìm kiếm và lựa chọn mỹ phẩm, đồng thời cung cấp các chức năng quản lý bán hàng và nhập xuất kho. Các mục tiêu cụ thể gồm: tổ chức dữ liệu sản phẩm phục vụ tra cứu và tư vấn; tích hợp dịch vụ AI để hỗ trợ tìm kiếm bằng ngôn ngữ tự nhiên và trao đổi theo nhu cầu; xây dựng chức năng đặt hàng, thanh toán và xử lý đơn; quản lý nhập, xuất, kiểm kê và lịch sử biến động hàng hóa; tích hợp quét mã vạch cùng thiết bị báo hiệu. Hệ thống còn có chức năng dự báo nhu cầu và đề xuất nhập hàng để người quản lý tham khảo.
+363 | Đối tượng nghiên cứu gồm quy trình tư vấn mỹ phẩm, dữ liệu sản phẩm, nghiệp vụ bán hàng và quản lý kho, phương pháp tích hợp mô hình ngôn ngữ qua API và cơ chế trao đổi dữ liệu giữa ứng dụng web với thiết bị ESP32-S3. Phạm vi thực hiện tập trung vào mô hình cửa hàng mỹ phẩm với ba nhóm người dùng: khách hàng, nhân viên và quản trị viên. Chức năng AI sử dụng thông tin do người dùng cung cấp và dữ liệu sản phẩm trong hệ thống để hỗ trợ tham khảo; không thực hiện chẩn đoán tình trạng da hoặc thay thế tư vấn chuyên môn. Việc kiểm đếm hàng thực tế và xác nhận chứng từ vẫn do nhân viên thực hiện.
+364 | Để thực hiện đề tài, em kết hợp nghiên cứu tài liệu, khảo sát các hệ thống liên quan, phân tích yêu cầu, thiết kế và xây dựng ứng dụng thử nghiệm. Hệ thống sử dụng ASP.NET Core MVC, Entity Framework Core và cơ sở dữ liệu SQL Server; tích hợp DeepSeek API, cổng thanh toán PayOS và thiết bị ESP32-S3. Phương pháp kiểm thử theo tình huống được sử dụng để đối chiếu hành vi của hệ thống với yêu cầu, tập trung vào chức năng nghiệp vụ, phân quyền, tính nhất quán của tồn kho, phản hồi AI và kết nối thiết bị. Kết quả được xem xét trong phạm vi dữ liệu và điều kiện thử nghiệm của đồ án.
+365 | Ngoài phần mở đầu, kết luận và tài liệu tham khảo, báo cáo gồm ba chương. Chương 1 – Tổng quan tài liệu trình bày bài toán, khảo sát các hệ thống liên quan và cơ sở lý thuyết, công nghệ sử dụng. Chương 2 – Phương pháp thực hiện trình bày yêu cầu, lựa chọn phương án, thiết kế hệ thống và các quy trình xử lý. Chương 3 – Cài đặt thử nghiệm, kết quả và đánh giá trình bày môi trường triển khai, kết quả xây dựng, kiểm thử và những hạn chế của hệ thống.
+366 | 
+367 | 
+368 | 
+369 | 
+370 | 
+371 | Chương 1: TỔNG QUAN TÀI LIỆU
+372 | Tổng quan về đề tài
+373 | 1.1.1 Bối cảnh và nhu cầu thực tế
+374 | - Sự phát triển của công nghệ thông tin và xu hướng chuyển đổi số đang đặt ra yêu cầu đổi mới phương thức kinh doanh, chăm sóc khách hàng và quản lý hàng hóa. Trong lĩnh vực mỹ phẩm, các cửa hàng không chỉ cần cung cấp sản phẩm đa dạng mà còn phải hỗ trợ khách hàng lựa chọn sản phẩm phù hợp, đồng thời kiểm soát hiệu quả hoạt động nhập xuất kho. Đây là hai nhu cầu có mối liên hệ trực tiếp, bởi quá trình tư vấn cần gắn với thông tin sản phẩm và khả năng đáp ứng hàng hóa thực tế.
+375 | - Đối với khách hàng, việc lựa chọn mỹ phẩm thường đòi hỏi cân nhắc nhiều yếu tố như loại da, nhu cầu chăm sóc, thành phần, công dụng và mức giá. Sự đa dạng của sản phẩm cùng lượng thông tin từ nhiều nguồn có thể khiến người dùng gặp khó khăn trong việc tìm hiểu và so sánh. Trong khi đó, hoạt động tư vấn trực tiếp phụ thuộc vào kiến thức, kinh nghiệm và thời gian phục vụ của nhân viên. Khi số lượng yêu cầu tăng, cửa hàng có thể khó duy trì tốc độ phản hồi và tính nhất quán của thông tin tư vấn.
+376 | - Từ thực tế đó, nhu cầu xây dựng một công cụ hỗ trợ tư vấn mỹ phẩm có khả năng tiếp nhận thông tin và phản hồi theo nhu cầu của từng khách hàng được đặt ra. Việc ứng dụng trí tuệ nhân tạo (AI) có thể hỗ trợ khai thác dữ liệu sản phẩm, giải đáp các câu hỏi thường gặp và đề xuất những lựa chọn để người dùng tham khảo. Để bảo đảm tính hữu ích, nội dung tư vấn cần dựa trên thông tin sản phẩm có nguồn gốc rõ ràng, đồng thời xác định giới hạn của hệ thống đối với những vấn đề cần đánh giá chuyên môn về da liễu.
+377 | - Bên cạnh nhu cầu tư vấn, quản lý nhập xuất kho là hoạt động thiết yếu đối với cửa hàng mỹ phẩm. Hàng hóa thường có nhiều chủng loại, thương hiệu, quy cách và thời hạn sử dụng khác nhau, đòi hỏi thông tin phải được ghi nhận và cập nhật đầy đủ. Nếu quá trình nhập liệu chủ yếu thực hiện thủ công hoặc dữ liệu được lưu trữ phân tán, việc theo dõi có thể phát sinh sai sót, chậm cập nhật số lượng tồn và mất thời gian khi kiểm kê, đối chiếu. Những hạn chế này có thể ảnh hưởng đến kế hoạch nhập hàng và khả năng đáp ứng nhu cầu mua sắm.
+378 | - Việc ứng dụng Internet vạn vật (IoT) vào quy trình nhập xuất kho mở ra hướng hỗ trợ ghi nhận và truyền dữ liệu từ thiết bị về hệ thống quản lý. Khi được tích hợp phù hợp, giải pháp này có thể giảm bớt thao tác nhập liệu, hỗ trợ theo dõi giao dịch và cập nhật biến động hàng hóa kịp thời. Tuy nhiên, hiệu quả của việc ứng dụng còn phụ thuộc vào độ tin cậy của thiết bị, kết nối và cơ chế kiểm tra dữ liệu trong quá trình vận hành.
+379 | - Như vậy, nhu cầu thực tế đặt ra là xây dựng một hệ thống vừa hỗ trợ tư vấn lựa chọn mỹ phẩm, vừa phục vụ quản lý nhập xuất kho trên nguồn dữ liệu thống nhất. Đây là cơ sở để thực hiện đề tài “Nghiên cứu ứng dụng AI trong tư vấn mỹ phẩm kết hợp IoT trong quản lý nhập xuất kho”, hướng đến hỗ trợ khách hàng tiếp cận thông tin phù hợp và nâng cao hiệu quả quản lý tại cửa hàng.
+380 | 1.1.2 Bài toán cần giải quyết 
+381 | - Từ bối cảnh và nhu cầu thực tế, đề tài đặt ra bài toán xây dựng hệ thống hỗ trợ tư vấn mỹ phẩm có ứng dụng trí tuệ nhân tạo, kết hợp công nghệ IoT trong quản lý nhập xuất kho. Hệ thống cần liên kết thông tin sản phẩm, nhu cầu của khách hàng và dữ liệu hàng hóa nhằm hỗ trợ quá trình tư vấn, tra cứu và quản lý trên một nền tảng thống nhất.
+382 | - Trước hết, đối với hoạt động tư vấn mỹ phẩm, bài toán cần giải quyết là tiếp nhận và xử lý những thông tin do khách hàng cung cấp như loại da, nhu cầu chăm sóc, mức giá mong muốn và các yếu tố liên quan đến việc lựa chọn sản phẩm. Trên cơ sở đó, hệ thống ứng dụng AI để hỗ trợ giải đáp thắc mắc và đề xuất sản phẩm từ danh mục hiện có. Nội dung phản hồi cần dễ hiểu, phù hợp với dữ liệu sản phẩm và có khả năng yêu cầu bổ sung thông tin khi nhu cầu của khách hàng chưa rõ ràng. Các gợi ý của hệ thống mang tính tham khảo, không thay thế chẩn đoán hoặc chỉ định của chuyên gia y tế.
+383 | - Đối với hoạt động quản lý kho, bài toán đặt ra là tổ chức lưu trữ và theo dõi thông tin hàng hóa, ghi nhận các nghiệp vụ nhập kho, xuất kho và cập nhật số lượng tồn tương ứng. Mỗi giao dịch cần có thông tin rõ ràng để phục vụ tra cứu, kiểm tra và đối chiếu. Hệ thống đồng thời cần kiểm soát tính hợp lệ của dữ liệu, hạn chế những trường hợp như nhập sai số lượng, ghi nhận trùng giao dịch hoặc xuất vượt số lượng tồn kho.
+384 | - Việc tích hợp IoT cần giải quyết yêu cầu kết nối thiết bị với phần mềm để hỗ trợ ghi nhận dữ liệu hàng hóa trong quá trình nhập và xuất kho. Dữ liệu từ thiết bị phải được tiếp nhận, kiểm tra và liên kết với đúng sản phẩm trước khi sử dụng trong nghiệp vụ quản lý. Bên cạnh đó, hệ thống cần có cơ chế xử lý khi mất kết nối, dữ liệu không hợp lệ hoặc thông tin được gửi lặp, nhằm hạn chế sai lệch số liệu tồn kho.
+385 | - Một yêu cầu xuyên suốt là bảo đảm sự thống nhất giữa chức năng tư vấn và chức năng quản lý hàng hóa. Thông tin được sử dụng để tư vấn cần gắn với danh mục sản phẩm đang được quản lý; giá bán và tình trạng còn hàng cần được tra cứu từ dữ liệu của hệ thống. Điều này giúp hạn chế việc đưa ra gợi ý dựa trên thông tin thiếu chính xác hoặc không còn phù hợp với khả năng cung cấp thực tế của cửa hàng.
+386 | - Ngoài các chức năng nghiệp vụ, hệ thống cần đáp ứng yêu cầu về giao diện dễ sử dụng, phân quyền truy cập và bảo vệ thông tin người dùng. Phạm vi xử lý dữ liệu phải phù hợp với vai trò của từng đối tượng sử dụng, đặc biệt đối với các thao tác làm thay đổi thông tin sản phẩm và số lượng hàng hóa.
+387 | - Như vậy, trọng tâm của đề tài là giải quyết hai nhóm bài toán có mối liên hệ với nhau: hỗ trợ khách hàng lựa chọn mỹ phẩm thông qua AI và hỗ trợ quản lý nhập xuất kho thông qua tích hợp IoT. Kết quả triển khai cần được kiểm thử và đánh giá dựa trên mức độ phù hợp của nội dung tư vấn, tính chính xác của việc ghi nhận giao dịch và khả năng đồng bộ dữ liệu giữa các thành phần trong hệ thống.
+388 | Khảo sát các hệ thống liên quan
+389 | - Việc khảo sát các hệ thống liên quan giúp xác định những chức năng đã được ứng dụng trong thực tế, đồng thời làm cơ sở lựa chọn hướng phát triển phù hợp cho đề tài. Nội dung khảo sát tập trung vào hai nhóm: hệ thống ứng dụng AI trong tư vấn mỹ phẩm và phần mềm quản lý bán hàng, nhập xuất kho. Các nhận xét dưới đây dựa trên tài liệu công khai của nhà cung cấp, chưa bao gồm việc kiểm thử trực tiếp toàn bộ chức năng của từng hệ thống.
+390 | 1.2.1 Các hệ thống hiện có
+391 | a) Hệ thống tư vấn mỹ phẩm L’Oréal Paris Beauty Genius
+392 | Beauty Genius là trợ lý làm đẹp ứng dụng AI của L’Oréal Paris, hỗ trợ người dùng trao đổi về nhu cầu chăm sóc da, trang điểm và chăm sóc tóc. Hệ thống cung cấp gợi ý sản phẩm và quy trình chăm sóc dựa trên thông tin tương tác cùng nguồn kiến thức của thương hiệu. Đây là ví dụ về việc sử dụng giao diện hội thoại để hỗ trợ khách hàng tìm hiểu và lựa chọn mỹ phẩm. Nguồn: L’Oréal Paris
+393 | Đối với đề tài, hệ thống này cung cấp hướng tham khảo về cách tiếp nhận nhu cầu và trình bày nội dung tư vấn. Tuy nhiên, các gợi ý được xây dựng trong phạm vi sản phẩm của L’Oréal Paris; việc áp dụng cho một cửa hàng có nhiều thương hiệu cần có nguồn dữ liệu và cơ chế lựa chọn sản phẩm tương ứng. Nguồn: L’Oréal Paris
+394 | b) Phần mềm quản lý cửa hàng mỹ phẩm KiotViet
+395 | KiotViet cung cấp giải pháp quản lý cửa hàng mỹ phẩm với các chức năng như quản lý sản phẩm theo thương hiệu, màu sắc, dung tích; theo dõi tồn kho và hạn sử dụng theo lô; hỗ trợ khuyến mại, lưu lịch sử mua hàng và báo cáo kinh doanh. Những chức năng này đáp ứng nhiều yêu cầu vận hành của cửa hàng mỹ phẩm. Nguồn: KiotViet
+396 | Trong phạm vi đề tài, KiotViet là hệ thống tham khảo về cách tổ chức dữ liệu hàng hóa và hỗ trợ quản lý. Tài liệu được khảo sát chưa mô tả cụ thể một quy trình kết hợp tư vấn mỹ phẩm bằng hội thoại AI với thiết bị IoT ghi nhận nhập xuất kho, nên chưa đủ cơ sở đánh giá khả năng này.
+397 | c) Phần mềm quản lý cửa hàng mỹ phẩm Sapo
+398 | Sapo hỗ trợ lưu trữ thông tin sản phẩm, giá bán, số lượng hàng hóa và quản lý tập trung lịch sử xuất nhập kho. Hệ thống cũng cung cấp chức năng quản lý khách hàng, chương trình khuyến mại và bán hàng trên nhiều kênh. Ngoài ra, Sapo giới thiệu khả năng sử dụng máy quét mã vạch hoặc điện thoại để hỗ trợ kiểm kê hàng hóa. Nguồn: Sapo
+399 | Sapo cung cấp hướng tham khảo về việc kết nối thao tác nhận dạng hàng hóa với phần mềm quản lý. Tuy nhiên, chức năng quét mã vạch chưa đủ để kết luận về một kiến trúc IoT cụ thể; việc đánh giá cần xem xét thêm cách thiết bị kết nối, truyền dữ liệu và xử lý giao dịch.
+400 | 1.2.2 So sánh và đánh giá
+401 | Dựa trên mục tiêu của đề tài, các hệ thống được so sánh theo chức năng tư vấn, quản lý hàng hóa và khả năng hỗ trợ ghi nhận dữ liệu từ thiết bị.
+402 | Tiêu chíL’Oréal Paris Beauty GeniusKiotVietSapoTrọng tâm chức năngTư vấn làm đẹp và đề xuất sản phẩmQuản lý bán hàng và vận hành cửa hàngQuản lý bán hàng và hàng hóa trên nhiều kênhTư vấn bằng hội thoại AICó mô tả trong tài liệuChưa xác định từ tài liệu khảo sátChưa xác định chức năng tư vấn mỹ phẩm chuyên biệt từ tài liệu khảo sátPhạm vi sản phẩmSản phẩm thuộc L’Oréal ParisDanh mục hàng hóa của cửa hàngDanh mục hàng hóa của cửa hàngQuản lý tồn khoKhông được đề cập trong tài liệu khảo sátCóCóTheo dõi hạn sử dụng theo lôKhông được đề cập trong tài liệu khảo sátCó mô tảCần khảo sát thêmHỗ trợ thiết bị ghi nhận hàng hóaKhông được đề cập trong tài liệu khảo sátCần khảo sát thêmCó mô tả sử dụng máy quét mã vạch hoặc điện thoạiNội dung tham khảo cho đề tàiTương tác và gợi ý sản phẩm bằng AITổ chức dữ liệu và nghiệp vụ quản lýQuản lý tập trung và hỗ trợ kiểm kê
+403 | Bảng 1.1. So sánh các hệ thống được khảo sát
+404 | Từ bảng so sánh, có thể nhận thấy các hệ thống có trọng tâm phát triển khác nhau. Beauty Genius cung cấp hướng tiếp cận về tư vấn và cá nhân hóa tương tác, trong khi KiotViet và Sapo cung cấp nhiều chức năng phục vụ quản lý hoạt động kinh doanh. Đây là những hướng tham khảo bổ sung cho nhau khi xây dựng MyPhamAI.
+405 | Đối với bài toán của đề tài, yêu cầu cần nghiên cứu là sự liên kết giữa nội dung tư vấn và dữ liệu hàng hóa thực tế. Sản phẩm được đề xuất cần có thông tin rõ ràng, thuộc danh mục đang quản lý và được kiểm tra tình trạng còn hàng. Đồng thời, dữ liệu ghi nhận từ thiết bị cần đi qua bước xác thực trước khi làm thay đổi số lượng tồn kho.
+406 | Qua đó, đề tài lựa chọn tập trung vào một quy trình tích hợp có phạm vi phù hợp với đồ án: tiếp nhận nhu cầu tư vấn, tra cứu sản phẩm, hỗ trợ đề xuất và quản lý biến động hàng hóa thông qua kết nối thiết bị. Đây là định hướng thiết kế rút ra từ quá trình khảo sát, chưa phải kết luận về mức độ vượt trội so với các giải pháp thương mại.
+407 | 1.2.3 Định hướng xây dựng hệ thống MyPhamAI
+408 | Trên cơ sở khảo sát, MyPhamAI được định hướng xây dựng thành hệ thống hỗ trợ tư vấn mỹ phẩm kết hợp quản lý nhập xuất kho, sử dụng nguồn dữ liệu sản phẩm thống nhất. Hệ thống tập trung vào các chức năng thiết yếu, phù hợp với phạm vi nghiên cứu và điều kiện triển khai của đồ án.
+409 | Thứ nhất, xây dựng và quản lý dữ liệu sản phẩm tập trung. Thông tin sản phẩm cần được tổ chức rõ ràng, bao gồm tên, thương hiệu, loại sản phẩm, công dụng, đối tượng sử dụng, giá bán và số lượng tồn. Những dữ liệu phục vụ tư vấn phải được kiểm tra nguồn gốc và có thể cập nhật khi thông tin sản phẩm thay đổi.
+410 | Thứ hai, ứng dụng AI để hỗ trợ tư vấn theo nhu cầu. Hệ thống hướng đến tiếp nhận thông tin do khách hàng cung cấp như loại da, mục đích sử dụng và ngân sách. Từ đó, thành phần AI hỗ trợ giải đáp và gợi ý sản phẩm dựa trên dữ liệu được cung cấp. Khi thông tin chưa đầy đủ, hệ thống cần hỏi bổ sung; khi không có dữ liệu phù hợp, hệ thống cần thể hiện rõ giới hạn của câu trả lời.
+411 | Thứ ba, hoàn thiện các nghiệp vụ quản lý nhập xuất kho. MyPhamAI cần hỗ trợ lập và tra cứu phiếu nhập, phiếu xuất, cập nhật tồn kho và lưu lịch sử giao dịch. Các thao tác phải được kiểm tra tính hợp lệ, đặc biệt đối với số lượng hàng hóa, trạng thái chứng từ và quyền thực hiện của người dùng.
+412 | Thứ tư, tích hợp thiết bị IoT vào quy trình ghi nhận hàng hóa. Thiết bị được định hướng hỗ trợ nhận dạng hoặc thu thập dữ liệu hàng hóa và truyền về hệ thống. Dữ liệu tiếp nhận cần được đối chiếu với danh mục sản phẩm, kiểm tra trùng lặp và xác nhận theo quy trình nghiệp vụ trước khi cập nhật tồn kho. Phương án thiết bị và giao thức kết nối cụ thể sẽ được lựa chọn trong giai đoạn thiết kế.
+413 | Thứ năm, liên kết kết quả tư vấn với thông tin kho. Hệ thống cần tra cứu giá bán và tình trạng còn hàng từ dữ liệu quản lý khi đưa ra đề xuất. Việc kiểm tra này nên được thực hiện bằng chức năng xử lý dữ liệu của phần mềm, giúp hạn chế tình trạng AI tự tạo thông tin về giá hoặc số lượng tồn.
+414 | Thứ sáu, bảo đảm khả năng sử dụng và đánh giá kết quả. Giao diện cần phù hợp với từng nhóm người dùng, kết hợp phân quyền đối với các chức năng quản trị và nghiệp vụ kho. Hệ thống được kiểm thử theo các tình huống tư vấn, nhập xuất hàng, truyền dữ liệu từ thiết bị và xử lý lỗi. Kết quả đánh giá tập trung vào mức độ phù hợp của gợi ý sản phẩm, tính chính xác của tồn kho và khả năng phối hợp giữa các thành phần.
+415 | Với định hướng trên, MyPhamAI hướng đến xây dựng một mô hình thử nghiệm thể hiện khả năng kết hợp AI và IoT trong hoạt động kinh doanh mỹ phẩm, đồng thời tạo cơ sở để tiếp tục hoàn thiện và mở rộng sau khi đánh giá thực nghiệm.
+416 | 1.3 Cơ sở lý thuyết
+417 | Đề tài được xây dựng trên cơ sở kết hợp kiến thức về thương mại điện tử, quản lý hoạt động kinh doanh và trí tuệ nhân tạo. Trong đó, thương mại điện tử cung cấp môi trường tương tác giữa khách hàng và cửa hàng; các nghiệp vụ quản lý bảo đảm tính nhất quán của dữ liệu sản phẩm, đơn hàng và tồn kho; trí tuệ nhân tạo hỗ trợ tiếp nhận nhu cầu và tư vấn lựa chọn mỹ phẩm. Những nội dung này là nền tảng để phân tích, thiết kế và xây dựng hệ thống MyPhamAI.
+418 | 1.3.1 Thương mại điện tử trong lĩnh vực mỹ phẩm 
+419 | a) Khái niệm thương mại điện tử
+420 | - Thương mại điện tử là hình thức thực hiện một phần hoặc toàn bộ hoạt động thương mại thông qua phương tiện điện tử và mạng viễn thông, đặc biệt là Internet. Các hoạt động có thể bao gồm giới thiệu sản phẩm, tìm kiếm thông tin, trao đổi với khách hàng, đặt hàng, thanh toán và hỗ trợ sau bán hàng.
+421 | - Trong mô hình doanh nghiệp bán hàng trực tiếp cho người tiêu dùng (Business to Consumer – B2C), hệ thống thương mại điện tử đóng vai trò kết nối cửa hàng với khách hàng. Thông qua website hoặc ứng dụng, người dùng có thể tìm hiểu sản phẩm và thực hiện các bước mua sắm mà không cần trực tiếp đến cửa hàng.
+422 | b) Đặc điểm của thương mại điện tử trong lĩnh vực mỹ phẩm
+423 | - Mỹ phẩm là nhóm hàng có nhiều thuộc tính ảnh hưởng đến quyết định lựa chọn, chẳng hạn như thương hiệu, thành phần, công dụng, dung tích, loại da phù hợp và giá bán. Một sản phẩm có thể phù hợp với nhu cầu của người này nhưng chưa phù hợp với người khác. Do đó, hệ thống bán mỹ phẩm trực tuyến cần trình bày thông tin có cấu trúc, giúp khách hàng tìm kiếm và đối chiếu các lựa chọn.
+424 | - Bên cạnh thông tin mô tả, hình ảnh và hướng dẫn sử dụng cũng có vai trò hỗ trợ người dùng hiểu rõ sản phẩm. Nội dung được cung cấp cần thống nhất với dữ liệu của nhà sản xuất hoặc nhà phân phối, tránh diễn giải vượt quá công dụng được công bố. Những yếu tố như nguồn gốc, hạn sử dụng và điều kiện bảo quản cũng cần được quan tâm trong quá trình quản lý hàng hóa.
+425 | - Hoạt động tư vấn là một thành phần hỗ trợ trải nghiệm mua sắm. Thông qua việc trao đổi về nhu cầu, ngân sách và đặc điểm làn da do khách hàng cung cấp, cửa hàng có thể giúp người dùng thu hẹp phạm vi lựa chọn. Khi được triển khai trên môi trường trực tuyến, chức năng này có thể được hỗ trợ bằng biểu mẫu, bộ lọc sản phẩm hoặc công cụ hội thoại.
+426 | c) Quy trình mua sắm trực tuyến
+427 | - Một quy trình mua sắm trực tuyến cơ bản gồm: khách hàng tìm kiếm và xem thông tin sản phẩm; lựa chọn sản phẩm vào giỏ hàng; cung cấp thông tin nhận hàng; lựa chọn phương thức thanh toán; xác nhận đặt hàng và theo dõi quá trình xử lý.
+428 | - Ở phía quản lý, cửa hàng tiếp nhận đơn, kiểm tra khả năng đáp ứng, xác nhận và tổ chức giao hàng. Các tình huống hủy đơn, giao hàng không thành công hoặc trả hàng cần được xử lý theo quy trình tương ứng để bảo đảm dữ liệu đơn hàng và tồn kho thống nhất.
+429 | - Đối với MyPhamAI, thương mại điện tử tạo môi trường để kết nối chức năng giới thiệu sản phẩm, tư vấn bằng AI và đặt hàng. Dữ liệu giữa các chức năng cần được liên kết nhằm hỗ trợ quá trình mua sắm và quản lý xuyên suốt.
+430 | 1.3.2 Quản lý sản phẩm, bán hàng và tồn kho
+431 | a) Quản lý sản phẩm
+432 | - Quản lý sản phẩm là quá trình tạo lập, lưu trữ, cập nhật và khai thác thông tin hàng hóa trong hệ thống. Mỗi sản phẩm cần có mã định danh để phân biệt và liên kết với các dữ liệu nghiệp vụ khác.
+433 | - Đối với mỹ phẩm, thông tin quản lý có thể bao gồm tên sản phẩm, thương hiệu, danh mục, thành phần, công dụng, hướng dẫn sử dụng, dung tích, giá bán và hình ảnh. Nếu cùng một dòng sản phẩm có nhiều dung tích hoặc màu sắc, hệ thống cần phân biệt từng biến thể để theo dõi giá và số lượng chính xác.
+434 | - Thông tin sản phẩm và thông tin lô hàng cần được tổ chức phù hợp. Một sản phẩm có thể được nhập nhiều lần, mỗi lần có số lô, ngày nhập hoặc hạn sử dụng khác nhau. Vì vậy, khi có yêu cầu quản lý theo lô, hạn sử dụng cần gắn với từng lô hàng thay vì chỉ lưu một giá trị chung cho toàn bộ sản phẩm.
+435 | b) Quản lý bán hàng
+436 | - Quản lý bán hàng bao gồm việc tiếp nhận và xử lý đơn, xác định giá trị giao dịch, theo dõi thanh toán và ghi nhận kết quả thực hiện. Một đơn hàng thường gồm thông tin khách hàng, địa chỉ nhận hàng, danh sách sản phẩm, số lượng, đơn giá và các khoản điều chỉnh liên quan.
+437 | - Trạng thái đơn hàng thể hiện tiến trình xử lý, chẳng hạn như chờ xác nhận, đã xác nhận, đang giao, hoàn thành hoặc đã hủy. Trạng thái thanh toán cần được theo dõi riêng vì việc thanh toán và giao hàng có thể diễn ra tại những thời điểm khác nhau.
+438 | - Giá bán tại thời điểm đặt hàng cần được lưu trong chi tiết đơn để bảo đảm khả năng tra cứu lịch sử. Việc thay đổi giá sản phẩm về sau không nên làm thay đổi giá trị của các giao dịch đã được xác nhận.
+439 | c) Quản lý nhập xuất và tồn kho
+440 | - Quản lý tồn kho là quá trình theo dõi lượng hàng đang được lưu giữ, ghi nhận các biến động và đối chiếu với số lượng thực tế. Hai nghiệp vụ cơ bản là nhập kho và xuất kho. Mỗi nghiệp vụ cần có chứng từ thể hiện thời điểm, người thực hiện, sản phẩm, số lượng và lý do phát sinh.
+441 | - Trong cùng một kỳ và phạm vi quản lý, số lượng tồn kho được xác định theo công thức:
+442 | Tồn cuối kỳ = Tồn đầu kỳ + Tổng nhập trong kỳ − Tổng xuất trong kỳ + Điều chỉnh tăng − Điều chỉnh giảm.
+443 | - Các khoản điều chỉnh có thể phát sinh khi kiểm kê hoặc xử lý chênh lệch và phải có căn cứ rõ ràng. Hàng trả lại hoặc hàng hư hỏng cũng cần được ghi nhận theo nghiệp vụ phù hợp để tránh tính trùng biến động.
+444 | - Trong bán hàng trực tuyến, cần phân biệt lượng hàng tồn thực tế với lượng hàng có thể tiếp tục bán. Nếu áp dụng cơ chế giữ hàng cho đơn đã xác nhận, số lượng khả dụng có thể được xác định như sau:Số lượng khả dụng = Số lượng tồn thực tế − Số lượng đang được giữ cho đơn hàng.
+445 | - Thời điểm giữ hàng, trừ kho và hoàn lại hàng phải được quy định thống nhất. Khi nhiều giao dịch diễn ra đồng thời, hệ thống cần kiểm tra và cập nhật dữ liệu trong một giao dịch cơ sở dữ liệu phù hợp để hạn chế xuất vượt tồn hoặc ghi nhận trùng.
+446 | d) Mối liên hệ giữa các nghiệp vụ
+447 | - Dữ liệu sản phẩm là cơ sở để lập đơn hàng và chứng từ nhập xuất. Quá trình xử lý bán hàng làm phát sinh nhu cầu giữ hoặc xuất hàng, trong khi nghiệp vụ nhập kho bổ sung khả năng cung cấp sản phẩm. Do đó, các chức năng cần sử dụng dữ liệu thống nhất và lưu được lịch sử thay đổi.
+448 | - Trong MyPhamAI, thiết bị IoT được định hướng hỗ trợ cung cấp dữ liệu đầu vào cho nghiệp vụ kho. Dữ liệu từ thiết bị cần được xác thực, đối chiếu với sản phẩm và kiểm tra trạng thái xử lý trước khi cập nhật số lượng.
+449 | 1.3.3 Trí tuệ nhân tạo và ứng dụng trong hệ thống
+450 | a) Khái niệm trí tuệ nhân tạo
+451 | - Trí tuệ nhân tạo (Artificial Intelligence – AI) là lĩnh vực nghiên cứu và phát triển các phương pháp giúp máy tính thực hiện những nhiệm vụ như nhận biết mẫu, xử lý ngôn ngữ, suy luận và hỗ trợ ra quyết định. Tùy bài toán, AI có thể sử dụng các phương pháp dựa trên luật, học máy hoặc mô hình học sâu.
+452 | - Trong hệ thống tư vấn mỹ phẩm, AI có thể hỗ trợ diễn giải câu hỏi, nhận diện nhu cầu và tạo phản hồi bằng ngôn ngữ tự nhiên. Hiệu quả của chức năng này phụ thuộc vào mô hình, chất lượng dữ liệu và cách tích hợp với các thành phần của hệ thống.
+453 | b) Xử lý ngôn ngữ tự nhiên và mô hình ngôn ngữ lớn
+454 | - Xử lý ngôn ngữ tự nhiên (Natural Language Processing – NLP) tập trung vào các phương pháp giúp máy tính xử lý ngôn ngữ của con người. Trong một cuộc hội thoại, NLP có thể hỗ trợ xác định ý định và trích xuất những thông tin như loại da, nhóm sản phẩm hoặc mức giá mong muốn.
+455 | - Mô hình ngôn ngữ lớn (Large Language Model – LLM) là mô hình được huấn luyện trên lượng dữ liệu văn bản lớn, có khả năng tạo phản hồi dựa trên nội dung đầu vào và ngữ cảnh được cung cấp. Tuy nhiên, phản hồi có thể chứa thông tin không chính xác hoặc thiếu căn cứ. Vì vậy, khả năng diễn đạt của mô hình cần đi kèm cơ chế kiểm tra dữ liệu.
+456 | c) Tư vấn dựa trên dữ liệu sản phẩm
+457 | - Một hướng tiếp cận phù hợp là truy xuất dữ liệu liên quan trước khi yêu cầu mô hình tạo câu trả lời. Khi khách hàng đặt câu hỏi, hệ thống xác định các điều kiện tìm kiếm, lấy thông tin sản phẩm phù hợp và cung cấp thông tin đó làm ngữ cảnh cho AI.
+458 | - Nếu kết hợp bước truy xuất với mô hình sinh ngôn ngữ, phương pháp này thường được gọi là sinh tăng cường truy xuất (Retrieval-Augmented Generation – RAG). Nguồn truy xuất có thể là cơ sở dữ liệu sản phẩm hoặc kho tài liệu đã được kiểm tra. Cách tiếp cận này giúp câu trả lời bám sát dữ liệu được cung cấp, nhưng vẫn cần đánh giá tính chính xác của kết quả.
+459 | d) Định hướng ứng dụng AI trong MyPhamAI
+460 | - Trong MyPhamAI, quy trình tư vấn được định hướng gồm các bước: tiếp nhận câu hỏi; xác định nhu cầu và thông tin còn thiếu; truy xuất sản phẩm đáp ứng điều kiện; tạo nội dung gợi ý; trình bày kết quả để khách hàng tham khảo.
+461 | - Các điều kiện có thể kiểm tra trực tiếp như giá bán, trạng thái kinh doanh và số lượng khả dụng cần được xử lý bằng chức năng truy vấn của phần mềm. AI đảm nhiệm vai trò diễn giải và hỗ trợ trao đổi trên cơ sở kết quả đó. Khi chưa đủ thông tin hoặc không tìm thấy sản phẩm phù hợp, hệ thống cần phản hồi rõ ràng và yêu cầu bổ sung khi cần thiết.
+462 | e) Nguyên tắc đánh giá chức năng AI
+463 | - Chức năng tư vấn cần được đánh giá theo mức độ đáp ứng nhu cầu, tính chính xác của thông tin sản phẩm, khả năng tuân thủ điều kiện tìm kiếm và mức độ rõ ràng của câu trả lời. Các tình huống kiểm thử nên bao gồm yêu cầu thiếu thông tin, ngân sách không phù hợp, sản phẩm hết hàng và câu hỏi ngoài phạm vi dữ liệu.
+464 | 1.4 Công nghệ và công cụ sử dụng
+465 | 1.4.1 Công nghệ xây dựng ứng dụng web
+466 | - Việc lựa chọn công nghệ cho MyPhamAI hướng đến đáp ứng các yêu cầu về xây dựng ứng dụng web, quản lý dữ liệu và tích hợp chức năng tư vấn mỹ phẩm bằng AI. Các thành phần cần phối hợp để bảo đảm dữ liệu được xử lý thống nhất, thuận tiện cho việc phát triển, kiểm thử và bảo trì hệ thống.
+467 | a) ASP.NET Core MVC và ngôn ngữ C#
+468 | ASP.NET Core là nền tảng phát triển ứng dụng web của Microsoft. Trong phương án xây dựng MyPhamAI, nền tảng này đảm nhiệm việc tiếp nhận yêu cầu từ người dùng, xử lý nghiệp vụ, truy cập dữ liệu và trả kết quả về giao diện. Ngôn ngữ C# được sử dụng để xây dựng các thành phần xử lý phía máy chủ.
+469 | Ứng dụng được tổ chức theo mô hình MVC (Model – View – Controller), gồm ba thành phần:
+470 | - Model: biểu diễn dữ liệu và các quy tắc liên quan đến nghiệp vụ.
+471 | - View: hiển thị thông tin và cung cấp giao diện tương tác.
+472 | - Controller: tiếp nhận yêu cầu, phối hợp với các thành phần xử lý và lựa chọn kết quả phản hồi.
+473 | Cách tổ chức này giúp phân chia trách nhiệm giữa giao diện, dữ liệu và điều phối yêu cầu. Những nghiệp vụ như quản lý sản phẩm, xử lý đơn hàng, nhập xuất kho và tư vấn AI có thể được tổ chức thành các nhóm chức năng để thuận tiện cho việc phát triển.
+474 | b) Razor View, HTML, CSS và JavaScript
+475 | Razor View hỗ trợ kết hợp mã C# với HTML để tạo nội dung giao diện dựa trên dữ liệu từ máy chủ. HTML được sử dụng để xây dựng cấu trúc trang; CSS định dạng màu sắc, phông chữ và bố cục; JavaScript xử lý các tương tác phía trình duyệt.
+476 | Trong MyPhamAI, các công nghệ này phục vụ xây dựng trang danh sách sản phẩm, chi tiết sản phẩm, giỏ hàng, giao diện tư vấn và các màn hình quản trị. Việc kiểm tra dữ liệu phía trình duyệt hỗ trợ người dùng nhập thông tin thuận tiện, đồng thời cần kết hợp kiểm tra phía máy chủ để bảo đảm tính hợp lệ của yêu cầu.
+477 | 1.4.2. Hệ quản trị cơ sở dữ liệu
+478 | a) SQL Server
+479 | SQL Server là hệ quản trị cơ sở dữ liệu quan hệ do Microsoft phát triển. Dữ liệu được tổ chức thành các bảng và liên kết thông qua khóa chính, khóa ngoại cùng các ràng buộc toàn vẹn.
+480 | Đối với MyPhamAI, mô hình dữ liệu quan hệ phù hợp để quản lý những nhóm thông tin như tài khoản, sản phẩm, danh mục, khách hàng, đơn hàng, phiếu nhập và phiếu xuất. Ví dụ, một đơn hàng có thể gồm nhiều dòng chi tiết; mỗi dòng liên kết với một sản phẩm và lưu số lượng, đơn giá tại thời điểm giao dịch.
+481 | 
+482 | Các ràng buộc dữ liệu giúp hạn chế những trường hợp như tham chiếu đến sản phẩm không tồn tại hoặc lưu trùng mã định danh. Cơ chế giao dịch được sử dụng khi nhiều thao tác cần hoàn thành cùng nhau, chẳng hạn ghi nhận chi tiết xuất kho và cập nhật số lượng tồn.
+483 | b) Entity Framework Core
+484 | Entity Framework Core là công cụ ánh xạ đối tượng – quan hệ, hỗ trợ ứng dụng .NET làm việc với cơ sở dữ liệu thông qua các lớp đối tượng. Thành phần DbContext quản lý quá trình truy vấn và ghi nhận thay đổi dữ liệu.
+485 | Công cụ này hỗ trợ khai báo quan hệ giữa các thực thể, truy vấn bằng LINQ và cập nhật cấu trúc cơ sở dữ liệu thông qua migration khi áp dụng phương pháp Code First. Việc sử dụng Entity Framework Core giúp giảm khối lượng mã truy cập dữ liệu lặp lại và thuận tiện khi điều chỉnh mô hình.
+486 | Đối với nghiệp vụ kho, các thao tác cập nhật vẫn cần có cơ chế kiểm tra số lượng và xử lý truy cập đồng thời. Việc sử dụng công cụ ánh xạ dữ liệu không tự động bảo đảm toàn bộ quy tắc nghiệp vụ.
+487 | 1.4.3. Công nghệ tích hợp trí tuệ nhân tạo
+488 | a) Tích hợp dịch vụ AI thông qua API
+489 | Chức năng tư vấn được định hướng tích hợp với dịch vụ mô hình ngôn ngữ thông qua API. Máy chủ tiếp nhận câu hỏi của người dùng, chuẩn bị dữ liệu cần thiết, gửi yêu cầu đến dịch vụ AI và xử lý nội dung phản hồi trước khi hiển thị.
+490 | Các yêu cầu và phản hồi có thể được trao đổi qua HTTPS với dữ liệu có cấu trúc, chẳng hạn JSON. Thông tin xác thực dịch vụ cần được quản lý tại phía máy chủ và cấu hình phù hợp với môi trường triển khai.
+491 | Cách tích hợp này cho phép ứng dụng sử dụng khả năng xử lý ngôn ngữ của mô hình có sẵn. Tuy nhiên, hệ thống cần xử lý các tình huống như phản hồi chậm, hết thời gian chờ hoặc dịch vụ tạm thời không khả dụng.
+492 | b) Kết hợp AI với dữ liệu sản phẩm
+493 | Để hỗ trợ tư vấn sát với danh mục của cửa hàng, hệ thống cần truy xuất thông tin sản phẩm liên quan đến nhu cầu trước khi tạo phản hồi. Dữ liệu cung cấp cho AI có thể gồm tên sản phẩm, công dụng, loại da phù hợp, giá bán và những lưu ý đã được xác minh.
+494 | Các điều kiện xác định được bằng dữ liệu, như khoảng giá và tình trạng còn hàng, cần được kiểm tra bằng chức năng của phần mềm. AI hỗ trợ diễn giải và trình bày gợi ý dựa trên kết quả truy xuất.
+495 | Nội dung hướng dẫn gửi đến mô hình cần xác định rõ phạm vi tư vấn, cách phản hồi khi thiếu thông tin và yêu cầu không tự tạo thông tin sản phẩm. Hiệu quả của cơ chế này phải được đánh giá bằng các tình huống kiểm thử cụ thể.
+496 | 1.4.4. Công cụ phát triển và kiểm thử
+497 | a) Công cụ phát triển
+498 | Visual Studio có thể được sử dụng để quản lý mã nguồn, lập trình C#, chạy ứng dụng và gỡ lỗi. Bộ công cụ .NET CLI hỗ trợ các thao tác như khôi phục thư viện, biên dịch và khởi chạy dự án.
+499 | SQL Server Management Studio hỗ trợ làm việc với cơ sở dữ liệu, thực hiện truy vấn và kiểm tra dữ liệu phát sinh trong quá trình vận hành. Git hỗ trợ quản lý phiên bản, theo dõi thay đổi và khôi phục mã nguồn khi cần thiết.
+500 | b) Công cụ kiểm thử
+501 | Công cụ dành cho nhà phát triển của trình duyệt hỗ trợ kiểm tra giao diện, lỗi JavaScript và các yêu cầu mạng. Postman hoặc công cụ tương đương có thể được sử dụng để gửi yêu cầu đến API và kiểm tra dữ liệu phản hồi.
+502 | Hoạt động kiểm thử MyPhamAI tập trung vào các nhóm chức năng:
+503 | - Sản phẩm và bán hàng: kiểm tra tìm kiếm, xem thông tin, giỏ hàng và xử lý đơn.
+504 | - Nhập xuất kho: kiểm tra số lượng hợp lệ, cập nhật tồn, hủy giao dịch và ngăn ghi nhận trùng.
+505 | - Tư vấn AI: kiểm tra mức độ phù hợp của gợi ý, tính chính xác của thông tin và cách xử lý câu hỏi thiếu dữ liệu.
+506 | - Kết nối IoT: kiểm tra tiếp nhận dữ liệu, nhận diện sản phẩm, gửi lặp và mất kết nối.
+507 | - Phân quyền: kiểm tra quyền truy cập và thực hiện thao tác của từng nhóm người dùng.
+508 | 
+509 | 
+510 | 
+511 | 
+512 | 
+513 | Chương 2: PHƯƠNG PHÁP THỰC HIỆN
+514 | 2.1 Phân tích yêu cầu hệ thống
+515 | - Phân tích yêu cầu là bước xác định đối tượng sử dụng, chức năng và các điều kiện vận hành mà hệ thống cần đáp ứng. Đối với MyPhamAI, nội dung phân tích tập trung vào ba nhóm hoạt động chính: hỗ trợ khách hàng tìm hiểu và lựa chọn mỹ phẩm; quản lý sản phẩm, bán hàng và nhập xuất kho; kết nối dịch vụ AI và thiết bị IoT.
+516 | - Các yêu cầu được xây dựng theo định hướng liên kết dữ liệu giữa các thành phần. Thông tin sử dụng trong tư vấn cần gắn với danh mục sản phẩm đang quản lý, trong khi các giao dịch nhập xuất phải được kiểm tra và ghi nhận để bảo đảm tính nhất quán của số lượng tồn kho.
+517 | 2.1.1. Các tác nhân sử dụng hệ thống
+518 | Tác nhân là người dùng hoặc hệ thống bên ngoài có tương tác với MyPhamAI. Các tác nhân được xác định theo vai trò và phạm vi thực hiện nghiệp vụ.
+519 | a) Khách truy cập
+520 | Khách truy cập là người chưa đăng nhập vào hệ thống. Tác nhân này có thể xem danh mục, tìm kiếm và tra cứu thông tin sản phẩm. Khách truy cập cũng có thể tiếp cận chức năng tư vấn theo phạm vi được cho phép và đăng ký tài khoản để sử dụng các chức năng cần xác thực.
+521 | b) Khách hàng
+522 | Khách hàng là người có tài khoản và đã đăng nhập. Ngoài các chức năng tra cứu sản phẩm, khách hàng có thể quản lý thông tin cá nhân, sử dụng giỏ hàng, đặt hàng và theo dõi lịch sử mua sắm của mình.
+523 | Trong quá trình tư vấn, khách hàng cung cấp nhu cầu, ngân sách và thông tin liên quan để hệ thống hỗ trợ lựa chọn sản phẩm. Khách hàng có trách nhiệm kiểm tra thông tin đơn trước khi xác nhận đặt hàng.
+524 | c) Nhân viên bán hàng
+525 | Nhân viên bán hàng thực hiện các công việc liên quan đến tiếp nhận và xử lý đơn hàng. Tác nhân này được phép tra cứu sản phẩm, kiểm tra tình trạng còn hàng, cập nhật tiến trình xử lý đơn và hỗ trợ khách hàng trong phạm vi được phân quyền.
+526 | d) Nhân viên kho
+527 | Nhân viên kho phụ trách các nghiệp vụ nhập hàng, xuất hàng, kiểm tra tồn kho và đối chiếu số lượng thực tế. Khi sử dụng thiết bị IoT, nhân viên kho kiểm tra dữ liệu được ghi nhận, bổ sung thông tin cần thiết và xác nhận chứng từ theo quy trình.
+528 | Vai trò nhân viên bán hàng và nhân viên kho có thể được giao cho cùng một người trong mô hình cửa hàng nhỏ, nhưng quyền thao tác vẫn cần được xác định rõ.
+529 | e) Quản trị viên
+530 | Quản trị viên chịu trách nhiệm quản lý tài khoản, phân quyền, danh mục và thông tin sản phẩm. Tác nhân này đồng thời theo dõi hoạt động của hệ thống, xem báo cáo và quản lý những cấu hình được cung cấp.
+531 | Các thao tác ảnh hưởng đến dữ liệu nghiệp vụ cần được kiểm soát và lưu lịch sử để phục vụ kiểm tra.
+532 | f) Dịch vụ AI
+533 | Dịch vụ AI là tác nhân bên ngoài tiếp nhận yêu cầu tư vấn do máy chủ gửi đến và trả về nội dung phản hồi. Dịch vụ này được cung cấp ngữ cảnh cần thiết để hỗ trợ giải đáp, diễn giải và đề xuất sản phẩm.
+534 | AI không được trực tiếp thay đổi giá bán, số lượng tồn kho hoặc trạng thái đơn hàng. Những thay đổi nghiệp vụ phải được thực hiện thông qua chức năng của MyPhamAI và quyền của người dùng tương ứng.
+535 | g) Thiết bị IoT
+536 | Thiết bị IoT hỗ trợ thu thập hoặc nhận dạng thông tin hàng hóa và truyền dữ liệu về hệ thống. Dữ liệu này là đầu vào phục vụ nghiệp vụ nhập xuất kho, cần được kiểm tra trước khi ghi nhận vào chứng từ.
+537 | 2.1.2. Yêu cầu chức năng
+538 | Các yêu cầu chức năng được phân chia theo nhóm nghiệp vụ như sau:
+539 | Mã yêu cầuNhóm chức năngNội dung yêu cầuCN01Quản lý tài khoảnCho phép đăng ký, đăng nhập, đăng xuất và cập nhật thông tin cá nhân; kiểm soát truy cập theo vai trò.CN02Tra cứu sản phẩmHiển thị danh sách, chi tiết sản phẩm; hỗ trợ tìm kiếm và lọc theo các thuộc tính được quản lý.CN03Tư vấn mỹ phẩm bằng AITiếp nhận câu hỏi, xác định nhu cầu, yêu cầu bổ sung thông tin và hỗ trợ đề xuất sản phẩm dựa trên dữ liệu hệ thống.CN04Quản lý giỏ hàngCho phép thêm, xóa sản phẩm, thay đổi số lượng và tính giá trị giỏ hàng theo dữ liệu hiện hành.CN05Đặt hàngTiếp nhận thông tin nhận hàng, kiểm tra sản phẩm, số lượng và giá trước khi tạo đơn.CN06Theo dõi đơn hàngCho phép khách hàng xem lịch sử, chi tiết và trạng thái các đơn thuộc tài khoản của mình.CN07Xử lý đơn hàngCho phép người có quyền xác nhận, cập nhật tiến trình và hủy đơn theo điều kiện nghiệp vụ.CN08Quản lý danh mục, sản phẩmHỗ trợ thêm, sửa, cập nhật trạng thái kinh doanh và quản lý thông tin phục vụ bán hàng, tư vấn.CN09Quản lý nhập khoLập, kiểm tra, xác nhận phiếu nhập và cập nhật tồn kho theo chứng từ hợp lệ.CN10Quản lý xuất khoLập, kiểm tra, xác nhận phiếu xuất; kiểm soát số lượng khả dụng trước khi xuất.CN11Tra cứu tồn khoHiển thị số lượng tồn và lịch sử nhập xuất theo sản phẩm, thời gian và điều kiện tìm kiếm.CN12Tiếp nhận dữ liệu IoTNhận dữ liệu từ thiết bị, xác thực nguồn gửi, đối chiếu sản phẩm và kiểm tra dữ liệu trùng lặp.CN13Thống kê, báo cáoTổng hợp tình hình bán hàng, nhập xuất và tồn kho theo dữ liệu đã ghi nhận.CN14Quản trị và phân quyềnQuản lý người dùng, quyền thao tác và các cấu hình thuộc phạm vi hệ thống.
+540 | Bảng 2.1. bảng yêu cầu chức năng được phân chia theo nhóm nghiệp vụ
+541 | Đối với chức năng tư vấn, nội dung phản hồi cần dựa trên thông tin sản phẩm có trong hệ thống. Giá bán và tình trạng còn hàng phải được tra cứu bằng chức năng xử lý dữ liệu, tránh để mô hình AI tự tạo các giá trị này. Khi không đủ dữ liệu, hệ thống cần thông báo rõ và đề nghị người dùng bổ sung thông tin nếu cần thiết.
+542 | Đối với chức năng kho, việc lưu nháp chứng từ không làm thay đổi số lượng tồn. Chỉ chứng từ được xác nhận hợp lệ mới phát sinh biến động hàng hóa. Các giao dịch đã được sử dụng cần được lưu lịch sử; việc ngừng kinh doanh sản phẩm không được làm mất dữ liệu của những giao dịch trước đó.
+543 | 2.1.3. Yêu cầu phi chức năng
+544 | a) Tính dễ sử dụng
+545 | Giao diện cần được trình bày rõ ràng, sử dụng thuật ngữ thống nhất và phù hợp với vai trò người dùng. Những thông tin như giá bán, số lượng, trạng thái đơn và kết quả xử lý phải dễ nhận biết.
+546 | Biểu mẫu cần có hướng dẫn nhập liệu và thông báo lỗi cụ thể. Các thao tác quan trọng như xác nhận xuất kho hoặc hủy chứng từ phải thể hiện rõ đối tượng và kết quả dự kiến trước khi thực hiện.
+547 | b) Hiệu năng
+548 | Các chức năng tra cứu cần hỗ trợ phân trang, lọc dữ liệu và truy vấn phù hợp để tránh tải toàn bộ danh sách khi dữ liệu tăng. Thời gian xử lý được đánh giá trong điều kiện kiểm thử xác định, có ghi nhận quy mô dữ liệu và số lượng yêu cầu đồng thời.
+549 | Đối với dịch vụ AI và thiết bị IoT, hệ thống cần có thời gian chờ giới hạn và thông báo trạng thái xử lý. Sự cố của dịch vụ bên ngoài không được làm gián đoạn các chức năng độc lập như xem sản phẩm hoặc tra cứu chứng từ.
+550 | c) Bảo mật và phân quyền
+551 | Hệ thống phải xác thực người dùng trước khi cho phép truy cập chức năng cần bảo vệ. Quyền thao tác được kiểm tra tại phía máy chủ; khách hàng chỉ được xem dữ liệu cá nhân và đơn hàng thuộc phạm vi của mình.
+552 | Mật khẩu cần được bảo vệ bằng cơ chế băm phù hợp. Khóa truy cập dịch vụ AI và thông tin xác thực thiết bị phải được quản lý phía máy chủ, tránh xuất hiện trong mã giao diện hoặc nội dung phản hồi.
+553 | Dữ liệu đầu vào cần được kiểm tra và xử lý phù hợp nhằm hạn chế truy cập trái phép, chèn mã và giả mạo yêu cầu.
+554 | d) Tính toàn vẹn và nhất quán dữ liệu
+555 | Các quan hệ giữa sản phẩm, đơn hàng và chứng từ kho phải được bảo đảm bằng ràng buộc dữ liệu. Những thao tác liên quan cần được thực hiện trong giao dịch để tránh tình trạng chứng từ đã ghi nhận nhưng tồn kho chưa được cập nhật, hoặc ngược lại.
+556 | Hệ thống phải kiểm soát trường hợp nhiều yêu cầu cùng tác động đến một sản phẩm và hạn chế việc ghi nhận lặp khi người dùng gửi lại yêu cầu hoặc thiết bị truyền lại dữ liệu.
+557 | e) Độ tin cậy và khả năng phục hồi
+558 | Khi phát sinh lỗi, hệ thống cần thông báo phù hợp và lưu thông tin phục vụ kiểm tra. Dữ liệu nghiệp vụ cần có phương án sao lưu và khôi phục.
+559 | Đối với kết nối IoT, cần phân biệt dữ liệu đã tiếp nhận với nghiệp vụ đã hoàn tất. Việc gửi lại dữ liệu sau khi mất kết nối không được tạo thêm một giao dịch đã được ghi nhận trước đó.
+560 | f) Khả năng bảo trì và mở rộng
+561 | Mã nguồn cần được tổ chức theo trách nhiệm của từng thành phần. Chức năng tư vấn AI, giao tiếp thiết bị và xử lý nghiệp vụ nên có ranh giới rõ ràng để thuận tiện khi sửa lỗi hoặc thay đổi nhà cung cấp dịch vụ.
+562 | g) Chất lượng nội dung tư vấn
+563 | Phản hồi cần rõ ràng, phù hợp với thông tin được cung cấp và thể hiện giới hạn khi chưa đủ căn cứ. Hệ thống không được trình bày gợi ý mỹ phẩm như kết luận chẩn đoán hoặc chỉ định điều trị. Dữ liệu cá nhân sử dụng cho tư vấn cần được giới hạn theo mục đích của chức năng.
+564 | 2.1.4. Quy trình nghiệp vụ
+565 | a) Quy trình tra cứu và tư vấn mỹ phẩm
+566 | 1. Khách hàng truy cập chức năng tra cứu hoặc tư vấn.
+567 | 2. Khách hàng nhập câu hỏi, nhu cầu và các điều kiện lựa chọn.
+568 | 3. Hệ thống kiểm tra nội dung, xác định thông tin đã có và thông tin còn thiếu.
+569 | 4. Nếu cần thiết, hệ thống yêu cầu khách hàng bổ sung dữ liệu.
+570 | 5. Hệ thống truy xuất các sản phẩm đáp ứng điều kiện và kiểm tra thông tin kinh doanh liên quan.
+571 | 6. Dữ liệu phù hợp được cung cấp cho dịch vụ AI để tạo nội dung tư vấn.
+572 | 7. Hệ thống xử lý phản hồi và hiển thị gợi ý kèm thông tin sản phẩm.
+573 | 8. Khách hàng tiếp tục trao đổi, xem chi tiết hoặc lựa chọn sản phẩm để mua.
+574 | Nếu không tìm thấy sản phẩm phù hợp, hệ thống thông báo kết quả và có thể đề nghị khách hàng điều chỉnh điều kiện tìm kiếm. Khi dịch vụ AI gặp lỗi, người dùng vẫn có thể sử dụng chức năng tra cứu thông thường.
+575 | b) Quy trình đặt hàng và xử lý đơn
+576 | 1. Khách hàng lựa chọn sản phẩm, thêm vào giỏ hàng và điều chỉnh số lượng.
+577 | 2. Hệ thống kiểm tra tình trạng kinh doanh, giá bán và số lượng khả dụng.
+578 | 3. Khách hàng cung cấp thông tin nhận hàng, lựa chọn phương thức thanh toán được hỗ trợ và xác nhận đặt hàng.
+579 | 4. Hệ thống tạo đơn, lưu thông tin giao dịch và thông báo kết quả.
+580 | 5. Nhân viên kiểm tra đơn và xác nhận khả năng đáp ứng.
+581 | 6. Khi xác nhận đơn, hệ thống giữ số lượng hàng tương ứng theo quy tắc đã thiết lập.
+582 | 7. Nhân viên chuẩn bị hàng; nghiệp vụ xuất kho được thực hiện và liên kết với đơn.
+583 | 8. Đơn được cập nhật theo tiến trình giao hàng và kết quả thực hiện.
+584 | Theo phương án này, việc giữ hàng làm giảm số lượng khả dụng nhưng chưa làm giảm tồn thực tế. Khi xuất kho được xác nhận, hệ thống giảm tồn thực tế và giải phóng lượng giữ tương ứng. Đơn bị hủy trước khi xuất kho phải được giải phóng lượng hàng đã giữ; trường hợp đã xuất cần thực hiện nghiệp vụ hoàn trả phù hợp.
+585 | c) Quy trình nhập kho có hỗ trợ IoT
+586 | 1. Nhân viên kho tiếp nhận hàng và kiểm tra chứng từ liên quan.
+587 | 2. Nhân viên tạo phiếu nhập ở trạng thái nháp.
+588 | 3. Thiết bị IoT ghi nhận thông tin nhận dạng hoặc dữ liệu hàng hóa trong phạm vi được thiết kế.
+589 | 4. Hệ thống xác thực thiết bị, kiểm tra dữ liệu và đối chiếu với danh mục sản phẩm.
+590 | 5. Nhân viên kiểm tra, bổ sung số lượng cùng thông tin lô, hạn sử dụng nếu có quản lý.
+591 | 6. Hệ thống kiểm tra tính hợp lệ của phiếu nhập.
+592 | 7. Nhân viên có quyền xác nhận chứng từ.
+593 | 8. Hệ thống lưu giao dịch, tăng tồn kho và ghi nhận người thực hiện, thời điểm xử lý.
+594 | Dữ liệu từ thiết bị không xác định được sản phẩm phải được đưa vào trạng thái chờ xử lý. Việc nhận dạng sản phẩm không mặc nhiên xác định số lượng; số lượng cần căn cứ vào khả năng thiết bị và kết quả kiểm tra thực tế.
+595 | d) Quy trình xuất kho có hỗ trợ IoT
+596 | 1. Nhân viên tạo phiếu xuất hoặc tiếp nhận yêu cầu xuất từ đơn hàng đã xác nhận.
+597 | 2. Nhân viên lựa chọn hàng và sử dụng thiết bị để hỗ trợ nhận dạng.
+598 | 3. Hệ thống đối chiếu dữ liệu với sản phẩm cần xuất.
+599 | 4. Nhân viên kiểm tra số lượng và các thông tin liên quan.
+600 | 5. Hệ thống kiểm tra lượng hàng được phép xuất, có xét đến phần đã giữ cho các đơn khác.
+601 | 6. Người có quyền xác nhận phiếu xuất.
+602 | 7. Hệ thống lưu chứng từ, cập nhật tồn kho và trạng thái liên quan trong cùng giao dịch.
+603 | 8. Kết quả được phản hồi để nhân viên tiếp tục bàn giao hàng.
+604 | Nếu thiếu hàng, sai sản phẩm hoặc dữ liệu chưa hợp lệ, hệ thống chưa cho phép hoàn tất chứng từ và thông báo nội dung cần xử lý.
+605 | e) Quy trình kiểm kê và xử lý chênh lệch
+606 | 1. Nhân viên xác định phạm vi kiểm kê và thời điểm đối chiếu.
+607 | 2. Hệ thống cung cấp số lượng ghi sổ theo phạm vi đã chọn.
+608 | 3. Nhân viên kiểm đếm thực tế, có thể sử dụng thiết bị hỗ trợ.
+609 | 4. Hệ thống tổng hợp chênh lệch giữa số lượng thực tế và số lượng ghi sổ, đồng thời xét các giao dịch phát sinh trong thời gian kiểm kê.
+610 | 5. Người có trách nhiệm kiểm tra nguyên nhân và đề xuất cách xử lý.
+611 | 6. Người có quyền phê duyệt điều chỉnh.
+612 | 7. Hệ thống ghi nhận chứng từ điều chỉnh và lưu căn cứ thay đổi.
+613 | f) Quy trình thống kê và báo cáo
+614 | Người có quyền lựa chọn loại báo cáo, khoảng thời gian và điều kiện lọc. Hệ thống tổng hợp dữ liệu từ các giao dịch đáp ứng trạng thái quy định, sau đó hiển thị kết quả để tra cứu và đối chiếu.
+615 | 2.2 Lựa chọn công nghệ và phương án thực hiện
+616 | Việc lựa chọn công nghệ và phương án thực hiện được xem xét dựa trên các yêu cầu về bán hàng trực tuyến, tư vấn mỹ phẩm bằng AI và quản lý nhập xuất kho có hỗ trợ thiết bị. Phương án cần bảo đảm khả năng liên kết dữ liệu, phù hợp với phạm vi đồ án và thuận tiện cho quá trình phát triển, kiểm thử.
+617 | Các tiêu chí lựa chọn gồm mức độ đáp ứng nghiệp vụ, khả năng tích hợp dịch vụ bên ngoài, tính nhất quán của dữ liệu, điều kiện triển khai và khả năng bảo trì. Trên cơ sở đó, đề tài xem xét các hướng giải quyết và xác định phương án thiết kế cho MyPhamAI.
+618 | 2.2.1 Các phương án giải quyết bài toán
+619 | a) Sử dụng các công cụ độc lập
+620 | Phương án này sử dụng một công cụ phục vụ bán hàng, một công cụ tư vấn và phần mềm hoặc bảng tính riêng để quản lý kho. Thông tin giữa các công cụ được trao đổi thủ công hoặc thông qua chức năng xuất, nhập dữ liệu.
+621 | Ưu điểm của phương án là có thể tận dụng các công cụ sẵn có và triển khai từng phần. Tuy nhiên, dữ liệu sản phẩm, đơn hàng và tồn kho có thể bị phân tán. Việc cập nhật tại nhiều nơi làm tăng khối lượng đối chiếu và có thể gây chậm đồng bộ. Chức năng tư vấn cũng khó kiểm tra tình trạng hàng hóa nếu không có kết nối với dữ liệu kho.
+622 | b) Sử dụng và mở rộng nền tảng có sẵn
+623 | Phương án này lựa chọn một nền tảng bán hàng hoặc quản lý cửa hàng, sau đó tích hợp thêm chức năng AI và kết nối thiết bị.
+624 | Hướng tiếp cận này giúp tận dụng các nghiệp vụ đã được cung cấp. Tuy nhiên, mức độ tùy chỉnh phụ thuộc vào khả năng mở rộng, API và điều kiện sử dụng của từng nền tảng. Việc thiết kế quy trình quét mã, báo hiệu qua ESP32 và kiểm soát cập nhật kho cần được đánh giá theo khả năng tích hợp thực tế.
+625 | c) Xây dựng ứng dụng web tích hợp
+626 | Phương án này xây dựng MyPhamAI thành một ứng dụng web, sử dụng dữ liệu tập trung cho sản phẩm, khách hàng, đơn hàng và chứng từ kho. Chức năng tìm kiếm, tư vấn AI, thanh toán PayOS và kết nối thiết bị được tích hợp thông qua các thành phần giao tiếp riêng.
+627 | 
+628 | Ưu điểm là có thể chủ động thiết kế quy trình và kiểm soát quan hệ giữa các nghiệp vụ. Thông tin dùng để tư vấn được truy xuất từ danh mục sản phẩm; việc xác nhận đơn và xuất hàng được liên kết với dữ liệu tồn kho.
+629 | Hạn chế là cần tự xây dựng, kiểm thử và bảo trì các chức năng. Do đó, phạm vi triển khai phải được xác định rõ, ưu tiên các nghiệp vụ chính trước khi mở rộng.
+630 | Tiêu chíCông cụ độc lậpMở rộng nền tảng có sẵnXây dựng ứng dụng tích hợpKhả năng triển khai ban đầuThuận lợi khi từng công cụ đã sẵn sàngPhụ thuộc cấu hình và tích hợpCần thời gian xây dựngQuản lý dữ liệuDễ phân tánPhụ thuộc nền tảng và kết nốiChủ động tổ chức tập trungTùy chỉnh nghiệp vụHạn chế ở khâu liên kếtTheo khả năng nền tảng cung cấpTheo yêu cầu thiết kếTích hợp AI và thiết bịCần cơ chế kết nối bổ sungPhụ thuộc API và quyền mở rộngChủ động xây dựng giao tiếpTrách nhiệm bảo trìTrải trên nhiều công cụChia sẻ với nhà cung cấpChủ yếu do bên phát triểnMức độ phù hợp với mục tiêu đồ ánPhù hợp để mô phỏng từng phầnPhù hợp nếu có điều kiện mở rộngPhù hợp để nghiên cứu toàn bộ quy trình
+631 | Bảng 2.2. So sánh các phương án thực hiện
+632 | Từ các phân tích trên, đề tài lựa chọn hướng xây dựng ứng dụng web tích hợp. Phương án này phù hợp với mục tiêu nghiên cứu sự phối hợp giữa bán hàng, tư vấn AI và quản lý kho, đồng thời tạo điều kiện đánh giá từng thành phần trong một quy trình thống nhất.
+633 | 2.2.2 Lựa chọn công nghệ
+634 | Việc lựa chọn công nghệ tập trung vào khả năng xây dựng ứng dụng, lưu trữ dữ liệu và kết nối các dịch vụ. Các thành phần trong phương án thiết kế được xác định như sau.
+635 | 
+636 | a) Công nghệ xây dựng ứng dụng web
+637 | ASP.NET Core MVC và ngôn ngữ C# được lựa chọn cho phần xử lý phía máy chủ. Mô hình MVC hỗ trợ tổ chức mã nguồn thành các thành phần dữ liệu, giao diện và điều phối yêu cầu. Các nghiệp vụ như đặt hàng, xác nhận chứng từ và cập nhật tồn kho được tổ chức trong các dịch vụ xử lý để hạn chế tập trung quá nhiều logic vào Controller.
+638 | Razor View kết hợp HTML, CSS và JavaScript được sử dụng để xây dựng giao diện. Cách tiếp cận này phù hợp với ứng dụng có nhiều màn hình biểu mẫu và chức năng quản trị, đồng thời cho phép bổ sung các tương tác như tìm kiếm, tư vấn và nhận kết quả quét.
+639 | b) Công nghệ lưu trữ và truy cập dữ liệu
+640 | Phương án cơ sở dữ liệu được đề xuất là SQL Server, kết hợp Entity Framework Core để truy cập dữ liệu từ ứng dụng .NET.
+641 | Cơ sở dữ liệu quan hệ phù hợp với các liên kết giữa khách hàng, đơn hàng, chi tiết đơn, sản phẩm và chứng từ kho. Các ràng buộc giúp kiểm soát dữ liệu tham chiếu, trong khi cơ chế giao dịch hỗ trợ xử lý những thay đổi cần hoàn thành cùng nhau.
+642 | Entity Framework Core được lựa chọn nhằm ánh xạ các thực thể, thực hiện truy vấn và quản lý thay đổi dữ liệu. Những nghiệp vụ quan trọng vẫn phải bổ sung kiểm tra trạng thái, điều kiện số lượng và cơ chế kiểm soát cập nhật đồng thời.
+643 | c) Công nghệ tích hợp AI
+644 | Hệ thống lựa chọn tích hợp mô hình ngôn ngữ thông qua API thay vì tự huấn luyện mô hình từ đầu. Hướng tiếp cận này phù hợp với phạm vi đồ án, cho phép tập trung vào cách chuẩn bị dữ liệu, xây dựng yêu cầu và đánh giá chất lượng phản hồi.
+645 | Chức năng AI được kết hợp với truy xuất dữ liệu sản phẩm. Các điều kiện như giá bán và lượng hàng khả dụng do phần mềm kiểm tra; mô hình hỗ trợ phân tích ngôn ngữ và diễn giải kết quả. Nhà cung cấp và phiên bản mô hình được xác định theo cấu hình triển khai, khả năng đáp ứng và kết quả thử nghiệm.
+646 | d) Công nghệ thanh toán và kết nối thiết bị
+647 | PayOS được lựa chọn để hỗ trợ thanh toán trực tuyến theo phạm vi chức năng đã xác định. Việc tạo giao dịch và xác minh kết quả được thực hiện tại máy chủ.
+648 | 
+649 | Thiết bị quét mã vạch hoặc camera phục vụ nhận dạng sản phẩm. ESP32 được sử dụng cho chức năng báo hiệu kết quả. Cơ chế giao tiếp cụ thể cần phù hợp với thiết bị triển khai và phải phân biệt được trạng thái nhận dạng với kết quả xác nhận nghiệp vụ kho.
+650 | e) Công cụ phát triển và kiểm thử
+651 | Nhóm công cụ phục vụ triển khai gồm môi trường lập trình .NET, công cụ quản lý cơ sở dữ liệu, Git và công cụ kiểm tra yêu cầu HTTP. Công cụ dành cho nhà phát triển của trình duyệt được sử dụng để kiểm tra giao diện, yêu cầu mạng và lỗi phía khách.
+652 | Việc kiểm thử được thực hiện theo các tình huống nghiệp vụ, chú trọng dữ liệu không hợp lệ, thao tác lặp, cập nhật đồng thời và lỗi kết nối dịch vụ bên ngoài.
+653 | 2.2.3. Lựa chọn phương án thiết kế
+654 | a) Kiến trúc ứng dụng tập trung, phân chia theo chức năng
+655 | MyPhamAI được định hướng xây dựng thành một ứng dụng triển khai tập trung, bên trong phân chia thành các nhóm chức năng như tài khoản, sản phẩm, bán hàng, kho, tư vấn AI và báo cáo.
+656 | Phương án này giúp giảm yêu cầu vận hành nhiều dịch vụ riêng trong phạm vi đồ án. Việc phân chia trách nhiệm trong mã nguồn vẫn cần được duy trì để thuận tiện khi kiểm thử và mở rộng.
+657 | Các thành phần logic gồm:
+658 | - Giao diện: tiếp nhận thao tác và hiển thị kết quả.
+659 | - Điều phối yêu cầu: kiểm tra dữ liệu đầu vào, xác thực và gọi chức năng xử lý.
+660 | - Xử lý nghiệp vụ: thực hiện quy tắc bán hàng, kho, thanh toán và tư vấn.
+661 | - Truy cập dữ liệu: truy vấn, lưu trữ và quản lý giao dịch.
+662 | - Tích hợp bên ngoài: giao tiếp với AI, PayOS và thiết bị.
+663 | b) Sử dụng dữ liệu sản phẩm thống nhất
+664 | Danh mục sản phẩm được sử dụng chung cho tra cứu, tư vấn, đặt hàng và quản lý kho. Giá tại thời điểm giao dịch được lưu trong chi tiết đơn, tránh thay đổi lịch sử khi giá hiện hành được cập nhật.
+665 | Nếu quản lý hàng theo lô, thông tin lô và hạn sử dụng được tổ chức riêng, liên kết với sản phẩm và chứng từ tương ứng.
+666 | c) Tách biệt trạng thái đơn hàng, thanh toán và kho
+667 | Trạng thái đơn phản ánh tiến trình thực hiện; trạng thái thanh toán phản ánh kết quả thu tiền; chứng từ kho phản ánh biến động hàng hóa. Ba nhóm thông tin có liên kết nhưng không thay thế nhau.
+668 | Theo phương án nghiệp vụ, đơn chờ xác nhận chưa giữ hàng. Khi xác nhận, hệ thống kiểm tra lại và giữ hàng; khi xuất kho, hệ thống giảm tồn thực tế và giải phóng lượng giữ tương ứng. Các bước phải có cơ chế kiểm soát đồng thời phù hợp.
+669 | d) Giới hạn quyền tác động của AI
+670 | AI hỗ trợ tìm kiếm và tư vấn, không trực tiếp thay đổi đơn hàng, thanh toán hoặc tồn kho. Kết quả phân tích của AI phải được kiểm tra trước khi sử dụng làm điều kiện truy vấn.
+671 | Việc chọn sản phẩm để mua và xác nhận giao dịch vẫn được thực hiện qua giao diện cùng các quy tắc nghiệp vụ của hệ thống.
+672 | e) Phân biệt dữ liệu thiết bị và chứng từ đã xác nhận
+673 | Kết quả quét chỉ cung cấp thông tin nhận dạng. Nhân viên cần kiểm tra sản phẩm, số lượng và xác nhận chứng từ theo quyền trước khi tồn kho thay đổi.
+674 | Lỗi báo hiệu ESP32 không làm thay đổi kết quả nghiệp vụ đã được lưu. Ngược lại, tín hiệu quét thành công không được hiểu là thao tác nhập hoặc xuất kho đã hoàn tất.
+675 | f) Kiểm soát lỗi và lưu lịch sử
+676 | Các giao dịch quan trọng cần được kiểm tra trạng thái và chống ghi nhận lặp. Lỗi trong quá trình lưu nhiều thay đổi liên quan phải được xử lý bằng cơ chế hoàn tác phù hợp.
+677 | Hệ thống lưu lịch sử đối với xác nhận đơn, thanh toán, nhập xuất và điều chỉnh kho. Những thông tin này hỗ trợ kiểm thử, đối chiếu dữ liệu và đánh giá kết quả triển khai.
+678 | 2.3 Thiết kế hệ thống
+679 | 2.3.1 Thiết kế tổng thể 
+680 | Hệ thống MyPhamAI được thiết kế theo kiến trúc ứng dụng web tập trung, phân chia thành các thành phần có trách nhiệm riêng. Các chức năng bán hàng, quản lý kho và tư vấn mỹ phẩm sử dụng nguồn dữ liệu thống nhất, đồng thời kết nối với dịch vụ AI, cổng thanh toán PayOS và thiết bị hỗ trợ nghiệp vụ kho.
+681 | Thiết kế tổng thể hướng đến bảo đảm tính nhất quán của dữ liệu, kiểm soát quyền truy cập và thuận tiện cho việc bảo trì. Các dịch vụ bên ngoài được kết nối thông qua thành phần tích hợp, giúp phần xử lý nghiệp vụ hạn chế phụ thuộc trực tiếp vào từng nhà cung cấp hoặc thiết bị.
+682 | 
+683 | a) Kiến trúc tổng thể của hệ thống
+684 | Các thành phần chính và quan hệ trao đổi dữ liệu được thể hiện trong sơ đồ sau:
+685 | 
+686 | Hình 2.1. Sơ đồ kiến trúc tổng thể hệ thống MyPhamAI.
+687 | Sơ đồ thể hiện sự phân chia theo trách nhiệm logic. Các thành phần có thể được tổ chức trong cùng một ứng dụng, không bắt buộc triển khai thành các dịch vụ độc lập.
+688 | b) Thành phần giao diện người dùng
+689 | Thành phần giao diện là nơi người dùng tương tác với hệ thống, được tổ chức theo các nhóm chức năng:
+690 | - Giao diện mua sắm: hiển thị sản phẩm, bài viết, tìm kiếm, tư vấn AI, giỏ hàng, đặt hàng và theo dõi đơn.
+691 | - Giao diện nhân viên: hỗ trợ xử lý đơn, trao đổi với khách hàng, quét mã và thực hiện nghiệp vụ kho.
+692 | - Giao diện quản trị: hỗ trợ quản lý người dùng, sản phẩm, danh mục, khuyến mãi, nội dung và báo cáo.
+693 | Giao diện có nhiệm vụ tiếp nhận thông tin, kiểm tra sơ bộ và hiển thị kết quả. Những quyết định ảnh hưởng đến giá trị giao dịch, quyền truy cập và tồn kho phải được kiểm tra tại máy chủ.
+694 | 
+695 | c) Thành phần điều phối yêu cầu, xác thực và phân quyền
+696 | Controller và các điểm tiếp nhận API nhận yêu cầu từ trình duyệt, dịch vụ hoặc thiết bị. Thành phần này kiểm tra định dạng dữ liệu, xác định người gửi và chuyển yêu cầu đến chức năng xử lý phù hợp.
+697 | Cơ chế xác thực xác định danh tính người dùng; cơ chế phân quyền kiểm soát phạm vi thao tác. Ví dụ, khách hàng chỉ được tra cứu đơn thuộc tài khoản của mình, còn xác nhận chứng từ kho phải do người có quyền thực hiện.
+698 | Đối với yêu cầu từ PayOS và thiết bị, hệ thống áp dụng cơ chế kiểm tra nguồn gửi tương ứng. Việc một điểm tiếp nhận có thể truy cập qua mạng không đồng nghĩa mọi dữ liệu gửi đến đều được chấp nhận.
+699 | d) Thành phần xử lý nghiệp vụ
+700 | Các quy tắc chính được tổ chức thành những nhóm xử lý sau:
+701 | Nhóm thành phầnTrách nhiệmTài khoản và người dùngQuản lý thông tin tài khoản, địa chỉ, trạng thái và quyền sử dụng.Sản phẩm và nội dungQuản lý danh mục, thông tin sản phẩm, bài viết và dữ liệu phục vụ tra cứu.Giỏ hàng và đơn hàngKiểm tra giỏ hàng, tính giá trị đơn, áp dụng khuyến mãi, xử lý trạng thái và phối hợp thanh toán.Nhập xuất và tồn khoKiểm tra chứng từ, giữ hàng, ghi nhận biến động và đối chiếu tồn kho.Tìm kiếm và tư vấn AIChuẩn bị dữ liệu, gọi dịch vụ AI và xử lý kết quả tìm kiếm, tư vấn.Thống kê và dự báoTổng hợp dữ liệu theo điều kiện và cung cấp kết quả phục vụ theo dõi, lập kế hoạch.
+702 | Bảng 2.3. bảng thành phần nghiệp vụ
+703 | Các nhóm chức năng phối hợp thông qua quy tắc nghiệp vụ đã xác định. Chẳng hạn, xác nhận đơn hàng phải kiểm tra lượng khả dụng và giữ hàng; xuất kho cho đơn phải liên kết đúng lượng đã giữ để tránh tính trùng.
+704 | e) Thành phần truy cập và lưu trữ dữ liệu
+705 | Thành phần truy cập dữ liệu thực hiện truy vấn, lưu thay đổi và quản lý giao dịch với cơ sở dữ liệu. Các nhóm dữ liệu chính bao gồm:
+706 | - Tài khoản, vai trò và địa chỉ khách hàng.
+707 | - Danh mục, sản phẩm và nội dung.
+708 | - Giỏ hàng, sản phẩm yêu thích, đơn hàng và chi tiết đơn.
+709 | - Giao dịch thanh toán và khuyến mãi.
+710 | - Chứng từ nhập xuất, dữ liệu kiểm kê và thông tin giữ hàng.
+711 | - Đánh giá, trao đổi hỗ trợ và nhật ký hoạt động.
+712 | Cơ sở dữ liệu sử dụng các khóa và ràng buộc để bảo đảm quan hệ giữa những nhóm dữ liệu. Những thay đổi cần hoàn thành cùng nhau được thực hiện trong giao dịch, kết hợp kiểm soát cập nhật đồng thời.
+713 | Dữ liệu giao dịch cần phản ánh thông tin tại thời điểm phát sinh. Ví dụ, đơn giá được lưu trong chi tiết đơn thay vì chỉ tham chiếu giá hiện hành của sản phẩm.
+714 | f) Thành phần tích hợp dịch vụ AI
+715 | Thành phần tích hợp AI tiếp nhận yêu cầu từ chức năng tìm kiếm hoặc tư vấn, chuẩn bị nội dung trao đổi và gọi dịch vụ bên ngoài.
+716 | Đối với tìm kiếm, kết quả phân tích được chuyển thành các điều kiện truy vấn đã kiểm tra. Đối với tư vấn, hệ thống truy xuất dữ liệu liên quan và cung cấp làm ngữ cảnh để tạo phản hồi. Giá bán và tình trạng còn hàng được xác định từ cơ sở dữ liệu của MyPhamAI.
+717 | Khóa API được quản lý phía máy chủ. Thành phần tích hợp cần xử lý lỗi kết nối, giới hạn thời gian chờ và phản hồi không hợp lệ, tránh làm gián đoạn các chức năng độc lập của ứng dụng.
+718 | g) Thành phần tích hợp thanh toán PayOS
+719 | Thành phần thanh toán đảm nhiệm việc gửi yêu cầu tạo giao dịch, tiếp nhận kết quả và đối chiếu với đơn hàng. Hệ thống chỉ cập nhật thanh toán thành công sau khi xác minh dữ liệu theo cơ chế của cổng thanh toán.
+720 | Kết quả thanh toán và trạng thái thực hiện đơn được lưu riêng. Một giao dịch đã thanh toán chưa đồng nghĩa đơn đã được xuất kho hoặc giao thành công. Khi nhận thông báo lặp, hệ thống phải nhận diện giao dịch đã xử lý để tránh ghi nhận nhiều lần.
+721 | h) Thành phần kết nối thiết bị
+722 | Thiết bị quét mã vạch hoặc camera cung cấp mã nhận dạng cho ứng dụng. Tùy loại thiết bị, dữ liệu có thể được nhập qua giao diện hoặc gửi đến điểm tiếp nhận phù hợp. Sau khi đối chiếu danh mục, hệ thống hiển thị sản phẩm và cung cấp trạng thái báo hiệu cho ESP32.
+723 | Kết quả nhận dạng, trạng thái báo hiệu và kết quả nghiệp vụ được phân biệt rõ:
+724 | - Nhận dạng thành công: mã được đối chiếu với sản phẩm.
+725 | - Báo hiệu: ESP32 thể hiện trạng thái xử lý bằng cơ chế thiết bị được thiết kế.
+726 | - Nghiệp vụ thành công: chứng từ đã được xác nhận và dữ liệu kho được cập nhật hợp lệ.
+727 | Do đó, tín hiệu quét thành công không thay thế bước xác nhận nhập xuất kho. Khi thiết bị báo hiệu mất kết nối, giao diện vẫn cần thể hiện kết quả để nhân viên kiểm tra.
+728 | i) Nguyên tắc phối hợp giữa các thành phần
+729 | Một yêu cầu thông thường được xử lý theo trình tự: tiếp nhận, xác thực và phân quyền, kiểm tra dữ liệu, thực hiện nghiệp vụ, truy cập dữ liệu hoặc gọi dịch vụ cần thiết, sau đó trả kết quả.
+730 | Các giao dịch quan trọng phải kiểm tra lại trạng thái trước khi ghi nhận. Hệ thống không duy trì giao dịch cơ sở dữ liệu kéo dài trong thời gian chờ khách hàng thanh toán hoặc chờ dịch vụ AI phản hồi. Việc xử lý kết quả từ bên ngoài được thực hiện ở bước riêng, có đối chiếu và kiểm soát yêu cầu lặp.
+731 | 2.3.2 Sơ đồ Use Case tổng quát
+732 | Sơ đồ Use Case tổng quát mô tả các chức năng chính của MyPhamAI và mối liên hệ giữa hệ thống với các tác nhân. Phạm vi hệ thống bao gồm hoạt động bán mỹ phẩm trực tuyến, tư vấn và tìm kiếm bằng AI, quản lý nhập xuất kho, hỗ trợ khách hàng và quản trị. Ngoài các tác nhân người dùng, hệ thống còn tương tác với cổng thanh toán PayOS, dịch vụ AI và các thiết bị hỗ trợ nghiệp vụ kho.
+733 | 
+734 | Hình 2.2. Sơ đồ Use Case tổng quát của hệ thống MyPhamAI.
+735 | a) Các tác nhân tham gia hệ thống
+736 | Các tác nhân và vai trò được xác định theo sơ đồ như sau:
+737 | STTTác nhânVai trò1Khách vãng laiTruy cập hệ thống để xem, tìm kiếm sản phẩm, tìm kiếm bằng AI, xem bài viết và đăng ký tài khoản.2Khách hàngSử dụng các chức năng tra cứu, tư vấn, quản lý thông tin cá nhân và thực hiện các hoạt động mua sắm.3Nhân viênXử lý đơn hàng, hỗ trợ trực tuyến, quét mã vạch, thực hiện nghiệp vụ kho và theo dõi tồn kho, dự báo.4Quản trị viênQuản lý người dùng, sản phẩm, danh mục, dữ liệu kho, khuyến mãi, nội dung và theo dõi thống kê, nhật ký.5Cổng thanh toán PayOSPhối hợp xử lý thanh toán trực tuyến và cung cấp kết quả thanh toán cho hệ thống.6Dịch vụ AIHỗ trợ chức năng tìm kiếm bằng AI và tư vấn lựa chọn mỹ phẩm.7Thiết bị quét mã vạch/cameraCung cấp dữ liệu nhận dạng mã vạch phục vụ thao tác của nhân viên.8Thiết bị ESP32Tương tác với hệ thống để cung cấp trạng thái báo hiệu kết quả quét.
+738 | Bảng 2.4. Bảng tác nhân và vai trò
+739 | b) Nhóm chức năng dành cho khách vãng lai và khách hàng
+740 | Khách vãng lai có thể tiếp cận thông tin thông qua chức năng xem, tìm kiếm sản phẩm và xem bài viết. Chức năng tìm kiếm bằng AI hỗ trợ người dùng diễn đạt nhu cầu bằng ngôn ngữ tự nhiên. Người dùng có thể đăng ký tài khoản và đăng nhập để sử dụng các chức năng dành cho khách hàng.
+741 | Khách hàng được sử dụng chức năng tư vấn mỹ phẩm bằng AI để trao đổi về nhu cầu và tham khảo các gợi ý sản phẩm. Bên cạnh đó, khách hàng có thể quản lý tài khoản, địa chỉ nhận hàng, giỏ hàng và danh sách sản phẩm yêu thích.
+742 | Trong quá trình mua sắm, khách hàng thực hiện đặt hàng, lựa chọn phương thức COD hoặc PayOS và thanh toán theo phương thức tương ứng. Sau khi đặt hàng, khách hàng có thể theo dõi, yêu cầu hủy đơn theo điều kiện nghiệp vụ và đánh giá sản phẩm. Chức năng trao đổi hỗ trợ trực tuyến tạo kênh liên hệ giữa khách hàng với nhân viên khi cần giải đáp hoặc hỗ trợ xử lý vấn đề.
+743 | c) Nhóm chức năng dành cho nhân viên
+744 | Nhân viên tham gia xử lý đơn hàng và trao đổi hỗ trợ trực tuyến với khách hàng. Đối với hoạt động kho, nhân viên thực hiện nhập hàng, xuất hàng và kiểm kê; đồng thời tra cứu tồn kho và xem thông tin dự báo để hỗ trợ lập kế hoạch hàng hóa.
+745 | Chức năng quét mã vạch được sử dụng để hỗ trợ nhận dạng sản phẩm. Thiết bị quét mã vạch hoặc camera cung cấp dữ liệu đầu vào, giúp nhân viên giảm thao tác nhập mã thủ công. Dữ liệu nhận dạng cần được đối chiếu với danh mục và kiểm tra trong từng nghiệp vụ trước khi ghi nhận thay đổi hàng hóa.
+746 | d) Nhóm chức năng dành cho quản trị viên
+747 | Quản trị viên thực hiện quản lý người dùng và các dữ liệu phục vụ hoạt động của hệ thống, gồm sản phẩm, danh mục, dữ liệu kho, khuyến mãi và nội dung.
+748 | Chức năng thống kê cung cấp thông tin tổng hợp để theo dõi hoạt động kinh doanh và quản lý. Nhật ký hoạt động hỗ trợ tra cứu các thao tác đã được ghi nhận, phục vụ kiểm tra và xác định nguyên nhân khi phát sinh vấn đề.
+749 | e) Các chức năng tích hợp với hệ thống bên ngoài
+750 | Cổng thanh toán PayOS liên kết với chức năng thanh toán trực tuyến và tiếp nhận kết quả thanh toán. Kết quả nhận được cần được kiểm tra tính hợp lệ và đối chiếu với giao dịch tương ứng trước khi cập nhật trạng thái thanh toán.
+751 | 
+752 | Dịch vụ AI tham gia hai chức năng: tìm kiếm bằng AI và tư vấn mỹ phẩm bằng AI. Trong đó, tìm kiếm hỗ trợ xác định sản phẩm theo yêu cầu được diễn đạt bằng ngôn ngữ tự nhiên; tư vấn hỗ trợ trao đổi và trình bày các gợi ý dựa trên nhu cầu cùng dữ liệu sản phẩm.
+753 | Nhóm thiết bị hỗ trợ kho gồm thiết bị quét mã vạch/camera và ESP32. Thiết bị quét mã vạch/camera phục vụ thu nhận thông tin nhận dạng; ESP32 tham gia báo hiệu kết quả quét theo trạng thái do hệ thống xử lý.
+754 | f) Các mối quan hệ trong sơ đồ
+755 | Đường liên kết giữa tác nhân và Use Case thể hiện sự tham gia của tác nhân vào chức năng tương ứng. Các tác nhân nằm ngoài đường bao, còn các Use Case nằm trong phạm vi hệ thống MyPhamAI.
+756 | Use Case “Áp dụng mã giảm giá” có quan hệ mở rộng «extend» với Use Case “Đặt hàng”. Quan hệ này thể hiện việc áp dụng mã giảm giá là hành vi tùy chọn, phát sinh khi khách hàng sử dụng mã và đáp ứng các điều kiện khuyến mãi. Khách hàng vẫn có thể hoàn thành đặt hàng mà không áp dụng mã.
+757 | Sơ đồ tổng quát là cơ sở để lựa chọn các Use Case cần đặc tả chi tiết, xác định quyền của từng tác nhân và xây dựng các luồng xử lý ở những phần tiếp theo.
+758 | Đặc tả các Use Case chính
+759 | Dựa trên sơ đồ Use Case tổng quát, các chức năng chính được đặc tả nhằm xác định tác nhân tham gia, điều kiện thực hiện, luồng xử lý và kết quả mong đợi. Nội dung đặc tả tập trung vào các nghiệp vụ mua sắm, tìm kiếm và tư vấn bằng AI, thanh toán trực tuyến, xử lý đơn hàng và quản lý kho.
+760 | Use Case đăng nhập
+761 | Đặc tả use caseTên Use Case: Đăng nhậpActor: Khách hàng, nhân viên, quản trị viênMô tả: Cho phép người dùng xác thực tài khoản để sử dụng các chức năng theo quyền được cấp.Tiền điều kiện: Người dùng có tài khoản hợp lệ và chưa đăng nhập.Hậu điều kiện: Đăng nhập thành công, phiên làm việc được thiết lập và người dùng được truy cập các chức năng phù hợp.Luồng sự kiện chínhActorHệ thống1. Chọn chức năng “Đăng nhập”.2. Hiển thị biểu mẫu đăng nhập.3. Nhập thông tin tài khoản và nhấn “Đăng nhập”.4. Kiểm tra dữ liệu, thông tin xác thực và trạng thái tài khoản.5. Thiết lập phiên đăng nhập và chuyển đến trang phù hợp.Luồng sự kiện thay thếTình huốngMô tả4.1. Thiếu thông tin bắt buộcThông báo trường còn thiếu và yêu cầu bổ sung.4.2. Sai thông tin xác thựcThông báo đăng nhập không thành công và cho phép nhập lại.4.3. Tài khoản bị khóaTừ chối đăng nhập và thông báo tài khoản không được phép hoạt động.
+762 | Bảng 2.5. Bảng đặc tả use case đăng nhập
+763 | Đặc tả Use Case tìm kiếm bằng AI
+764 | Đặc tả use caseTên Use Case: Tìm kiếm bằng AIActor: Khách vãng lai, khách hàng; dịch vụ AI hỗ trợ xử lýMô tả: Cho phép người dùng tìm kiếm sản phẩm bằng cách mô tả nhu cầu bằng ngôn ngữ tự nhiên.Tiền điều kiện: Người dùng truy cập được chức năng tìm kiếm bằng AI.Hậu điều kiện: Hiển thị danh sách sản phẩm phù hợp hoặc thông báo không tìm thấy kết quả.Luồng sự kiện chínhActorHệ thống1. Chọn chức năng “Tìm kiếm bằng AI”.2. Hiển thị khu vực nhập yêu cầu tìm kiếm.3. Nhập nhu cầu và gửi yêu cầu.4. Kiểm tra nội dung và gửi yêu cầu phân tích đến dịch vụ AI.5. Tiếp nhận kết quả phân tích, kiểm tra các điều kiện tìm kiếm và truy vấn sản phẩm.6. Hiển thị danh sách sản phẩm phù hợp.7. Chọn xem chi tiết sản phẩm hoặc điều chỉnh yêu cầu.Luồng sự kiện thay thếTình huốngMô tả4.1. Nội dung trống hoặc chưa rõYêu cầu nhập hoặc bổ sung thông tin tìm kiếm.4.2. Dịch vụ AI gặp lỗiThông báo và cho phép thử lại hoặc sử dụng tìm kiếm thông thường.5.1. Không có sản phẩm phù hợpThông báo không tìm thấy và đề nghị điều chỉnh điều kiện.
+765 | Bảng 2.6. bảng đặc tả use case tìm kiếm bằng AI
+766 | Đặc tả Use Case nhận tư vấn mỹ phẩm bằng AI
+767 | Đặc tả use caseTên Use Case: Nhận tư vấn mỹ phẩm bằng AIActor: Khách hàng; dịch vụ AI hỗ trợ xử lýMô tả: Hỗ trợ giải đáp và gợi ý mỹ phẩm dựa trên nhu cầu của khách hàng cùng dữ liệu sản phẩm.Tiền điều kiện: Khách hàng đã đăng nhập và truy cập được chức năng tư vấn.Hậu điều kiện: Nội dung tư vấn được hiển thị; không tự động tạo đơn hoặc thay đổi tồn kho.Luồng sự kiện chínhActorHệ thống1. Mở chức năng tư vấn mỹ phẩm bằng AI.2. Hiển thị giao diện hội thoại.3. Nhập câu hỏi, nhu cầu hoặc thông tin lựa chọn sản phẩm.4. Kiểm tra thông tin và truy xuất dữ liệu sản phẩm liên quan.5. Gửi câu hỏi cùng ngữ cảnh cần thiết đến dịch vụ AI.6. Tiếp nhận, xử lý phản hồi và hiển thị nội dung tư vấn.7. Tiếp tục trao đổi hoặc xem sản phẩm được gợi ý.Luồng sự kiện thay thếTình huốngMô tả4.1. Thiếu thông tinĐặt câu hỏi bổ sung để làm rõ nhu cầu.4.2. Không có sản phẩm đáp ứngThông báo giới hạn của danh mục và đề nghị điều chỉnh nhu cầu.5.1. Câu hỏi vượt phạm viNêu rõ giới hạn tư vấn, không đưa ra kết luận chẩn đoán hoặc chỉ định điều trị.6.1. Dịch vụ AI không phản hồiThông báo lỗi và cho phép gửi lại yêu cầu.
+768 | Bảng 2.7 bảng đặc tả use case nhận tư vấn mỹ phẩm bằng AI
+769 | Đặc tả Use Case đặt hàng
+770 | Đặc tả use caseTên Use Case: Đặt hàngActor: Khách hàngMô tả: Cho phép khách hàng tạo đơn từ giỏ hàng và lựa chọn phương thức COD hoặc PayOS.Tiền điều kiện: Khách hàng đã đăng nhập; giỏ hàng có sản phẩm.Hậu điều kiện: Đơn hàng và chi tiết đơn được lưu với thông tin giao dịch tại thời điểm đặt hàng.Luồng sự kiện chínhActorHệ thống1. Mở giỏ hàng và chọn đặt hàng.2. Kiểm tra sản phẩm, giá bán, số lượng khả dụng và hiển thị thông tin đặt hàng.3. Nhập hoặc chọn địa chỉ nhận hàng, lựa chọn COD hoặc PayOS.4. Kiểm tra thông tin và hiển thị tổng giá trị đơn.5. Kiểm tra và xác nhận đặt hàng.6. Kiểm tra lại dữ liệu, lưu đơn và chi tiết đơn.7. Hiển thị kết quả; chuyển sang thanh toán trực tuyến nếu chọn PayOS.Luồng sự kiện thay thếTình huốngMô tả2.1. Không đủ hàngThông báo và yêu cầu điều chỉnh số lượng.2.2. Giá bán thay đổiHiển thị giá mới để khách hàng kiểm tra trước khi xác nhận.4.1. Thông tin nhận hàng chưa hợp lệYêu cầu sửa hoặc bổ sung.4.2. Áp dụng mã giảm giáThực hiện Use Case mở rộng “Áp dụng mã giảm giá” và tính lại giá trị đơn nếu mã hợp lệ.6.1. Yêu cầu gửi lặpKiểm tra để hạn chế tạo nhiều đơn từ cùng một yêu cầu.
+771 | Bảng 2.8 bảng đặc tả use case đặt hàng
+772 | Đặc tả Use Case áp dụng mã giảm giá
+773 | Đặc tả use caseTên Use Case: Áp dụng mã giảm giáActor: Khách hàngMô tả: Cho phép khách hàng sử dụng mã khuyến mãi trong quá trình đặt hàng. Đây là Use Case mở rộng của “Đặt hàng”.Tiền điều kiện: Khách hàng đang đặt hàng và đơn có đủ dữ liệu để kiểm tra điều kiện khuyến mãi.Hậu điều kiện: Nếu mã hợp lệ, giá trị giảm được áp dụng và tổng tiền được cập nhật; nếu không hợp lệ, đơn vẫn có thể tiếp tục mà không dùng mã.Luồng sự kiện chínhActorHệ thống1. Nhập mã giảm giá và chọn “Áp dụng”.2. Kiểm tra sự tồn tại, thời hạn, giới hạn sử dụng và điều kiện áp dụng.3. Tính giá trị giảm theo quy tắc khuyến mãi.4. Cập nhật tổng tiền và hiển thị kết quả.5. Tiếp tục xác nhận đặt hàng.Luồng sự kiện thay thếTình huốngMô tả2.1. Mã không tồn tại hoặc hết hạnThông báo mã không hợp lệ.2.2. Đơn chưa đáp ứng điều kiệnThông báo điều kiện chưa đạt.2.3. Mã hết lượt sử dụngTừ chối áp dụng và cập nhật lại kết quả khi xác nhận đơn.4.1. Giỏ hàng thay đổiKiểm tra lại mã và tính lại giá trị giảm.
+774 | Bảng 2.9 bảng đặc tả use case áp dụng mã giảm giá
+775 | Đặc tả Use Case thanh toán trực tuyến qua Payos
+776 | Đặc tả use caseTên Use Case: Thanh toán trực tuyến qua PayOSActor: Khách hàng, cổng thanh toán PayOSMô tả: Cho phép khách hàng thanh toán trực tuyến và hệ thống tiếp nhận, xác minh kết quả giao dịch.Tiền điều kiện: Đơn tồn tại, được phép thanh toán và chưa thanh toán thành công.Hậu điều kiện: Trạng thái thanh toán được cập nhật theo kết quả đã xác minh và thông tin giao dịch được lưu.Luồng sự kiện chínhActorHệ thống1. Khách hàng chọn thanh toán qua PayOS.2. Kiểm tra đơn và gửi yêu cầu tạo giao dịch đến PayOS.3. PayOS trả thông tin thanh toán.4. Hiển thị thông tin hoặc chuyển đến giao diện thanh toán.5. Khách hàng thực hiện thanh toán.6. PayOS cung cấp kết quả giao dịch.7. Xác minh nguồn gửi, mã giao dịch, đơn hàng và số tiền.8. Cập nhật trạng thái thanh toán và hiển thị kết quả.Luồng sự kiện thay thếTình huốngMô tả2.1. Không tạo được giao dịchThông báo và cho phép thử lại.5.1. Khách hàng hủy hoặc giao dịch hết hạnChưa ghi nhận thanh toán thành công.7.1. Kết quả chưa xác địnhGiữ trạng thái chờ xác minh.7.2. Dữ liệu không khớpKhông cập nhật đã thanh toán; lưu thông tin để kiểm tra.8.1. Nhận thông báo lặpKhông ghi nhận giao dịch thành công nhiều lần.
+777 | Bảng 2.10 .bảng đặc tả use case thanh toán trực tuyến qua PayOS
+778 | Đặc tả Use Case xử lý đơn hàng
+779 | Đặc tả use caseTên Use Case: Xử lý đơn hàngActor: Nhân viênMô tả: Cho phép nhân viên kiểm tra, xác nhận và cập nhật tiến trình thực hiện đơn.Tiền điều kiện: Nhân viên đã đăng nhập, có quyền xử lý; đơn hàng tồn tại.Hậu điều kiện: Trạng thái đơn và dữ liệu liên quan được cập nhật nhất quán; lịch sử xử lý được lưu.Luồng sự kiện chínhActorHệ thống1. Chọn chức năng xử lý đơn hàng.2. Hiển thị danh sách đơn.3. Chọn một đơn để kiểm tra.4. Hiển thị chi tiết đơn, thanh toán và tình trạng hàng hóa.5. Chọn xác nhận đơn.6. Kiểm tra trạng thái, lượng khả dụng; xác nhận và giữ hàng theo quy tắc quản lý.7. Tổ chức chuẩn bị, xuất hàng và cập nhật tiến trình giao hàng.8. Kiểm tra chuyển trạng thái, lưu kết quả và lịch sử thao tác.Luồng sự kiện thay thếTình huốngMô tả6.1. Không đủ hàngChưa xác nhận đơn và thông báo để nhân viên xử lý.6.2. Đơn đã được cập nhậtYêu cầu tải lại dữ liệu trước khi tiếp tục.7.1. Hủy đơn trước khi xuấtKiểm tra điều kiện hủy và giải phóng lượng đã giữ.7.2. Hàng đã xuất cần hoàn trảThực hiện nghiệp vụ hoàn trả theo thực tế; không tự động cộng tồn chỉ bằng đổi trạng thái.
+780 | Bảng 2.11. bảng đặc tả use case xử lý đơn hàng
+781 | Đặc tả Use Case nhập, xuất và kiểm kê kho
+782 | Đặc tả use caseTên Use Case: Nhập, xuất và kiểm kê khoActor: Nhân viênMô tả: Cho phép lập chứng từ nhập, xuất và ghi nhận kết quả kiểm kê hàng hóa.Tiền điều kiện: Nhân viên đã đăng nhập, có quyền thực hiện nghiệp vụ; sản phẩm được quản lý trong hệ thống.Hậu điều kiện: Chứng từ được lưu; tồn kho chỉ thay đổi khi nghiệp vụ được xác nhận hợp lệ.Luồng sự kiện chínhActorHệ thống1. Chọn nghiệp vụ nhập, xuất hoặc kiểm kê.2. Hiển thị biểu mẫu tương ứng.3. Chọn sản phẩm hoặc sử dụng kết quả quét mã vạch.4. Hiển thị thông tin sản phẩm và số lượng liên quan.5. Nhập số lượng và thông tin chứng từ; với kiểm kê, nhập số lượng thực tế.6. Kiểm tra dữ liệu; kiểm tra lượng được phép xuất hoặc tính chênh lệch kiểm kê.7. Kiểm tra và xác nhận theo quyền được cấp.8. Ghi nhận chứng từ, cập nhật tồn theo nghiệp vụ và lưu lịch sử trong cùng giao dịch.Luồng sự kiện thay thếTình huốngMô tả4.1. Không tìm thấy sản phẩmYêu cầu kiểm tra mã hoặc danh mục.6.1. Số lượng không hợp lệThông báo và yêu cầu sửa.6.2. Không đủ lượng được phép xuấtTừ chối xác nhận phiếu xuất.7.1. Kiểm kê có chênh lệchYêu cầu xác định nguyên nhân và phê duyệt điều chỉnh theo quyền.8.1. Chứng từ đã xác nhậnKhông cập nhật tồn lần thứ hai.8.2. Lỗi ghi dữ liệuHoàn tác các thay đổi của giao dịch.
+783 | Bảng 2.12 .bảng đặc tả use case nhập, xuất và kiểm kê kho
+784 | Đặc tả Use Case quét mã vạch
+785 | Đặc tả use caseTên Use Case: Quét mã vạchActor: Nhân viên, thiết bị quét mã vạch/camera; ESP32 hỗ trợ báo hiệu kết quảMô tả: Hỗ trợ nhận dạng sản phẩm và cung cấp trạng thái kết quả quét cho thiết bị báo hiệu.Tiền điều kiện: Nhân viên mở chức năng quét; thiết bị cần thiết sẵn sàng.Hậu điều kiện: Kết quả nhận dạng được hiển thị; trạng thái báo hiệu được cung cấp cho ESP32; chưa tự động thay đổi tồn kho.Luồng sự kiện chínhActorHệ thống1. Nhân viên kích hoạt chức năng quét.2. Sẵn sàng tiếp nhận dữ liệu mã vạch.3. Thiết bị quét hoặc camera thu nhận và cung cấp mã.4. Kiểm tra mã và đối chiếu danh mục sản phẩm.5. Hiển thị kết quả, cung cấp trạng thái cho ESP32 để báo hiệu.6. Nhân viên kiểm tra và sử dụng kết quả trong nghiệp vụ đang thực hiện.Luồng sự kiện thay thếTình huốngMô tả3.1. Không đọc được mãYêu cầu quét lại hoặc nhập mã thủ công.4.1. Mã không tồn tạiThông báo không tìm thấy sản phẩm.4.2. Nhận dữ liệu lặp ngoài dự kiếnKiểm tra trước khi thêm dòng hoặc tăng số lượng.5.1. ESP32 mất kết nốiVẫn hiển thị kết quả trên giao diện và thông báo tình trạng thiết bị.
+786 | Bảng 2.13 bảng đặc tả use case quét mã vạch
+787 | 2.3.3 Bảng cơ sở dữ liệu
+788 | Cơ sở dữ liệu MyPhamAI được tổ chức theo mô hình quan hệ, phục vụ lưu trữ thông tin người dùng, sản phẩm, đơn hàng, thanh toán, nhập xuất kho và các dữ liệu hỗ trợ tư vấn mỹ phẩm. Các bảng được liên kết thông qua khóa định danh nhằm bảo đảm khả năng truy xuất và đối chiếu giữa các nghiệp vụ.
+789 | Phần này trình bày danh sách đầy đủ các bảng nghiệp vụ trong sơ đồ và đặc tả những bảng chính. Hai bảng kỹ thuật sysdiagrams và __EFMigrationsHistory được trình bày riêng vì không trực tiếp lưu dữ liệu nghiệp vụ.
+790 | Trong các bảng đặc tả, PK là khóa chính, FK là khóa ngoại. Những thông tin như khả năng nhận giá trị NULL, giá trị mặc định, chỉ mục và quy tắc xóa liên quan cần được đối chiếu với cấu trúc cơ sở dữ liệu thực tế vì chưa thể hiện đầy đủ trong hình.
+791 | a) Danh sách các bảng cơ sở dữ liệu
+792 | STTTên bảngChức năng1NguoiDungsLưu tài khoản, thông tin cá nhân, vai trò và trạng thái người dùng.2DiaChiGiaoHangsLưu các địa chỉ nhận hàng của người dùng.3SanPhamsLưu thông tin mô tả, giá bán và trạng thái sản phẩm.4DanhMucsPhân loại sản phẩm theo danh mục.5ThuongHieusLưu thông tin thương hiệu sản phẩm.6HinhAnhSanPhamsLưu hình ảnh và thứ tự hiển thị của sản phẩm.7LoaiDasLưu danh sách loại da.8SanPhamLoaiDasLiên kết sản phẩm với các loại da phù hợp.9ThanhPhansLưu thông tin thành phần mỹ phẩm.10SanPhamThanhPhansLiên kết sản phẩm với các thành phần.11CongDungsLưu danh sách công dụng của sản phẩm.12SanPhamCongDungsLiên kết sản phẩm với các công dụng.13GioHangsLưu thông tin giỏ hàng của người dùng.14ChiTietGioHangsLưu sản phẩm, số lượng và đơn giá trong giỏ hàng.15SanPhamYeuThichsLưu danh sách sản phẩm được người dùng yêu thích.16DonHangsLưu thông tin đặt hàng, giao nhận, tổng tiền và trạng thái đơn.17ChiTietDonHangsLưu các sản phẩm và giá trị từng dòng trong đơn hàng.18ThanhToansLưu giao dịch và kết quả thanh toán của đơn hàng.19MaGiamGiasLưu mã giảm giá và điều kiện áp dụng.20LichSuSuDungMaGiamGiasTheo dõi việc sử dụng mã giảm giá theo người dùng và đơn hàng.21DanhGiasLưu điểm đánh giá và nhận xét sản phẩm của khách hàng.22KhosLưu thông tin các kho hàng.23NhaCungCapsLưu thông tin nhà cung cấp.24LoSanPhamsQuản lý lô sản phẩm, ngày sản xuất, hạn sử dụng và giá nhập.25TonKhosLưu số lượng tồn của từng lô tại từng kho.26PhieuNhapsLưu thông tin chung của chứng từ nhập kho.27ChiTietPhieuNhapsLưu sản phẩm, lô, số lượng và giá trị nhập của từng dòng chứng từ.28PhieuXuatsLưu thông tin chung của chứng từ xuất kho.29ChiTietPhieuXuatsLưu sản phẩm, lô và số lượng xuất.30PhieuKiemKesLưu thông tin chung và trạng thái đợt kiểm kê.31ChiTietKiemKesLưu số lượng hệ thống, số lượng thực tế và chênh lệch kiểm kê.32LichSuTonKhosGhi nhận biến động số lượng hàng hóa và chứng từ liên quan.33KetQuaDuBaoTonKhosLưu kết quả dự báo nhu cầu và đề xuất nhập hàng.34CuocTroChuyensQuản lý phiên hội thoại và thông tin phân công hỗ trợ.35TinNhansLưu nội dung tin nhắn trong từng cuộc trò chuyện.36AnhTinNhansLưu thông tin tệp ảnh đính kèm tin nhắn.37BaiVietsLưu nội dung bài viết và thông tin tác giả.38BannersQuản lý hình ảnh quảng bá, liên kết và thời gian hiển thị.39NhatKyHoatDongsGhi nhận các thao tác quan trọng của người dùng.
+793 | Bảng 2.14. Danh sách các bảng nghiệp vụ của MyPhamAI.
+794 | b) Đặc tả các bảng chính
+795 | Bảng NguoiDungs
+796 | Bảng lưu thông tin tài khoản và vai trò sử dụng hệ thống. Dữ liệu người dùng được liên kết với đơn hàng, địa chỉ, hội thoại và các chứng từ do nhân viên thực hiện.
+797 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh người dùng.TenDangNhapnvarchar(50)—Tên đăng nhập.Emailnvarchar(150)—Địa chỉ thư điện tử.MatKhauMaHoanvarchar(MAX)—Giá trị mật khẩu đã được xử lý bảo vệ; không lưu mật khẩu thuần.HoTennvarchar(100)—Họ tên người dùng.SoDienThoainvarchar(20)—Số điện thoại liên hệ.VaiTronvarchar(30)—Vai trò sử dụng hệ thống.DangHoatDongbit—Trạng thái hoạt động của tài khoản.NgayTaodatetime2—Thời điểm tạo tài khoản.NgayCapNhatdatetime2—Thời điểm cập nhật thông tin.
+798 | Bảng 2.15. bảng cơ sở dữ liệu người dùng
+799 | Bảng SanPhams
+800 | Bảng lưu dữ liệu trung tâm về sản phẩm, được sử dụng trong tra cứu, tư vấn, bán hàng và quản lý kho.
+801 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh sản phẩm.MaSanPhamnvarchar(50)—Mã quản lý sản phẩm.MaVachnvarchar(100)—Mã vạch phục vụ nhận dạng.TenSanPhamnvarchar(255)—Tên sản phẩm.DuongDannvarchar(300)—Đường dẫn định danh sản phẩm trên website.DanhMucIdintFKTham chiếu bảng DanhMucs.ThuongHieuIdintFKTham chiếu bảng ThuongHieus.MoTaNgannvarchar(500)—Nội dung giới thiệu ngắn.MoTaChiTietnvarchar(MAX)—Nội dung mô tả chi tiết.ThanhPhannvarchar(MAX)—Thông tin thành phần dạng văn bản.HuongDanSuDungnvarchar(MAX)—Hướng dẫn sử dụng sản phẩm.XuatXunvarchar(150)—Thông tin xuất xứ.DungTichnvarchar(100)—Dung tích hoặc quy cách sản phẩm.DonVinvarchar(50)—Đơn vị tính.GiaBandecimal(18,2)—Giá bán được lưu cho sản phẩm.GiaKhuyenMaidecimal(18,2)—Giá khuyến mãi theo cấu hình.GiaNhapThamKhaodecimal(18,2)—Giá nhập tham khảo.MucTonToiThieuint—Ngưỡng tồn tối thiểu phục vụ theo dõi hàng hóa.TrangThainvarchar(30)—Trạng thái sản phẩm.NoiBatbit—Đánh dấu sản phẩm nổi bật.SanPhamMoibit—Đánh dấu sản phẩm mới.DaXoabit—Đánh dấu xóa mềm.NgayTaodatetime2—Thời điểm tạo dữ liệu.NgayCapNhatdatetime2—Thời điểm cập nhật dữ liệu.
+802 | Bảng 2.16. bảng cơ sở dữ liệu sản phẩm
+803 | Bảng DonHangs
+804 | Bảng lưu thông tin chung của đơn hàng. Thông tin người nhận được lưu tại đơn để phản ánh dữ liệu giao nhận tại thời điểm đặt hàng.
+805 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh đơn hàng.MaDonHangnvarchar(50)—Mã đơn phục vụ tra cứu.NguoiDungIdintFKTham chiếu người đặt hàng trong NguoiDungs.MaGiamGiaIdintFKTham chiếu mã giảm giá áp dụng trong MaGiamGias.HoTenNguoiNhannvarchar(100)—Họ tên người nhận.SoDienThoainvarchar(20)—Số điện thoại nhận hàng.DiaChiGiaoHangnvarchar(500)—Địa chỉ giao hàng của đơn.TamTinhdecimal(18,2)—Giá trị hàng hóa trước các khoản điều chỉnh.TienGiamdecimal(18,2)—Giá trị giảm của đơn.PhiVanChuyendecimal(18,2)—Phí vận chuyển.TongTiendecimal(18,2)—Tổng giá trị cần thanh toán.PhuongThucThanhToannvarchar(30)—Phương thức thanh toán được lựa chọn.TrangThaiThanhToannvarchar(30)—Trạng thái thanh toán của đơn.TrangThaiDonHangnvarchar(30)—Trạng thái xử lý đơn hàng.GhiChunvarchar(1000)—Ghi chú liên quan.NgayTaodatetime2—Thời điểm tạo đơn.NgayCapNhatdatetime2—Thời điểm cập nhật đơn.
+806 | Bảng 2.17. bảng cơ sở dữ liệu đơn hàng
+807 | Bảng ChiTietDonHangs.
+808 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh dòng chi tiết.DonHangIdintFKTham chiếu bảng DonHangs.SanPhamIdintFKTham chiếu bảng SanPhams.TenSanPhamnvarchar(255)—Tên sản phẩm tại thời điểm ghi nhận đơn.SoLuongint—Số lượng đặt mua.DonGiadecimal(18,2)—Đơn giá áp dụng cho dòng hàng.ThanhTiendecimal(18,2)—Giá trị của dòng hàng.
+809 | Bảng 2.18. bảng cơ sở dữ liệu chi tiết đơn hàng
+810 | Việc lưu tên và đơn giá tại chi tiết đơn giúp bảo toàn thông tin giao dịch khi dữ liệu sản phẩm được cập nhật về sau.
+811 | Bảng ThanhToans
+812 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh bản ghi thanh toán.DonHangIdintFKTham chiếu bảng DonHangs.NhaCungCapnvarchar(50)—Nhà cung cấp dịch vụ thanh toán.MaGiaoDichnvarchar(150)—Mã giao dịch dùng để đối chiếu.SoTiendecimal(18,2)—Số tiền của giao dịch.TrangThainvarchar(30)—Trạng thái thanh toán.PhuongThucnvarchar(50)—Phương thức thanh toán.DuongDanThanhToannvarchar(1000)—Đường dẫn thực hiện thanh toán.NgayThanhToandatetime2—Thời điểm thanh toán được ghi nhận.NgayTaodatetime2—Thời điểm tạo bản ghi.
+813 | Bảng 2.19. bảng cơ sở dữ liệu thanh toán
+814 | Bảng hỗ trợ theo dõi giao dịch riêng với trạng thái xử lý đơn. Các cập nhật cần kiểm soát mã giao dịch để tránh ghi nhận lặp.
+815 | Bảng MaGiamGias
+816 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh khuyến mãi.Manvarchar(50)—Mã giảm giá nhập khi đặt hàng.LoaiGiamnvarchar(20)—Hình thức giảm giá.GiaTriGiamdecimal(18,2)—Giá trị giảm theo loại đã xác định.GiaTriDonToiThieudecimal(18,2)—Giá trị đơn tối thiểu để áp dụng.MucGiamToiDadecimal(18,2)—Giới hạn số tiền được giảm.NgayBatDaudatetime2—Thời điểm bắt đầu áp dụng.NgayKetThucdatetime2—Thời điểm kết thúc áp dụng.GioiHanSuDungint—Số lượt sử dụng tối đa theo quy tắc hệ thống.SoLuotDaDungint—Số lượt sử dụng đã ghi nhận.DangHoatDongbit—Trạng thái hoạt động.
+817 | Bảng 2.20. bảng cơ sở dữ liệu mã giảm giá
+818 | Lịch sử áp dụng được lưu tại LichSuSuDungMaGiamGias, liên kết mã giảm giá với người dùng và đơn hàng. Việc cập nhật số lượt phải thống nhất với quy trình đặt hoặc hủy đơn.
+819 | Bảng Khos
+820 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh kho.MaKhonvarchar(50)—Mã quản lý kho.TenKhonvarchar(150)—Tên kho.DiaChinvarchar(500)—Địa chỉ kho.DangHoatDongbit—Trạng thái hoạt động.NgayTaodatetime2—Thời điểm tạo dữ liệu.
+821 | Bảng 2.21. bảng cơ sở dữ liệu kho
+822 | Bảng NhaCungCaps
+823 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh nhà cung cấp.MaNhaCungCapnvarchar(50)—Mã quản lý nhà cung cấp.TenNhaCungCapnvarchar(200)—Tên nhà cung cấp.NguoiLienHenvarchar(100)—Người đại diện liên hệ.SoDienThoainvarchar(20)—Số điện thoại liên hệ.Emailnvarchar(150)—Địa chỉ thư điện tử.DiaChinvarchar(500)—Địa chỉ nhà cung cấp.DangHoatDongbit—Trạng thái hoạt động.NgayTaodatetime2—Thời điểm tạo dữ liệu.
+824 | Bảng 2.22. bảng cơ sở dữ liệu nhà cung cấp
+825 | Bảng LoSanPhams
+826 | Bảng quản lý thông tin lô, phục vụ theo dõi nguồn nhập và hạn sử dụng của hàng hóa.
+827 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh lô sản phẩm.SanPhamIdintFKTham chiếu bảng SanPhams.NhaCungCapIdintFKTham chiếu bảng NhaCungCaps.SoLonvarchar(100)—Số lô hàng.NgaySanXuatdatetime2—Ngày sản xuất của lô.HanSuDungdatetime2—Hạn sử dụng của lô.GiaNhapdecimal(18,2)—Giá nhập được lưu cho lô.SoLuongNhapint—Số lượng nhập được ghi nhận cho lô.
+828 | Bảng 2.23. bảng cơ sở dữ liệu lô sản phẩm
+829 | SoLuongNhap phản ánh dữ liệu nhập của lô, không được sử dụng thay cho số lượng tồn hiện tại tại từng kho.
+830 | Bảng TonKhos
+831 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh bản ghi tồn kho.KhoIdintFKTham chiếu bảng Khos.LoSanPhamIdintFKTham chiếu bảng LoSanPhams.SoLuongint—Số lượng tồn của lô tại kho.NgayCapNhatdatetime2—Thời điểm cập nhật gần nhất.
+832 | Bảng 2.24. bảng cơ sở dữ liệu tồn kho
+833 | Mỗi cặp KhoId và LoSanPhamId cần được quản lý duy nhất để tránh chia tách số lượng của cùng một lô tại cùng kho thành nhiều bản ghi ngoài dự kiến. Sản phẩm của bản ghi tồn được xác định thông qua lô.
+834 | Bảng PhieuNhaps
+835 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh phiếu nhập.MaPhieuNhapnvarchar(50)—Mã chứng từ nhập kho.NhaCungCapIdintFKTham chiếu bảng NhaCungCaps.KhoIdintFKTham chiếu kho nhận hàng trong Khos.NhanVienIdintFKTham chiếu nhân viên trong NguoiDungs.TrangThainvarchar(30)—Trạng thái xử lý phiếu.TongTiendecimal(18,2)—Tổng giá trị nhập.GhiChunvarchar(1000)—Ghi chú của chứng từ.NgayTaodatetime2—Thời điểm tạo phiếu.NgayXacNhandatetime2—Thời điểm xác nhận phiếu.
+836 | Bảng 2.25. bảng cơ sở dữ liệu phiếu nhập
+837 | Bảng ChiTietPhieuNhaps
+838 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh dòng nhập.PhieuNhapIdintFKTham chiếu bảng PhieuNhaps.SanPhamIdintFKTham chiếu bảng SanPhams.LoSanPhamIdintFKTham chiếu bảng LoSanPhams.SoLuongint—Số lượng nhập.DonGiaNhapdecimal(18,2)—Đơn giá nhập tại dòng chứng từ.ThanhTiendecimal(18,2)—Giá trị của dòng nhập.
+839 | Bảng 2.26. bảng cơ sở dữ liệu chi tiết phiếu nhập
+840 | Sản phẩm được lưu tại dòng chứng từ phải trùng với sản phẩm của lô được tham chiếu.
+841 | Bảng PhieuXuats
+842 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh phiếu xuất.MaPhieuXuatnvarchar(50)—Mã chứng từ xuất kho.KhoIdintFKTham chiếu kho xuất trong Khos.NhanVienIdintFKTham chiếu nhân viên trong NguoiDungs.DonHangIdintFKTham chiếu đơn hàng liên quan trong DonHangs.TrangThainvarchar(30)—Trạng thái xử lý phiếu.GhiChunvarchar(1000)—Ghi chú của chứng từ.NgayTaodatetime2—Thời điểm tạo phiếu.NgayXacNhandatetime2—Thời điểm xác nhận phiếu.
+843 | Bảng 2.27. bảng cơ sở dữ liệu phiếu xuất
+844 | Bảng ChiTietPhieuXuats
+845 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh dòng xuất.PhieuXuatIdintFKTham chiếu bảng PhieuXuats.SanPhamIdintFKTham chiếu bảng SanPhams.LoSanPhamIdintFKTham chiếu bảng LoSanPhams.SoLuongint—Số lượng xuất của dòng chứng từ.
+846 | Bảng 2.28. bảng cơ sở dữ liệu chi tiết phiếu xuất
+847 | Số lượng xuất phải được kiểm tra với lượng được phép xuất tại kho. Việc xác nhận phiếu và cập nhật tồn cần thực hiện trong cùng giao dịch.
+848 | Bảng PhieuKiemKes
+849 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh phiếu kiểm kê.MaPhieuKiemKenvarchar(50)—Mã chứng từ kiểm kê.KhoIdintFKTham chiếu kho được kiểm kê trong Khos.NhanVienIdintFKTham chiếu nhân viên trong NguoiDungs.TrangThainvarchar(30)—Trạng thái xử lý kiểm kê.GhiChunvarchar(1000)—Ghi chú của đợt kiểm kê.NgayTaodatetime2—Thời điểm tạo phiếu.NgayXacNhandatetime2—Thời điểm xác nhận phiếu.
+850 | Bảng 2.29. bảng cơ sở dữ liệu phiếu kiểm kê
+851 | Bảng ChiTietKiemKes
+852 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh dòng kiểm kê.PhieuKiemKeIdintFKTham chiếu bảng PhieuKiemKes.SanPhamIdintFKTham chiếu bảng SanPhams.LoSanPhamIdintFKTham chiếu bảng LoSanPhams.SoLuongHeThongint—Số lượng ghi sổ dùng để đối chiếu.SoLuongThucTeint—Số lượng kiểm đếm thực tế.ChenhLechint—Chênh lệch giữa thực tế và hệ thống.
+853 | Bảng 2.30. bảng cơ sở dữ liệu chi tiết kiểm kê
+854 | Chênh lệch được xác định theo công thức:
+855 | Chênh lệch = Số lượng thực tế − Số lượng hệ thống.
+856 | Việc điều chỉnh tồn dựa trên chênh lệch cần tuân thủ trạng thái xác nhận và quyền xử lý.
+857 | Bảng LichSuTonKhos
+858 | Bảng lưu dấu vết biến động hàng hóa, hỗ trợ đối chiếu số lượng trước và sau mỗi nghiệp vụ.
+859 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh lịch sử.KhoIdintFKTham chiếu bảng Khos.SanPhamIdintFKTham chiếu bảng SanPhams.LoSanPhamIdintFKTham chiếu bảng LoSanPhams.LoaiGiaoDichnvarchar(50)—Loại biến động hàng hóa.SoLuongTruocint—Số lượng trước giao dịch.SoLuongThayDoiint—Mức thay đổi số lượng theo quy ước nghiệp vụ.SoLuongSauint—Số lượng sau giao dịch.LoaiChungTunvarchar(50)—Loại chứng từ phát sinh biến động.MaChungTunvarchar(50)—Mã chứng từ liên quan.NhanVienIdintFKTham chiếu người thực hiện trong NguoiDungs.GhiChunvarchar(1000)—Thông tin bổ sung.NgayTaodatetime2—Thời điểm ghi nhận biến động.
+860 | Bảng 2.31. bảng cơ sở dữ liệu lịch sử tồn kho
+861 | Khi SoLuongThayDoi được quy ước có dấu, dữ liệu cần thỏa mãn:
+862 | Số lượng sau = Số lượng trước + Số lượng thay đổi.
+863 | LoaiChungTu và MaChungTu phục vụ truy vết nghiệp vụ; không mặc nhiên là khóa ngoại đến một bảng chứng từ duy nhất.
+864 | Bảng LoaiDas
+865 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh loại da.TenLoaiDanvarchar(100)—Tên loại da.MoTanvarchar(500)—Mô tả đặc điểm loại da.
+866 | Bảng 2.32. bảng cơ sở dữ liệu loại da
+867 | Bảng ThanhPhans
+868 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh thành phần.TenThanhPhannvarchar(100)—Tên thành phần mỹ phẩm.MoTanvarchar(500)—Thông tin mô tả thành phần.
+869 | Bảng 2.33. bảng cơ sở dữ liệu thành phần
+870 | Bảng CongDungs
+871 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh công dụng.TenCongDungnvarchar(100)—Tên công dụng.MoTanvarchar(500)—Nội dung mô tả công dụng.
+872 | Bảng 2.34. bảng cơ sở dữ liệu công dụng
+873 | Các bảng loại da, thành phần và công dụng cung cấp dữ liệu có cấu trúc phục vụ lọc, tìm kiếm và chuẩn bị ngữ cảnh tư vấn. Thông tin cần được kiểm tra trước khi sử dụng để tạo gợi ý cho khách hàng.
+874 | Các bảng liên kết dữ liệu sản phẩm
+875 | Ba bảng dưới đây biểu diễn quan hệ nhiều – nhiều. Mỗi sản phẩm có thể gắn với nhiều loại da, thành phần và công dụng; mỗi thuộc tính cũng có thể được sử dụng cho nhiều sản phẩm.
+876 | Tên bảngTên trườngKiểu dữ liệuVai tròSanPhamLoaiDasSanPhamIdintFK tham chiếu SanPhams.SanPhamLoaiDasLoaiDaIdintFK tham chiếu LoaiDas.SanPhamThanhPhansSanPhamIdintFK tham chiếu SanPhams.SanPhamThanhPhansThanhPhanIdintFK tham chiếu ThanhPhans.SanPhamCongDungsSanPhamIdintFK tham chiếu SanPhams.SanPhamCongDungsCongDungIdintFK tham chiếu CongDungs.
+877 | Bảng 2.35. bảng cơ sở dữ liệu liên kết dữ liệu sản phẩm
+878 | Mỗi cặp khóa ngoại cần được bảo đảm không trùng bằng khóa chính ghép hoặc ràng buộc duy nhất theo cấu hình thực tế.
+879 | Bảng CuocTroChuyens
+880 | Bảng quản lý phiên trao đổi và thông tin liên quan đến việc tiếp nhận hỗ trợ.
+881 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh cuộc trò chuyện.NguoiDungIdintFKTham chiếu người dùng trong NguoiDungs.MaPhiennvarchar(100)—Mã nhận diện phiên trao đổi.TieuDenvarchar(255)—Tiêu đề cuộc trò chuyện.NgayTaodatetime2—Thời điểm tạo phiên.NgayCapNhatdatetime2—Thời điểm cập nhật gần nhất.Loainvarchar(30)—Loại cuộc trò chuyện theo quy ước hệ thống.NgayDongdatetime2—Thời điểm đóng cuộc trò chuyện.NgayNhandatetime2—Thời điểm tiếp nhận hỗ trợ.NhanVienPhuTrachIdintFKTham chiếu nhân viên phụ trách trong NguoiDungs.TrangThainvarchar(30)—Trạng thái cuộc trò chuyện.
+882 | Bảng 2.36. bảng cơ sở dữ liệu cuộc trò chuyện
+883 | Bảng TinNhans
+884 | Tên trườngKiểu dữ liệuKhóaMô tảIdintPKMã định danh tin nhắn.CuocTroChuyenIdintFKTham chiếu bảng CuocTroChuyens.VaiTroNguoiGuinvarchar(30)—Vai trò của bên gửi tin nhắn.NoiDungnvarchar(MAX)—Nội dung tin nhắn.NgayTaodatetime2—Thời điểm tạo tin nhắn.NguoiGuiIdintFKTham chiếu người gửi trong NguoiDungs khi có tài khoản tương ứng.
+885 | Bảng 2.37. bảng cơ sở dữ liệu tin nhắn
+886 | Việc phân biệt hội thoại hỗ trợ và hội thoại AI cần dựa trên quy ước của trường Loai và VaiTroNguoiGui trong ứng dụng.
+887 | Bảng KetQuaDuBaoTonKhos
+888 | Bảng lưu kết quả dự báo theo sản phẩm, hỗ trợ tra cứu nhu cầu dự kiến và đề xuất nhập hàng tại thời điểm tính toán.
+889 | Tên trườngKiểu dữ liệuKhóa/liên kếtMô tảIdintPKMã định danh kết quả dự báo.SanPhamIdintLiên kết sản phẩmMã sản phẩm được dự báo; NgayDuBaodatetime2—Mốc ngày dự báo được lưu.SoNgayDuBaoint—Số ngày thuộc kỳ dự báo.TonHienTaiint—Số lượng tồn tại thời điểm tính toán.NhuCauDuBaodecimal(18,2)—Nhu cầu dự kiến trong kỳ.TonAnToanint—Mức tồn an toàn được xác định.SoLuongDeXuatNhapint—Số lượng đề xuất nhập bổ sung.MucDoCanhBaonvarchar(30)—Mức cảnh báo theo kết quả tính toán.ThuatToannvarchar(100)—Tên hoặc mã phương pháp dự báo.NgayTaodatetime2—Thời điểm tạo bản ghi kết quả.
+890 | Bảng 2.38. bảng cơ sở dữ liệu kết quả dự báo tồn kho
+891 | Kết quả dự báo phản ánh dữ liệu tại thời điểm tính toán, không thay thế số lượng tồn hiện hành và không trực tiếp làm phát sinh chứng từ nhập.
+892 | c) Các nguyên tắc bảo đảm toàn vẹn dữ liệu
+893 | Các bảng cần được quản lý theo những nguyên tắc sau:
+894 | - Toàn vẹn tham chiếu: Các khóa ngoại phải liên kết đến bản ghi hợp lệ. Việc xóa hoặc ngừng sử dụng dữ liệu danh mục không được làm mất lịch sử giao dịch.
+895 | - Tính duy nhất: Mã sản phẩm, mã chứng từ và các mã nghiệp vụ cần có ràng buộc phù hợp. Các bảng liên kết phải ngăn trùng cặp khóa.
+896 | - Tính hợp lệ: Số lượng và giá trị tiền phải đáp ứng quy tắc của từng nghiệp vụ. Sản phẩm tại chi tiết chứng từ phải phù hợp với lô được chọn.
+897 | - Nhất quán giao dịch: Xác nhận chứng từ, cập nhật tồn và lưu lịch sử phải được thực hiện đồng bộ, có cơ chế xử lý khi lỗi.
+898 | - Kiểm soát cập nhật lặp: Thông báo thanh toán hoặc yêu cầu xác nhận được gửi lại không được tạo thêm biến động đã ghi nhận.
+899 | - Thống nhất dữ liệu tổng hợp: Tổng tiền, thành tiền, chênh lệch kiểm kê và số lượt sử dụng mã giảm giá phải được tính hoặc cập nhật từ quy tắc thống nhất.
+900 | 2.3.4 Sơ đồ lớp
+901 | 
+902 | Hình 2.3. Sơ đồ lớp
+903 | Sơ đồ mô tả các lớp thực thể, thuộc tính và mối quan hệ trong hệ thống MyPhamAI. Các lớp được tổ chức theo nhóm quản lý người dùng, sản phẩm, bán hàng, thanh toán, kho và hội thoại. Bội số 1, 0..1, 0..* và 1..* thể hiện số lượng đối tượng có thể tham gia vào mỗi quan hệ.
+904 | 2.3.5 Sơ đồ hoạt động
+905 | Sơ đồ hoạt động mô tả trình tự xử lý, các điều kiện rẽ nhánh và kết quả của từng nghiệp vụ. Trong MyPhamAI, các quy trình tiêu biểu gồm đăng nhập, đặt hàng, thanh toán trực tuyến, tư vấn mỹ phẩm bằng AI và nhập xuất kho.
+906 | Các sơ đồ sử dụng nút tròn đặc để bắt đầu, hình chữ nhật bo góc để biểu diễn hoạt động, hình thoi để kiểm tra điều kiện và nút tròn kép để kết thúc.
+907 | a) Sơ đồ hoạt động đăng nhập
+908 | Người dùng nhập thông tin tài khoản để hệ thống xác thực. Nếu thông tin hợp lệ và tài khoản được phép hoạt động, hệ thống xác định vai trò và điều hướng đến giao diện tương ứng. Ngược lại, hệ thống hiển thị thông báo đăng nhập không thành công.
+909 | 
+910 | Hình 2.4. sơ đồ hoạt động đăng nhập
+911 | b) Sơ đồ hoạt động đặt hàng
+912 | Khách hàng kiểm tra giỏ hàng, cung cấp thông tin nhận hàng và lựa chọn phương thức thanh toán. Hệ thống kiểm tra dữ liệu, tính tổng tiền và lưu đơn sau khi khách hàng xác nhận. Nếu chọn PayOS, quy trình tiếp tục chuyển sang thanh toán trực tuyến.
+913 | 
+914 | Hình 2.5. sơ đồ hoạt động đặt hàng
+915 | c) Sơ đồ hoạt động thanh toán trực tuyến qua PayOS
+916 | Hệ thống tạo giao dịch thanh toán cho đơn hàng hợp lệ. Sau khi khách hàng thực hiện thanh toán, kết quả được xác minh trước khi cập nhật. Trường hợp chưa xác định được kết quả, hệ thống giữ trạng thái chờ xác minh để tiếp tục đối chiếu.
+917 | 
+918 | Hình 2.6. sơ đồ hoạt động thanh toán trực tuyến qua PayOS
+919 | d) Sơ đồ hoạt động tư vấn mỹ phẩm bằng AI
+920 | Khách hàng cung cấp câu hỏi và nhu cầu lựa chọn sản phẩm. Hệ thống kiểm tra thông tin, truy xuất dữ liệu liên quan và gửi ngữ cảnh đến dịch vụ AI. Nội dung phản hồi được xử lý trước khi hiển thị cho khách hàng.
+921 | 
+922 | Hình 2.7. sơ đồ hoạt động tư vấn mỹ phẩm bằng AI
+923 | e) Sơ đồ hoạt động nhập xuất kho có hỗ trợ thiết bị
+924 | Nhân viên lập chứng từ và sử dụng máy quét mã vạch hoặc camera để nhận dạng sản phẩm. Hệ thống hiển thị kết quả, cung cấp trạng thái báo hiệu cho ESP32 và kiểm tra chứng từ trước khi xác nhận. Tồn kho chỉ thay đổi khi nghiệp vụ được ghi nhận thành công.
+925 | 
+926 | Hình 2.8. sơ đồ hoạt động nhập xuất kho có hỗ trợ thiết bị
+927 | 2.3.6 Sơ đồ tuần tự
+928 | Sơ đồ tuần tự mô tả thứ tự trao đổi thông điệp giữa người dùng, giao diện, bộ điều khiển, dịch vụ xử lý và thành phần lưu trữ dữ liệu. Qua đó, sơ đồ làm rõ trách nhiệm của từng thành phần trong quá trình thực hiện nghiệp vụ.
+929 | a) Sơ đồ tuần tự đăng nhập
+930 | Người dùng gửi thông tin đăng nhập qua giao diện. Bộ điều khiển chuyển yêu cầu đến dịch vụ xác thực để kiểm tra tài khoản, mật khẩu và trạng thái hoạt động. Khi hợp lệ, hệ thống thiết lập phiên đăng nhập và điều hướng theo vai trò.
+931 | 
+932 | Hình 2.9. sơ đồ tuần tự đăng nhập
+933 | b) Sơ đồ tuần tự đặt hàng
+934 | Khách hàng cung cấp thông tin nhận hàng và lựa chọn phương thức thanh toán. Dịch vụ đơn hàng kiểm tra giỏ hàng, giá bán, số lượng khả dụng và điều kiện khuyến mãi trước khi lưu đơn. Nếu lựa chọn PayOS, hệ thống chuyển sang quy trình thanh toán trực tuyến.
+935 | 
+936 | Hình 2.10. sơ đồ tuần tự đặt hàng
+937 | c) Sơ đồ tuần tự thanh toán trực tuyến qua PayOS
+938 | Quy trình gồm hai giai đoạn: tạo giao dịch thanh toán và tiếp nhận kết quả. Thông báo kết quả từ PayOS được xử lý độc lập với việc khách hàng quay lại website. Hệ thống xác minh dữ liệu và kiểm soát thông báo lặp trước khi cập nhật thanh toán.
+939 | 
+940 | 
+941 | Hình 2.11. sơ đồ tuần tự thanh toán trực tuyến qua PayOS
+942 | d) Sơ đồ tuần tự tư vấn mỹ phẩm bằng AI
+943 | Dịch vụ tư vấn kiểm tra yêu cầu, truy xuất thông tin sản phẩm và chuẩn bị ngữ cảnh trước khi gọi dịch vụ AI. Phản hồi được kiểm tra, xử lý và liên kết với dữ liệu sản phẩm trước khi hiển thị.
+944 | 
+945 | Hình 2.12. sơ đồ tuần tự tư vấn mỹ phẩm bằng AI
+946 | e) Sơ đồ tuần tự nhập xuất kho có hỗ trợ thiết bị
+947 | Quá trình được chia thành nhận dạng sản phẩm và xác nhận chứng từ. Kết quả quét được hiển thị trên giao diện và chuyển thành trạng thái báo hiệu cho ESP32. Chỉ bước xác nhận chứng từ hợp lệ mới cập nhật tồn kho.
+948 | 
+949 | Hình 2.13. sơ đồ tuần tự nhập xuất kho có hỗ trợ thiết bị
+950 | 2.3.7 Sơ đồ ERD
+951 | Sơ đồ ERD mô tả cấu trúc dữ liệu và mối quan hệ giữa các bảng trong hệ thống MyPhamAI. Các bảng được tổ chức thành những nhóm phục vụ quản lý người dùng, sản phẩm, bán hàng, thanh toán, kho và hội thoại. Các liên kết khóa chính – khóa ngoại giúp bảo đảm tính toàn vẹn tham chiếu và hỗ trợ truy xuất dữ liệu giữa các nghiệp vụ.
+952 | 
+953 | Hình 2.14. sơ đồ ERD
+954 | 2.3.8 Thiết kế giao diện
+955 | a) Giao diện trang chủ
+956 | 
+957 | Hình 2.15. Giao diện trang chủ hệ thống MyPhamAI.
+958 | b) Giao diện đăng ký tài khoản
+959 | 
+960 | Hình 2.16. Giao diện đăng ký tài khoản.
+961 | c) Giao diện đăng nhập
+962 | 
+963 | Hình 2.17. Giao diện đăng nhập hệ thống.
+964 | 
+965 | d) Giao diện danh sách sản phẩm
+966 | 
+967 | Hình 2.18. Giao diện danh sách và tìm kiếm sản phẩm.
+968 | 
+969 | e) Giao diện chi tiết sản phẩm
+970 | 
+971 | Hình 2.19. Giao diện chi tiết sản phẩm.
+972 | 
+973 | f) Giao diện tìm kiếm bằng AI
+974 | 
+975 | Hình 2.20. Giao diện tìm kiếm sản phẩm bằng AI.
+976 | 
+977 | g) Giao diện tư vấn mỹ phẩm bằng AI
+978 | 
+979 | Hình 2.21. Giao diện tư vấn mỹ phẩm bằng AI.
+980 | h) Giao diện sản phẩm yêu thích
+981 | 
+982 | Hình 2.22. Giao diện danh sách sản phẩm yêu thích.
+983 | i) Giao diện giỏ hàng
+984 | 
+985 | Hình 2.23. Giao diện giỏ hàng.
+986 | j) Giao diện đặt hàng
+987 | 
+988 | Hình 2.24. Giao diện đặt hàng và áp dụng mã giảm giá.
+989 | k) Giao diện thanh toán PayOS
+990 | 
+991 | Hình 2.25. Giao diện thanh toán trực tuyến qua PayOS.
+992 | l) Giao diện theo dõi đơn hàng
+993 | 
+994 | Hình 2.26. Giao diện lịch sử và trạng thái đơn hàng của khách hàng.
+995 | 
+996 | m) Giao diện chi tiết đơn hàng
+997 | 
+998 | Hình 2.27. Giao diện chi tiết đơn hàng.
+999 | n) Giao diện quản lý tài khoản và địa chỉ
+1000 | 
+1001 | Hình 2.28. Giao diện quản lý thông tin cá nhân và địa chỉ nhận hàng.
+1002 | o) Giao diện hỗ trợ trực tuyến
+1003 | 
+1004 | Hình 2.29. Giao diện trao đổi hỗ trợ trực tuyến.
+1005 | p) Giao diện bài viết
+1006 | 
+1007 | Hình 2.30. Giao diện danh sách và nội dung bài viết.
+1008 | q) Giao diện tổng quan quản trị
+1009 | 
+1010 | Hình 2.31. Giao diện tổng quan dành cho quản trị viên.
+1011 | r) Giao diện quản lý người dùng
+1012 | 
+1013 | Hình 2.32. Giao diện quản lý người dùng và phân quyền.
+1014 | s) Giao diện quản lý sản phẩm
+1015 | 
+1016 | Hình 2.33. Giao diện quản lý sản phẩm.
+1017 | t) Giao diện quản lý danh mục và thương hiệu
+1018 | 
+1019 | Hình 2.34. Giao diện quản lý danh mục và thương hiệu sản phẩm.
+1020 | u) Giao diện quản lý đơn hàng
+1021 | 
+1022 | Hình 2.35. Giao diện quản lý và xử lý đơn hàng.
+1023 | v) Giao diện quản lý nhập kho
+1024 | 
+1025 | Hình 2.36. Giao diện lập và quản lý phiếu nhập kho.
+1026 | w) Giao diện quản lý xuất kho
+1027 | 
+1028 | Hình 2.37. Giao diện lập và quản lý phiếu xuất kho.
+1029 | x) Giao diện kiểm kê kho
+1030 | 
+1031 | Hình 2.38. Giao diện kiểm kê và đối chiếu số lượng hàng hóa.
+1032 | y) Giao diện quét mã vạch
+1033 | 
+1034 | Hình 2.39. Giao diện quét mã vạch và hiển thị kết quả nhận dạng sản phẩm.
+1035 | 
+1036 | z) Giao diện tra cứu tồn kho
+1037 | 
+1038 | Hình 2.40. Giao diện tra cứu tồn kho theo sản phẩm và lô hàng.
+1039 | aa) Giao diện dự báo tồn kho
+1040 | 
+1041 | Hình 2.41. Giao diện dự báo nhu cầu và đề xuất nhập hàng.
+1042 | ab) Giao diện quản lý mã giảm giá
+1043 | 
+1044 | Hình 2.42. Giao diện quản lý mã giảm giá.
+1045 | ac) Giao diện quản lý nội dung
+1046 | 
+1047 | Hình 2.43. Giao diện quản lý bài viết.
+1048 | ad) Giao diện thống kê và báo cáo
+1049 | 
+1050 | Hình 2.44. Giao diện thống kê và báo cáo hoạt động kinh doanh.
+1051 | ae) Giao diện nhật ký hoạt động
+1052 | 
+1053 | Hình 2.45. Giao diện tra cứu nhật ký hoạt động của hệ thống.
+1054 | 2.3.9 Thiết kế chức năng tìm kiếm và tư vấn bằng AI
+1055 | Chức năng AI của MyPhamAI hỗ trợ tìm kiếm sản phẩm bằng ngôn ngữ tự nhiên và tư vấn mỹ phẩm theo nhu cầu khách hàng. Hệ thống tích hợp DeepSeek thông qua API, kết hợp câu hỏi của người dùng với dữ liệu sản phẩm để tạo phản hồi.
+1056 | a) Tìm kiếm sản phẩm bằng AI
+1057 | Người dùng nhập yêu cầu có thể bao gồm loại sản phẩm, loại da, công dụng và ngân sách. Hệ thống sử dụng AI để phân tích nhu cầu, chuyển kết quả thành các điều kiện tìm kiếm và truy vấn cơ sở dữ liệu. Thông tin sản phẩm, giá bán và tình trạng còn hàng được lấy từ hệ thống để hiển thị kết quả.
+1058 | b) Tư vấn mỹ phẩm bằng AI
+1059 | Hệ thống tiếp nhận câu hỏi và truy xuất dữ liệu sản phẩm liên quan để làm ngữ cảnh gửi đến DeepSeek. Mô hình tạo nội dung giải thích và gợi ý lựa chọn dựa trên thông tin được cung cấp. Khi yêu cầu chưa rõ, hệ thống có thể hỏi bổ sung về loại da, nhu cầu hoặc mức giá mong muốn. Nội dung tư vấn mang tính tham khảo, không thay thế chẩn đoán hoặc tư vấn chuyên môn.
+1060 | c) Kiểm soát dữ liệu và xử lý lỗi
+1061 | Yêu cầu đến dịch vụ AI được thực hiện tại máy chủ; khóa API được lưu trong cấu hình phía máy chủ. Các điều kiện về giá và số lượng khả dụng được kiểm tra bằng dữ liệu của ứng dụng. Khi không tìm thấy sản phẩm phù hợp hoặc dịch vụ AI gặp lỗi, hệ thống thông báo cho người dùng và duy trì chức năng tra cứu thông thường. AI không trực tiếp thay đổi đơn hàng, thanh toán hoặc tồn kho.
+1062 | 2.3.10 Phương pháp dự báo nhu cầu và đề xuất nhập hàng
+1063 | Hệ thống sử dụng trung bình trượt có trọng số trên dữ liệu xuất kho trong 90 ngày gần nhất, kết hợp hệ số xu hướng và tồn kho an toàn. Việc tính toán được thực hiện riêng cho từng sản phẩm.
+1064 | a) Dự báo nhu cầu
+1065 | Gọi Q1,Q2,Q3 lần lượt là tổng lượng xuất trong 30 ngày gần nhất, 30 ngày liền trước và 30 ngày xa nhất. Lượng xuất trung bình ngày được tính:
+1066 | d=0,6Q1+0,3Q2+0,1Q330
+1067 | Các trọng số 0,6; 0,3; 0,1 ưu tiên dữ liệu gần thời điểm dự báo. Đây là các tham số cố định của hệ thống, chưa được tối ưu bằng thực nghiệm.
+1068 | Hệ số xu hướng được xác định:
+1069 | T=min(1,5;max(0,7;Q1/Q2)),Q2>01,15,Q2=0, Q1>01,Q2=0, Q1=0
+1070 | Nhu cầu dự báo trong H ngày là:
+1071 | DH=Round(d×H×T;2)
+1072 | Trong đó, H nhận các giá trị 7, 14, 30, 60 hoặc 90 ngày. Các phép tính sử dụng (d) chưa làm tròn.
+1073 | b) Tồn kho an toàn và đề xuất nhập
+1074 | Gọi M là mức tồn tối thiểu được cấu hình, I là tổng tồn hiện tại của các lô chưa hết hạn. Tồn kho an toàn và lượng đề xuất nhập được tính:
+1075 | SS=max(M;⌈7d⌉)
+1076 | R=max(0;⌈DH⌉+SS−I)
+1077 | Ký hiệu ⌈x⌉ là làm tròn lên số nguyên. Mức tồn an toàn tương ứng ít nhất 7 ngày tiêu thụ trung bình và không thấp hơn mức tồn tối thiểu.
+1078 | Ví dụ,với(Q1=60),(Q2=40),(Q3=20),(H=30),(M=10)và(I=50)kết quả là
+1079 | d=49/30; T=1,5; D30=73,50; SS=12; R=36
+1080 | Như vậy, hệ thống đề xuất nhập thêm 36 sản phẩm. Đây là ví dụ minh họa phép tính, không phải bằng chứng về độ chính xác dự báo.
+1081 | c) Đánh giá và giới hạn
+1082 | Độ chính xác cần được đánh giá bằng cách sử dụng 90 ngày dữ liệu trước mỗi mốc dự báo, sau đó so sánh với lượng xuất thực tế trong H ngày tiếp theo. Có thể sử dụng sai số tuyệt đối trung bình:
+1083 | 
+1084 | Trongđó,(yi)là lượng xuất thực tế,(y^j) là lượng dự báo và N là số trường hợp đánh giá.Kết quả cần 
+1085 | được so sánh với phương pháp cơ sở (DH=Q1H/30) trên cùng dữ liệu.
+1086 | d) Vai trò của AI
+1087 | DeepSeek hỗ trợ diễn giải số liệu dự báo và trình bày nhận xét bằng ngôn ngữ tự nhiên. Việc tính toán được thực hiện bằng thuật toán của hệ thống; AI không trực tiếp thay đổi tồn kho hoặc tạo chứng từ nhập hàng. Kết quả dự báo mang tính hỗ trợ và cần được đánh giá lại khi dữ liệu kinh doanh thay đổi.
+1088 | 
+1089 | 
+1090 | 
+1091 | 
+1092 | 
+1093 | 
+1094 | 
+1095 | 
+1096 | Chương 3: CÀI ĐẶT THỬ NGHIỆM, KẾT QUẢ VÀ ĐÁNH GIÁ
+1097 | 3.1 Môi trường và cài đặt thực nghiệm
+1098 | Hệ thống MyPhamAI được xây dựng bằng ASP.NET Core MVC, hướng đến nền tảng .NET 8 và sử dụng Entity Framework Core để truy cập cơ sở dữ liệu SQL Server. Ứng dụng được triển khai trên Azure App Service, gói Free F1, thông qua tài khoản Azure for Students.
+1099 | Môi trường thử nghiệm gồm máy tính, điện thoại có camera và thiết bị ESP32-S3. Máy tính và điện thoại dùng để truy cập website, thực hiện các chức năng và quét mã vạch; ESP32-S3 nhận trạng thái từ hệ thống để điều khiển LED báo hiệu.
+1100 | Thành phầnCông nghệ hoặc cấu hìnhNền tảng ứng dụngASP.NET Core MVC, .NET 8.Truy cập dữ liệuEntity Framework Core 8.0.0.Cơ sở dữ liệuAzure SQL DatabaseMáy chủ ứng dụngAzure App Service, Free F1.Tài khoản AzureAzure for Students.Dịch vụ AIDeepSeek API.Thanh toán trực tuyếnPayOS.Thiết bị IoTESP32-S3, LED RGB WS2812.Thiết bị kiểm thửLaptop Lenovo chạy Windows 11 và iPhone 14 Pro MaxĐịa chỉ websitehttps://myphamai-eybndac8eqekdfac.eastasia-01.azurewebsites.net/
+1101 | Bảng 3.1. Môi trường triển khai và thử nghiệm.
+1102 | Thông tin kết nối cơ sở dữ liệu, khóa AI, PayOS và khóa thiết bị được thiết lập theo môi trường triển khai. ESP32-S3 được cấu hình truy vấn máy chủ mỗi giây và báo hiệu theo kết quả xử lý mã quét.
+1103 | 3.2. Cài đặt các chức năng chính
+1104 | Mã nguồn được tổ chức theo các thư mục Models, Views, Controllers, Services và Interfaces. Phần quản trị nằm trong Areas/Admin; chương trình điều khiển ESP32-S3 được lưu trong thư mục firmware.
+1105 | Nhóm chức năngNội dung cài đặtTài khoảnĐăng ký, đăng nhập, quản lý thông tin và phân quyền.Sản phẩmTra cứu, quản lý danh mục, thương hiệu, hình ảnh và thuộc tính mỹ phẩm.Bán hàngGiỏ hàng, đặt hàng, mã giảm giá và theo dõi đơn.Thanh toánTích hợp PayOS và xử lý kết quả giao dịch.Quản lý khoNhập, xuất, kiểm kê, tra cứu tồn và lịch sử biến động.AITìm kiếm bằng ngôn ngữ tự nhiên, tư vấn mỹ phẩm và diễn giải kết quả dự báo.IoTQuét mã qua camera, đối chiếu sản phẩm và báo hiệu bằng ESP32-S3.Hỗ trợ quản lýHội thoại trực tuyến, nội dung, thống kê và nhật ký.
+1106 | Bảng 3.2. Các nhóm chức năng được triển khai.
+1107 | Dịch vụ AI được gọi từ máy chủ ứng dụng, kết hợp với dữ liệu sản phẩm để tạo phản hồi. Đối với IoT, kết quả quét chỉ hỗ trợ nhận dạng; tồn kho thay đổi khi chứng từ được xác nhận hợp lệ.
+1108 | 3.3 Kết quả triển khai các chức năng
+1109 | 3.3.1. Chức năng bán hàng và quản trị
+1110 | a) Chức năng bán hàng
+1111 | Giao diện bán hàng cho phép khách hàng tra cứu thông tin, lựa chọn sản phẩm và thêm vào giỏ hàng. Khi đặt hàng, khách hàng cung cấp địa chỉ nhận hàng, lựa chọn phương thức thanh toán và sử dụng mã giảm giá nếu đáp ứng điều kiện. Thông tin đơn hàng được lưu để khách hàng theo dõi tiến trình xử lý.
+1112 | 
+1113 | 
+1114 | 
+1115 | Hình 3.1. Giao diện đặt hàng và theo dõi đơn hàng.
+1116 | b) Chức năng quản trị
+1117 | Giao diện quản trị cung cấp các chức năng quản lý người dùng, sản phẩm, đơn hàng, khuyến mãi và nội dung. Nhân viên có quyền thực hiện nghiệp vụ nhập, xuất và kiểm kê kho. Các màn hình hiển thị thông tin và trạng thái xử lý, hỗ trợ tra cứu, kiểm tra và đối chiếu dữ liệu.
+1118 | 
+1119 | Hình 3.2. Giao diện quản lý đơn hàng.
+1120 | 3.3.2. Chức năng trí tuệ nhân tạo
+1121 | Chức năng AI hỗ trợ tìm kiếm sản phẩm bằng ngôn ngữ tự nhiên và tư vấn mỹ phẩm theo nhu cầu khách hàng. Người dùng có thể cung cấp loại da, mục đích sử dụng và khoảng giá mong muốn. Hệ thống kết hợp thông tin đầu vào với dữ liệu sản phẩm để tạo phản hồi và gợi ý lựa chọn.
+1122 | 
+1123 | Khi nhu cầu chưa rõ, hệ thống có thể đặt câu hỏi bổ sung. Nội dung tư vấn mang tính tham khảo; mức độ phù hợp và tính chính xác của phản hồi được đánh giá thông qua các tình huống kiểm thử.
+1124 | 
+1125 | 
+1126 | Hình 3.3. Giao diện và kết quả tư vấn mỹ phẩm bằng AI.
+1127 | 3.3.3. Chức năng tích hợp IoT
+1128 | Chức năng quét mã sử dụng camera để thu nhận mã vạch và đối chiếu với danh mục sản phẩm. Kết quả được hiển thị trên giao diện, đồng thời cung cấp trạng thái cho ESP32-S3 để điều khiển LED báo hiệu. Màu xanh lá thể hiện kết quả được chấp nhận; màu đỏ thể hiện mã không tìm thấy hoặc sản phẩm không đáp ứng điều kiện của thao tác đang thực hiện.
+1129 | 
+1130 | Thông tin nhận dạng hỗ trợ nhân viên lựa chọn sản phẩm trong quá trình nhập xuất kho. Việc quét thành công chưa làm thay đổi tồn kho; số lượng chỉ được cập nhật khi chứng từ được xác nhận hợp lệ.
+1131 | 
+1132 | 
+1133 | Hình 3.4. Kết quả quét mã vạch và báo hiệu qua thiết bị ESP32-S3.
+1134 | 3.3.4 Chức năng dự báo nhu cầu và đề xuất nhập hàng
+1135 | Chức năng dự báo sử dụng dữ liệu xuất kho lịch sử và tồn kho hiện tại để hỗ trợ người quản lý lập kế hoạch nhập hàng. Người dùng lựa chọn kỳ dự báo và thực hiện tính toán. Kết quả hiển thị theo từng sản phẩm, gồm tồn hiện tại, nhu cầu dự kiến, số ngày còn hàng và số lượng đề xuất nhập.
+1136 | 
+1137 | Hình 3.5. Giao diện dự báo nhu cầu và đề xuất nhập hàng.
+1138 | Trong kết quả minh họa, sản phẩm mặt nạ có tồn hiện tại là 98, nhu cầu dự báo trong 30 ngày khoảng 1,38 sản phẩm và số lượng đề xuất nhập bằng 0. Hệ thống hiển thị trạng thái bình thường do lượng tồn đáp ứng nhu cầu dự kiến.
+1139 | Người quản lý có thể yêu cầu DeepSeek phân tích số liệu để tham khảo kế hoạch hàng hóa. Kết quả dự báo không trực tiếp làm thay đổi tồn kho; việc quyết định nhập hàng và xác nhận chứng từ vẫn do người có quyền thực hiện.
+1140 | 3.4. Kiểm thử hệ thống
+1141 | Hệ thống được kiểm thử theo các tình huống sử dụng nhằm đối chiếu kết quả thực tế với yêu cầu đã xác định. Phạm vi kiểm thử gồm chức năng bán hàng, phân quyền, quản lý kho, thanh toán, tư vấn AI và kết nối thiết bị IoT.
+1142 | Phương pháp kiểm thử chức năng được áp dụng với dữ liệu hợp lệ, không hợp lệ và các trường hợp lỗi. Các luồng kết nối PayOS, AI và ESP32-S3 được kiểm tra để đánh giá sự phối hợp giữa các thành phần.
+1143 | MãNội dung kiểm thửKết quả mong đợiKết quả thực tếĐánh giáKT01Đăng nhập bằng tài khoản hợp lệĐăng nhập thành công và tạo cookie xác thực.Hệ thống tạo cookie xác thực cho tài khoản hợp lệ.ĐạtKT02Đăng nhập sai mật khẩuTừ chối đăng nhập, không tạo cookie xác thực.Hệ thống từ chối đăng nhập và không tạo cookie xác thực.ĐạtKT03Khách hàng truy cập trang quản trịMiddleware phân quyền chặn truy cập.Tài khoản khách hàng bị middleware phân quyền chặn khi truy cập trang quản trị.ĐạtKT04Thêm sản phẩm và cập nhật số lượng trong giỏ hàngThêm được 2 sản phẩm, cập nhật số lượng thành 3 và tính đúng tổng tiền.Giỏ hàng cập nhật số lượng từ 2 thành 3; tổng tiền bằng 300.000 đồng theo dữ liệu thử nghiệm.ĐạtKT05Đặt hàng với thông tin hợp lệLưu đơn hàng, chi tiết, địa chỉ nhận hàng và tổng tiền chính xác.Hệ thống lưu được đơn hàng cùng chi tiết, địa chỉ và tổng tiền theo dữ liệu thử nghiệm.ĐạtKT06Áp dụng mã giảm giá không tồn tạiTừ chối mã và không giảm giá trị đơn hàng.Mã không tồn tại không được áp dụng; giá trị đơn hàng không bị giảm.ĐạtKT07Kiểm thử xử lý thanh toán bằng dữ liệu PayOS mô phỏngXác minh chữ ký, số tiền và xử lý webhook lặp mà không ghi nhận trùng giao dịch.Các kiểm tra chữ ký, số tiền và webhook lặp đạt yêu cầu trong môi trường mô phỏng.ĐạtKT08Xác nhận phiếu nhập hợp lệTăng tồn từ 10 lên 15, lưu phiếu và lịch sử biến động.Tồn kho tăng từ 10 lên 15; phiếu nhập và lịch sử biến động được ghi nhận.ĐạtKT09Xuất 11 sản phẩm khi tồn kho chỉ có 10Từ chối xuất kho và giữ nguyên dữ liệu.Hệ thống từ chối xuất vượt tồn, không thay đổi dữ liệu kho.ĐạtKT10Xác nhận xuất kho cho cùng một đơn hàng hai lầnChỉ trừ tồn kho một lần.Lần xác nhận lặp không làm phát sinh thêm lần trừ tồn kho.ĐạtKT11Tìm kiếm bằng AI với phản hồi HTTP mô phỏngPhân tích điều kiện từ phản hồi mô phỏng và lọc sản phẩm trong cơ sở dữ liệu thử nghiệm.Hệ thống phân tích được điều kiện và lọc sản phẩm thực có trong dữ liệu thử nghiệm.ĐạtKT12Tư vấn AI với phản hồi mô phỏng yêu cầu hỏi bổ sungTruyền yêu cầu hỏi bổ sung, lưu và trả phản hồi cho người dùng.Yêu cầu hỏi bổ sung được truyền; phản hồi được lưu và trả về.ĐạtKT13Dịch vụ AI trả lỗi HTTP 503Trả phản hồi dự phòng; chức năng tra cứu và giỏ hàng vẫn hoạt động.Hệ thống trả phản hồi dự phòng, tra cứu sản phẩm và giỏ hàng vẫn sử dụng được.ĐạtKT14Tra cứu mã vạch hợp lệTrả đúng sản phẩm và trạng thái TimThay.Kết quả trả về đúng sản phẩm cùng trạng thái TimThay.ĐạtKT15Tra cứu mã vạch không tồn tạiTrả HTTP 404 và trạng thái KhongTimThay, không thay đổi tồn kho.Hệ thống trả HTTP 404, trạng thái KhongTimThay; tồn kho giữ nguyên.ĐạtKT16Tra cứu mã vạch khi không có ESP32 truy vấn trạng thái định kỳ (polling)Tra cứu vẫn thành công và không làm thay đổi tồn kho.Chức năng tra cứu vẫn thành công khi không có ESP32 polling; tồn kho giữ nguyên.Đạt
+1144 | Bảng 3.3. Kết quả kiểm thử tự động các trường hợp tiêu biểu.
+1145 | Bộ kiểm thử tự động gồm 16 trường hợp, với kết quả 16 đạt, 0 thất bại và 0 bị bỏ qua, như thể hiện trong Hình 3.6. Các trường hợp KT07, KT11 và KT12 sử dụng dữ liệu hoặc phản hồi mô phỏng. Các trường hợp KT14–KT16 kiểm tra kết quả xử lý mã vạch và sự độc lập của chức năng tra cứu với ESP32 polling; chưa xác nhận hoạt động LED trên thiết bị thực tế.
+1146 | 
+1147 | Hình 3.6. Kết quả chạy 16 trường hợp kiểm thử tự động
+1148 | 3.5. Đánh giá kết quả
+1149 | a) Mức độ đáp ứng yêu cầu
+1150 | MyPhamAI đã triển khai các nhóm chức năng quản lý sản phẩm, bán hàng, thanh toán và nhập xuất kho. Hệ thống tích hợp AI để hỗ trợ tìm kiếm, tư vấn mỹ phẩm và ESP32-S3 để báo hiệu kết quả quét mã. Mức độ đáp ứng từng yêu cầu cần được đối chiếu với kết quả kiểm thử thực tế tại mục 3.4.
+1151 | b) Ưu điểm
+1152 | Hệ thống kết nối hoạt động mua sắm, tư vấn và quản lý kho trên cùng nguồn dữ liệu. Website được triển khai trực tuyến trên Azure, thuận tiện truy cập từ máy tính và điện thoại. Chức năng AI hỗ trợ trao đổi bằng ngôn ngữ tự nhiên; quét mã và báo hiệu giúp nhân viên nhận biết kết quả xử lý.
+1153 | c) Hạn chế
+1154 | Chất lượng tư vấn phụ thuộc vào dữ liệu sản phẩm và phản hồi của dịch vụ AI. Các kết nối bên ngoài phụ thuộc vào mạng và trạng thái dịch vụ. Việc thử nghiệm còn giới hạn về dữ liệu, thiết bị và tài nguyên Azure Free F1; chưa đủ cơ sở đánh giá khả năng phục vụ lượng truy cập lớn.
+1155 | 3.6. Tổng kết chương
+1156 | Chương 3 đã trình bày môi trường cài đặt, quá trình triển khai, kết quả xây dựng và phương pháp kiểm thử hệ thống MyPhamAI. Ứng dụng được triển khai trên Azure App Service với gói Free F1, kết hợp cơ sở dữ liệu SQL Server, dịch vụ AI DeepSeek, cổng thanh toán PayOS và thiết bị ESP32-S3. Môi trường này phục vụ thử nghiệm các chức năng trên máy tính, điện thoại và thiết bị kết nối mạng.
+1157 | Về cài đặt, mã nguồn được tổ chức theo mô hình ASP.NET Core MVC, phân chia trách nhiệm giữa giao diện, bộ điều khiển, dịch vụ nghiệp vụ và thành phần truy cập dữ liệu. Các nhóm chức năng được triển khai gồm quản lý tài khoản, sản phẩm, giỏ hàng, đặt hàng, thanh toán, xử lý đơn và quản lý nhập xuất kho. Những thành phần hỗ trợ như hội thoại trực tuyến, quản lý nội dung, thống kê và nhật ký được tổ chức để phục vụ hoạt động của cửa hàng.
+1158 | Đối với trí tuệ nhân tạo, hệ thống tích hợp chức năng tìm kiếm bằng ngôn ngữ tự nhiên, tư vấn mỹ phẩm và diễn giải kết quả dự báo tồn kho. Dữ liệu sản phẩm được sử dụng làm ngữ cảnh hỗ trợ phản hồi. Đối với IoT, camera phục vụ thu nhận mã vạch, còn ESP32-S3 thực hiện báo hiệu theo trạng thái xử lý. Kết quả nhận dạng được phân biệt với việc xác nhận chứng từ để tránh nhầm lẫn giữa quét thành công và cập nhật tồn kho.
+1159 | Nội dung kiểm thử tập trung vào các tình huống sử dụng hợp lệ, dữ liệu không hợp lệ, phân quyền, xử lý giao dịch và lỗi kết nối. Các trường hợp này là cơ sở để đối chiếu kết quả thực tế với yêu cầu, phát hiện sai lệch và xác định những nội dung cần hoàn thiện. Việc đánh giá cần căn cứ vào kết quả đã thực hiện, không chỉ dựa trên giao diện hoặc khả năng phản hồi của từng chức năng.
+1160 | Bên cạnh các chức năng đã xây dựng, hệ thống còn những giới hạn về dữ liệu thử nghiệm, chất lượng phản hồi AI, kết nối thiết bị và tài nguyên triển khai. Khả năng đáp ứng khi có nhiều người dùng đồng thời cần được kiểm tra thêm trước khi mở rộng phạm vi sử dụng. Những kết quả và hạn chế được trình bày trong chương là cơ sở cho phần kết luận, đồng thời định hướng các công việc phát triển tiếp theo.
+1161 | 
+1162 | 
+1163 | 
+1164 | 
+1165 | 
+1166 | 
+1167 | 
+1168 | 
+1169 | 
+1170 | 
+1171 | 
+1172 | 
+1173 | 
+1174 | 
+1175 | 
+1176 | 
+1177 | 
+1178 | 
+1179 | 
+1180 | 
+1181 | 
+1182 | KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+1183 | 1. Kết quả đạt được
+1184 | Đề tài “Nghiên cứu ứng dụng AI trong tư vấn mỹ phẩm kết hợp IoT trong quản lý nhập xuất kho” được thực hiện nhằm xây dựng hệ thống hỗ trợ lựa chọn mỹ phẩm và quản lý hàng hóa trên một nền tảng thống nhất. Qua quá trình nghiên cứu, phân tích, thiết kế và triển khai, đề tài đã hình thành hệ thống MyPhamAI với các nhóm chức năng phục vụ khách hàng, nhân viên và quản trị viên.
+1185 | Về mặt phân tích và thiết kế, đề tài đã xác định các tác nhân, yêu cầu chức năng, yêu cầu phi chức năng và quy trình nghiệp vụ. Các mô hình Use Case, sơ đồ lớp, sơ đồ hoạt động, sơ đồ tuần tự và sơ đồ quan hệ dữ liệu được xây dựng để mô tả cấu trúc và cách thức xử lý của hệ thống. Cơ sở dữ liệu được tổ chức để liên kết thông tin người dùng, sản phẩm, đơn hàng, thanh toán và chứng từ kho.
+1186 | Về mặt triển khai, hệ thống được xây dựng bằng ASP.NET Core MVC, sử dụng Entity Framework Core để làm việc với SQL Server. Các chức năng đã được tổ chức gồm quản lý tài khoản và phân quyền, tra cứu sản phẩm, giỏ hàng, đặt hàng, áp dụng mã giảm giá, thanh toán PayOS và theo dõi đơn hàng. Phần quản trị hỗ trợ quản lý sản phẩm, danh mục, người dùng, nội dung và các nghiệp vụ nhập, xuất, kiểm kê kho.
+1187 | Đối với trí tuệ nhân tạo, đề tài đã tích hợp dịch vụ DeepSeek để hỗ trợ tìm kiếm sản phẩm bằng ngôn ngữ tự nhiên và tư vấn mỹ phẩm. Thông tin do người dùng cung cấp được kết hợp với dữ liệu sản phẩm để chuẩn bị yêu cầu gửi đến mô hình. Ngoài ra, AI còn được sử dụng để diễn giải kết quả dự báo tồn kho, hỗ trợ người quản lý theo dõi và tham khảo kế hoạch hàng hóa.
+1188 | Đối với IoT, đề tài đã xây dựng phương án kết hợp quét mã vạch bằng camera với thiết bị ESP32-S3 để báo hiệu kết quả xử lý. Thông tin nhận dạng hỗ trợ nhân viên lựa chọn và kiểm tra sản phẩm trong nghiệp vụ kho. Hệ thống phân biệt kết quả quét với kết quả xác nhận chứng từ; tồn kho chỉ thay đổi khi nghiệp vụ được xử lý hợp lệ.
+1189 | Ứng dụng được triển khai trực tuyến trên Azure App Service với gói Free F1, phục vụ truy cập và thử nghiệm từ máy tính, điện thoại và thiết bị kết nối mạng. Các tình huống kiểm thử được xây dựng để kiểm tra chức năng, phân quyền, dữ liệu đầu vào và sự phối hợp với các dịch vụ bên ngoài. Những kết quả này tạo cơ sở đánh giá khả năng kết hợp AI và IoT trong phạm vi một hệ thống kinh doanh mỹ phẩm.
+1190 | 2. Kiến thức, kỹ năng và kinh nghiệm tích lũy
+1191 | Thông qua quá trình thực hiện đề tài, em đã củng cố kiến thức về phát triển ứng dụng web, cơ sở dữ liệu quan hệ và tổ chức nghiệp vụ trong hệ thống bán hàng. Việc xây dựng mô hình dữ liệu và xử lý các quan hệ giữa sản phẩm, đơn hàng, thanh toán và kho giúp em hiểu rõ hơn vai trò của tính toàn vẹn và nhất quán dữ liệu.
+1192 | Em đã vận dụng kiến thức ASP.NET Core MVC, C#, Entity Framework Core và SQL Server để xây dựng các thành phần của ứng dụng. Quá trình phân chia mã nguồn thành Controller, Service, Interface và ViewModel giúp em rèn luyện cách tổ chức chương trình theo trách nhiệm, thuận tiện hơn khi sửa lỗi và bổ sung chức năng.
+1193 | Việc tích hợp dịch vụ AI giúp em tiếp cận phương pháp giao tiếp qua API, chuẩn bị ngữ cảnh, xây dựng hướng dẫn cho mô hình và xử lý phản hồi. Qua đó, em nhận thức rõ rằng khả năng diễn đạt của mô hình cần đi kèm dữ liệu đáng tin cậy và cơ chế kiểm tra; nội dung phản hồi không thể mặc nhiên được xem là chính xác.
+1194 | Đối với IoT, em đã có thêm kinh nghiệm lập trình ESP32-S3, cấu hình kết nối Wi-Fi, trao đổi dữ liệu với máy chủ và điều khiển LED báo hiệu. Quá trình thực hiện giúp em hiểu được sự khác biệt giữa dữ liệu thiết bị thu nhận, trạng thái kết nối và kết quả xử lý nghiệp vụ.
+1195 | Bên cạnh kiến thức chuyên môn, đề tài còn giúp em rèn luyện kỹ năng khảo sát yêu cầu, mô hình hóa, tìm hiểu tài liệu kỹ thuật, kiểm thử và trình bày báo cáo. Việc triển khai ứng dụng lên Azure cũng giúp em tiếp cận công việc cấu hình môi trường, quản lý thông tin xác thực và xử lý những khác biệt giữa máy phát triển với môi trường trực tuyến.
+1196 | 3. Những vấn đề chưa giải quyết
+1197 | Mặc dù đã triển khai các nhóm chức năng chính, đề tài vẫn còn một số giới hạn cần tiếp tục nghiên cứu và hoàn thiện.
+1198 | Trước hết, chất lượng tư vấn AI phụ thuộc vào mức độ đầy đủ của dữ liệu sản phẩm, thông tin khách hàng cung cấp và phản hồi của dịch vụ. Hệ thống chưa đủ cơ sở để bảo đảm mọi gợi ý đều phù hợp với từng cá nhân. Chức năng này chỉ hỗ trợ tham khảo trong lựa chọn mỹ phẩm, không thay thế việc đánh giá chuyên môn hoặc tư vấn của bác sĩ da liễu.
+1199 | 
+1200 | Việc đánh giá chức năng AI còn giới hạn trong phạm vi các tình huống thử nghiệm. Chưa có bộ dữ liệu đánh giá quy mô lớn và quy trình thẩm định chuyên môn để xác định toàn diện chất lượng tư vấn. Khả năng duy trì độ chính xác khi danh mục sản phẩm và nhu cầu người dùng thay đổi cũng cần được theo dõi thêm.
+1201 | Đối với IoT, phạm vi triển khai tập trung vào hỗ trợ nhận dạng mã vạch và báo hiệu kết quả. Quá trình kiểm đếm số lượng, đối chiếu hàng thực tế và xác nhận chứng từ vẫn cần sự tham gia của nhân viên. Khả năng quản lý đồng thời nhiều thiết bị, duy trì kết nối ổn định và phục hồi sau gián đoạn cần được thử nghiệm sâu hơn.
+1202 | Chức năng dự báo tồn kho phụ thuộc vào dữ liệu lịch sử và phương pháp tính toán được sử dụng. Khi dữ liệu ít hoặc nhu cầu thay đổi bất thường, kết quả có thể chưa phản ánh đầy đủ tình hình kinh doanh. Vì vậy, đề xuất nhập hàng vẫn cần được người quản lý xem xét cùng các yếu tố thực tế.
+1203 | Ngoài ra, môi trường triển khai Azure Free F1 và quy mô thử nghiệm hiện tại chưa đủ để kết luận về khả năng phục vụ lượng truy cập lớn. Các nội dung như kiểm thử tải, đánh giá bảo mật chuyên sâu, khôi phục dữ liệu và độ ổn định khi vận hành dài hạn cần được tiếp tục thực hiện.
+1204 | 4. Hướng phát triển
+1205 | Trong thời gian tới, hệ thống MyPhamAI có thể được phát triển theo các hướng sau:
+1206 | Thứ nhất, hoàn thiện dữ liệu và nâng cao chất lượng tư vấn AI. Tiếp tục chuẩn hóa thông tin thành phần, công dụng, loại da và hướng dẫn sử dụng theo nguồn có thể kiểm chứng. Xây dựng bộ câu hỏi đánh giá, tiêu chí chấm kết quả và cơ chế tiếp nhận phản hồi để cải thiện chất lượng tư vấn. Đồng thời, nghiên cứu phương pháp truy xuất dữ liệu phù hợp khi danh mục sản phẩm mở rộng.
+1207 | Thứ hai, tăng khả năng kiểm soát phản hồi của AI. Bổ sung kiểm tra sản phẩm được nhắc đến, điều kiện giá và tình trạng còn hàng. Hoàn thiện cách xử lý câu hỏi ngoài phạm vi, yêu cầu thiếu thông tin và nội dung có nguy cơ gây hiểu nhầm. Việc cá nhân hóa cần gắn với sự đồng ý của người dùng và giới hạn dữ liệu cần thiết.
+1208 | Thứ ba, hoàn thiện kết nối và quản lý thiết bị IoT. Bổ sung theo dõi trạng thái thiết bị, thời điểm liên lạc và lịch sử sự kiện. Nghiên cứu cơ chế kết nối phù hợp khi số lượng thiết bị tăng, tăng khả năng xử lý gián đoạn và ngăn dữ liệu lặp. Hoàn thiện xác thực thiết bị và kiểm tra chứng thư máy chủ khi triển khai ngoài môi trường thử nghiệm.
+1209 | Thứ tư, mở rộng chức năng quản lý kho. Tăng cường cảnh báo hàng sắp hết hạn, hỗ trợ lựa chọn lô xuất theo hạn sử dụng và bổ sung các quy trình trả hàng, điều chuyển giữa kho. Các chức năng cần được xây dựng cùng cơ chế phê duyệt, truy vết và kiểm soát cập nhật đồng thời.
+1210 | Thứ năm, nâng cao chất lượng dự báo. Thu thập thêm dữ liệu bán hàng, xem xét yếu tố mùa vụ, chương trình khuyến mãi và thời gian cung ứng. So sánh các phương pháp bằng chỉ số đánh giá phù hợp để xác định phương án đáp ứng đặc điểm dữ liệu thực tế.
+1211 | Thứ sáu, cải thiện hiệu năng và độ tin cậy. Thực hiện kiểm thử tải, tối ưu truy vấn và theo dõi lỗi trong quá trình vận hành. Lựa chọn tài nguyên triển khai phù hợp với số lượng người dùng; xây dựng và kiểm tra phương án sao lưu, khôi phục dữ liệu.
+1212 | Thứ bảy, tiếp tục hoàn thiện trải nghiệm sử dụng. Cải tiến giao diện trên thiết bị di động, rút gọn thao tác nghiệp vụ và bổ sung hướng dẫn theo ngữ cảnh. Việc điều chỉnh cần dựa trên phản hồi của khách hàng và nhân viên sử dụng thực tế.
+1213 | Những hướng phát triển này nhằm tiếp tục hoàn thiện MyPhamAI từ mô hình triển khai trong phạm vi đồ án thành hệ thống có khả năng đáp ứng tốt hơn nhu cầu sử dụng thực tế.
+1214 | 
+1215 | 
+1216 | 
+1217 | 
+1218 | 
+1219 | 
+1220 | 
+1221 | 
+1222 | 
+1223 | TÀI LIỆU THAM KHẢO
+1224 | [1] Microsoft. (2026, January 27). Get started with ASP.NET Core MVC. Microsoft Learn. https://learn.microsoft.com/vi-vn/aspnet/core/tutorials/first-mvc-app/start-mvc?view=aspnetcore-8.0
+1225 | [2] Microsoft. (n.d.). Overview of ASP.NET Core MVC. Microsoft Learn. https://learn.microsoft.com/en-us/aspnet/core/mvc/overview
+1226 | [3] Microsoft. (n.d.). SQL Server technical documentation. Microsoft Learn. https://learn.microsoft.com/en-us/sql/sql-server/
+1227 | [4] Julie C. Meloni, HTML, CSS & JavaScript All in One, Sams Publishing, 2019.
+1228 | [5] Microsoft. (n.d.). Visual Studio documentation. Microsoft Learn. https://learn.microsoft.com/en-us/visualstudio/windows/
+1229 | [6] Microsoft, Entity Framework Core Documentation, Microsoft Docs, 2024. Truy cập tại: https://learn.microsoft.com/vi-vn/ef/core/
+1230 | [7] Microsoft, ASP.NET Core Security and Identity, Microsoft Learn, 2024. Truy cập tại: https://learn.microsoft.com/vi-vn/aspnet/core/security/?view=aspnetcore-8.0
+1231 | [8] DeepSeek. (n.d.). DeepSeek API Documentation. DeepSeek API Docs. Tài liệu
+1232 | hướng dẫn tích hợp DeepSeek API, xác thực bằng API Key và gửi yêu cầu đến các
+1233 | mô hình DeepSeek trong ứng dụng. Truy cập tại: https://api-docs.deepseek.com/
+1234 | [9] Microsoft. (n.d.). Introduction to ASP.NET Core. Microsoft Learn. Truy cập tại:
+1235 | https://learn.microsoft.com/en-us/aspnet/core/introduction-to-aspnet-core
+1236 | [10] Microsoft. (n.d.). Entity Framework Core – Database Providers. Microsoft Learn.
+1237 | Truy cập tại: https://learn.microsoft.com/en-us/ef/core/providers/
+1238 | [11] Microsoft. (n.d.). SQL Server and Azure SQL Documentation. Microsoft Learn.
+1239 | Truy cập tại: https://learn.microsoft.com/en-us/sql/
+1240 | [12] Hyndman, R. J., & Athanasopoulos, G. (2021). Forecasting: Principles and Practice (3rd ed.). OTexts. Nội dung về phương pháp trung bình trượt và dự báo chuỗi thời gian. Truy cập tại: https://otexts.com/fpp3/moving-averages.html
+1241 | [13] NIST/SEMATECH. (n.d.). Introduction to Time Series Analysis. Engineering Statistics Handbook. Tài liệu giới thiệu phân tích chuỗi thời gian và các kỹ thuật trung bình trượt. Truy cập tại:
+1242 | https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm
+1243 | [14] Microsoft. (n.d.). Azure App Service Documentation. Microsoft Learn. Tài liệu
+1244 | hướng dẫn triển khai và vận hành ứng dụng web trên Microsoft Azure. Truy cập tại:
+1245 | https://learn.microsoft.com/en-us/azure/app-service/
+1246 | [15] Microsoft. (n.d.). Azure SQL Database Documentation. Microsoft Learn. Tài liệu
+1247 | hướng dẫn sử dụng và quản lý cơ sở dữ liệu SQL trên nền tảng Microsoft Azure.
+1248 | Truy cập tại: https://learn.microsoft.com/en-us/azure/azure-sql/database/
+1249 | [16] GS1. (n.d.). GS1 General Specifications. GS1. Tài liệu về các tiêu chuẩn mã định
+1250 | danh, mã vạch và ứng dụng trong nhận diện, quản lý sản phẩm. Truy cập tại:
+1251 | https://ref.gs1.org/standards/genspecs/
+1252 | [17] DeepSeek. (n.d.). Models & Pricing. DeepSeek API Docs. Tài liệu cung cấp
+1253 | thông tin về các mô hình DeepSeek, khả năng hỗ trợ, giới hạn ngữ cảnh và chi phí
+1254 | sử dụng API. Truy cập tại: https://api-docs.deepseek.com/quick_start/pricing/
+1255 | 

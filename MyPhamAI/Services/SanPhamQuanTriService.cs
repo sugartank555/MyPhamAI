@@ -23,11 +23,12 @@ public class SanPhamQuanTriService : ISanPhamQuanTriService
         return truyVan.OrderByDescending(x => x.NgayTao).AsNoTracking().ToListAsync();
     }
 
-    public Task<SanPham?> LayTheoIdAsync(int id) => _duLieu.SanPhams.Include(x => x.SanPhamLoaiDas).Include(x => x.SanPhamCongDungs).AsNoTracking().FirstOrDefaultAsync(x => x.Id == id && !x.DaXoa);
+    public Task<SanPham?> LayTheoIdAsync(int id) => _duLieu.SanPhams.Include(x => x.SanPhamLoaiDas).Include(x => x.SanPhamCongDungs).Include(x => x.SanPhamThanhPhans).AsNoTracking().FirstOrDefaultAsync(x => x.Id == id && !x.DaXoa);
     public Task<List<DanhMuc>> LayDanhMucsAsync() => _duLieu.DanhMucs.Where(x => !x.DaXoa).OrderBy(x => x.TenDanhMuc).AsNoTracking().ToListAsync();
     public Task<List<ThuongHieu>> LayThuongHieusAsync() => _duLieu.ThuongHieus.Where(x => !x.DaXoa).OrderBy(x => x.TenThuongHieu).AsNoTracking().ToListAsync();
     public Task<List<LoaiDa>> LayLoaiDasAsync() => _duLieu.LoaiDas.OrderBy(x => x.TenLoaiDa).AsNoTracking().ToListAsync();
     public Task<List<CongDung>> LayCongDungsAsync() => _duLieu.CongDungs.OrderBy(x => x.TenCongDung).AsNoTracking().ToListAsync();
+    public Task<List<ThanhPhan>> LayThanhPhansAsync() => _duLieu.ThanhPhans.OrderBy(x => x.TenThanhPhan).AsNoTracking().ToListAsync();
 
     public async Task<string?> LuuAsync(SanPhamChinhSuaViewModel duLieu)
     {
@@ -50,10 +51,12 @@ public class SanPhamQuanTriService : ISanPhamQuanTriService
         {
             _duLieu.SanPhamLoaiDas.RemoveRange(_duLieu.SanPhamLoaiDas.Where(x => x.SanPhamId == sanPham.Id));
             _duLieu.SanPhamCongDungs.RemoveRange(_duLieu.SanPhamCongDungs.Where(x => x.SanPhamId == sanPham.Id));
+            _duLieu.SanPhamThanhPhans.RemoveRange(_duLieu.SanPhamThanhPhans.Where(x => x.SanPhamId == sanPham.Id));
         }
         await _duLieu.SaveChangesAsync();
         _duLieu.SanPhamLoaiDas.AddRange(duLieu.LoaiDaIds.Distinct().Select(id => new SanPhamLoaiDa { SanPhamId = sanPham.Id, LoaiDaId = id }));
         _duLieu.SanPhamCongDungs.AddRange(duLieu.CongDungIds.Distinct().Select(id => new SanPhamCongDung { SanPhamId = sanPham.Id, CongDungId = id }));
+        _duLieu.SanPhamThanhPhans.AddRange(duLieu.ThanhPhanIds.Distinct().Select(id => new SanPhamThanhPhan { SanPhamId = sanPham.Id, ThanhPhanId = id }));
         await _duLieu.SaveChangesAsync();
         return null;
     }

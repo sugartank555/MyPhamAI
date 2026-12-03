@@ -1,3 +1,60 @@
 @model MyPhamAI.ViewModels.DonHangHoanTatViewModel
-@{ViewData["Title"]="Đặt hàng thành công";}
-<div class="text-center py-5"><h1 class="text-success">Đặt hàng thành công!</h1><p>Mã đơn hàng của bạn: <strong>@Model.MaDonHang</strong></p><p>Tổng thanh toán: <strong>@Model.TongTien.ToString("N0") đ</strong> (@Model.PhuongThucThanhToan)</p><a class="btn btn-primary" asp-controller="SanPham" asp-action="Index">Tiếp tục mua sắm</a></div>
+
+@{
+    ViewData["Title"] = "Đơn hàng đã được tạo";
+    ViewData["BodyClass"] = "checkout-page";
+    var laPayOS = Model.PhuongThucThanhToan == "PAYOS";
+    var daThanhToan = Model.TrangThaiThanhToan == "DaThanhToan";
+}
+
+<section class="order-complete">
+    <span class="order-complete__eyebrow">Đơn hàng đã được ghi nhận</span>
+    <h1>Cảm ơn<br /><em>bạn.</em></h1>
+
+    @if (TempData["ThongBao"] is string thongBao)
+    {
+        <div class="alert alert-info">@thongBao</div>
+    }
+    @if (TempData["Loi"] is string loi)
+    {
+        <div class="alert alert-warning">@loi</div>
+    }
+
+    <div class="order-complete__grid">
+        <article>
+            <small>Mã đơn hàng</small>
+            <strong>@Model.MaDonHang</strong>
+        </article>
+        <article>
+            <small>Tổng thanh toán</small>
+            <strong>@Model.TongTien.ToString("N0") đ</strong>
+        </article>
+        <article class="@TrangThaiHienThi.LopThanhToan(Model.TrangThaiThanhToan, Model.PhuongThucThanhToan)">
+            <small>@TrangThaiHienThi.TenPhuongThuc(Model.PhuongThucThanhToan)</small>
+            <strong>@TrangThaiHienThi.TenThanhToan(Model.TrangThaiThanhToan, Model.PhuongThucThanhToan)</strong>
+        </article>
+    </div>
+
+    @if (laPayOS && !daThanhToan)
+    {
+        <p class="order-complete__note">
+            Đơn hàng chưa được coi là đã chuyển khoản cho đến khi PayOS gửi xác nhận thanh toán.
+        </p>
+        <form asp-action="ThanhToanLaiPayOS" asp-route-id="@Model.DonHangId" method="post">
+            <button class="checkout-submit" type="submit"><span>Thanh toán qua PayOS</span><b>→</b></button>
+        </form>
+    }
+    else if (!laPayOS)
+    {
+        <p class="order-complete__note">Bạn sẽ thanh toán tiền mặt khi nhận hàng thành công.</p>
+    }
+
+    <div class="order-complete__actions">
+        <a asp-controller="DonHangCuaToi" asp-action="ChiTiet" asp-route-id="@Model.DonHangId">Xem chi tiết đơn hàng</a>
+        <a asp-controller="SanPham" asp-action="Index">Tiếp tục mua sắm</a>
+    </div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/checkout.css" asp-append-version="true" />
+}

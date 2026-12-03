@@ -1,0 +1,30 @@
+/* Shared typography for storefront, administration and staff pages. */
+:root {
+    --font-heading: "Playfair Display", "Times New Roman", serif;
+    --font-body: "Manrope", Arial, sans-serif;
+    --serif: var(--font-heading);
+    --sans: var(--font-body);
+    --admin-serif: var(--font-heading);
+    --admin-sans: var(--font-body);
+}
+
+body {
+    font-family: var(--font-body);
+    font-style: normal;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: var(--font-heading);
+    font-style: normal;
+}
+
+/* Keep emphasis semantic while displaying all text upright. */
+em, i, cite, address, dfn, var {
+    font-style: normal;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+    font-style: normal;
+}

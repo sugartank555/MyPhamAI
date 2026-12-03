@@ -1,0 +1,37 @@
+@{
+    var daDangNhapLiveChat = User.Identity?.IsAuthenticated == true;
+    var laNhanVienLiveChat = User.IsInRole("NhanVien") || User.IsInRole("QuanTriVien");
+    var coTheLiveChat = daDangNhapLiveChat && !laNhanVienLiveChat;
+    var duongDanSauDangNhap = Context.Request.Path + Context.Request.QueryString;
+    var duongDanMoLiveChat = !daDangNhapLiveChat
+        ? Url.Action("DangNhap", "TaiKhoan", new { returnUrl = duongDanSauDangNhap })
+        : laNhanVienLiveChat
+            ? Url.Action("Index", "LiveChat", new { area = "Staff" })
+            : string.Empty;
+}
+<div class="customer-live-chat" data-customer-live-chat
+     data-live-chat-enabled="@coTheLiveChat.ToString().ToLowerInvariant()"
+     data-live-chat-target-url="@duongDanMoLiveChat"
+     data-live-chat-upload-url="@Url.Action("UploadImage", "LiveChatUpload", new { area = "" })">
+    <button class="customer-live-chat__launcher" type="button" data-live-chat-toggle
+            aria-label="Mở chat trực tiếp với tư vấn viên" aria-controls="customerLiveChatPanel"
+            aria-expanded="false" title="Chat trực tiếp">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.2 18.4 3.5 21l1-4.6A8.4 8.4 0 0 1 3 11.6C3 6.9 7 3 12 3s9 3.9 9 8.6-4 8.5-9 8.5c-1.8 0-3.4-.5-4.8-1.2Z" />
+            <path d="M8 10.2h8M8 13.5h5" />
+        </svg>
+        <span class="customer-live-chat__online" aria-hidden="true"></span>
+        <span class="visually-hidden">Chat trực tiếp</span>
+    </button>
+    <section class="customer-live-chat__panel" id="customerLiveChatPanel" data-live-chat-panel
+             role="dialog" aria-modal="true" aria-label="Tư vấn trực tuyến" aria-hidden="true" hidden>
+        <header><div><strong>Tư vấn trực tuyến</strong><span data-live-chat-status>Gửi câu hỏi để gặp tư vấn viên</span></div><button type="button" data-live-chat-toggle aria-label="Đóng">×</button></header>
+        <div class="customer-live-chat__messages" data-live-chat-messages><p class="live-chat-intro">Chào bạn! Hãy mô tả điều bạn cần hỗ trợ, đội ngũ MyPhamAI sẽ phản hồi ngay khi có thể.</p></div>
+        <form data-live-chat-form>
+            @Html.AntiForgeryToken()
+            <label class="live-chat-image-picker" title="Gửi hình ảnh"><span aria-hidden="true">＋</span><span class="visually-hidden">Chọn ảnh</span><input type="file" data-live-chat-image accept="image/*,.heic,.heif,.dng" /></label>
+            <input maxlength="2000" autocomplete="off" placeholder="Nhập câu hỏi…" required />
+            <button type="submit" aria-label="Gửi">↑</button>
+        </form>
+    </section>
+</div>

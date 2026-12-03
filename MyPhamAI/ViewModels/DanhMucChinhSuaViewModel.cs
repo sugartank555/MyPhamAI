@@ -19,9 +19,10 @@ public class DanhMucChinhSuaViewModel
     [Display(Name = "Mô tả")]
     public string? MoTa { get; set; }
 
-    [MaxLength(500)]
-    [Display(Name = "Đường dẫn hình ảnh")]
-    public string? HinhAnh { get; set; }
+    [Display(Name = "Ảnh danh mục")]
+    public IFormFile? TepAnh { get; set; }
+
+    public string? HinhAnhHienTai { get; set; }
 
     [Display(Name = "Hiển thị")]
     public bool HienThi { get; set; } = true;

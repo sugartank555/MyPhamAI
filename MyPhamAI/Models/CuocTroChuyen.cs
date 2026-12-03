@@ -8,6 +8,16 @@ namespace MyPhamAI.Models
 
         public int? NguoiDungId { get; set; }
 
+        public int? NhanVienPhuTrachId { get; set; }
+
+        [Required]
+        [MaxLength(30)]
+        public string Loai { get; set; } = "TuVanAI";
+
+        [Required]
+        [MaxLength(30)]
+        public string TrangThai { get; set; } = "KhongApDung";
+
         [MaxLength(100)]
         public string? MaPhien { get; set; }
 
@@ -18,7 +28,13 @@ namespace MyPhamAI.Models
 
         public DateTime? NgayCapNhat { get; set; }
 
+        public DateTime? NgayNhan { get; set; }
+
+        public DateTime? NgayDong { get; set; }
+
         public NguoiDung? NguoiDung { get; set; }
+
+        public NguoiDung? NhanVienPhuTrach { get; set; }
 
         public ICollection<TinNhan> TinNhans { get; set; }
             = new List<TinNhan>();

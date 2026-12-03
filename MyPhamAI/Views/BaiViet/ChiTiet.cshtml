@@ -1,0 +1,3 @@
+@model MyPhamAI.Models.BaiViet
+@{ViewData["Title"]=Model.TieuDe;}
+<article class="mx-auto" style="max-width:800px"><h1>@Model.TieuDe</h1><p class="text-muted">@Model.NgayTao.ToLocalTime().ToString("dd/MM/yyyy")</p>@if(Model.AnhDaiDien is not null){<img src="@Model.AnhDaiDien" class="img-fluid rounded mb-4" alt="@Model.TieuDe"/>}<div style="white-space:pre-line">@Model.NoiDung</div></article>

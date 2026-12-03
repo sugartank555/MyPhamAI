@@ -1,3 +1,104 @@
 @model List<MyPhamAI.ViewModels.DonHangCuaToiViewModel>
-@{ViewData["Title"]="Đơn hàng của tôi";}
-<div class="d-flex justify-content-between align-items-center mb-4"><div><h1 class="h3 mb-1">Đơn hàng của tôi</h1><p class="text-muted mb-0">Theo dõi tình trạng các đơn đã đặt.</p></div><a asp-controller="SanPham" asp-action="Index" class="btn btn-outline-primary">Mua sắm</a></div><div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Mã đơn</th><th>Ngày đặt</th><th>Sản phẩm</th><th>Tổng tiền</th><th>Trạng thái</th><th>Thanh toán</th></tr></thead><tbody>@foreach(var x in Model){<tr><td><strong>@x.MaDonHang</strong></td><td>@x.NgayTao.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td><td>@x.TongSoLuong sản phẩm</td><td>@x.TongTien.ToString("N0") đ</td><td><span class="badge text-bg-secondary">@x.TrangThaiDonHang</span></td><td>@x.TrangThaiThanhToan</td></tr>}@if(!Model.Any()){<tr><td colspan="6" class="text-center text-muted py-4">Bạn chưa có đơn hàng nào.</td></tr>}</tbody></table></div></div>
+
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+    ViewData["BodyClass"] = "account-page";
+}
+
+<partial name="_AccountNav" />
+
+<header class="account-list-heading">
+    <div>
+        <span>Lịch sử mua sắm · @Model.Count.ToString("00") đơn hàng</span>
+        <h1>Đơn hàng<br /><em>của tôi.</em></h1>
+        <p>Theo dõi riêng trạng thái giao hàng và thanh toán của từng đơn.</p>
+    </div>
+    <a class="account-outline-link" asp-controller="SanPham" asp-action="Index">
+        <span>Tiếp tục mua sắm</span><b>↗</b>
+    </a>
+</header>
+
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="account-notice" role="status"><span>✓</span><p>@thongBao</p></div>
+}
+@if (TempData["Loi"] is string loi)
+{
+    <div class="account-notice account-notice--error" role="alert"><span>!</span><p>@loi</p></div>
+}
+
+@if (Model.Any())
+{
+    <section class="order-account-grid" aria-label="Danh sách đơn hàng">
+        @foreach (var donHang in Model)
+        {
+            var laPayOS = donHang.PhuongThucThanhToan == "PAYOS";
+            var choThanhToanPayOS = laPayOS && (donHang.TrangThaiThanhToan is "ChoThanhToan" or "DaHuy")
+                && donHang.TrangThaiDonHang != "DaHuy";
+            <article class="order-account-card">
+                <header>
+                    <div>
+                        <small>@donHang.NgayTao.ToLocalTime().ToString("dd.MM.yyyy · HH:mm")</small>
+                        <h2>@donHang.MaDonHang</h2>
+                    </div>
+                    <strong>@donHang.TongTien.ToString("N0") đ</strong>
+                </header>
+
+                <div class="order-account-card__states">
+                    <div class="@TrangThaiHienThi.LopDonHang(donHang.TrangThaiDonHang)">
+                        <small>Đơn hàng</small>
+                        <strong>@TrangThaiHienThi.TenDonHang(donHang.TrangThaiDonHang)</strong>
+                    </div>
+                    <div class="@TrangThaiHienThi.LopThanhToan(donHang.TrangThaiThanhToan, donHang.PhuongThucThanhToan)">
+                        <small>Thanh toán · @(laPayOS ? "PayOS" : "COD")</small>
+                        <strong>@TrangThaiHienThi.TenThanhToan(donHang.TrangThaiThanhToan, donHang.PhuongThucThanhToan)</strong>
+                    </div>
+                </div>
+
+                <div class="order-account-card__meta">
+                    <span>@donHang.TongSoLuong sản phẩm</span>
+                    <span>@TrangThaiHienThi.TenPhuongThuc(donHang.PhuongThucThanhToan)</span>
+                    @if (donHang.NgayThanhToan is not null)
+                    {
+                        <span>Nhận tiền: @donHang.NgayThanhToan.Value.ToLocalTime().ToString("dd/MM HH:mm")</span>
+                    }
+                </div>
+
+                <footer>
+                    <a asp-action="ChiTiet" asp-route-id="@donHang.Id">Xem chi tiết <b>→</b></a>
+                    <div>
+                        @if (choThanhToanPayOS)
+                        {
+                            <form asp-controller="DatHang" asp-action="ThanhToanLaiPayOS"
+                                  asp-route-id="@donHang.Id" method="post">
+                                <button class="order-pay-link">Thanh toán ngay</button>
+                            </form>
+                        }
+                        @if (donHang.TrangThaiDonHang == "ChoXacNhan")
+                        {
+                            <form asp-action="Huy" method="post">
+                                <input type="hidden" name="id" value="@donHang.Id" />
+                                <button class="account-danger-link"
+                                        onclick="return confirm('Bạn chắc chắn muốn hủy đơn hàng này?')">Hủy đơn</button>
+                            </form>
+                        }
+                    </div>
+                </footer>
+            </article>
+        }
+    </section>
+}
+else
+{
+    <section class="account-table-shell">
+        <div class="account-empty">
+            <span>0</span>
+            <div><small>Danh sách đang trống</small><h2>Chưa có đơn hàng nào.</h2><p>Những sản phẩm dành riêng cho làn da của bạn đang chờ được khám phá.</p></div>
+            <a asp-controller="SanPham" asp-action="Index">Bắt đầu mua sắm →</a>
+        </div>
+    </section>
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/account.css" asp-append-version="true" />
+}

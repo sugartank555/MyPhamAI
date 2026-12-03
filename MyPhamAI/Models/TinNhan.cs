@@ -8,6 +8,8 @@ namespace MyPhamAI.Models
 
         public int CuocTroChuyenId { get; set; }
 
+        public int? NguoiGuiId { get; set; }
+
         [Required]
         [MaxLength(30)]
         public string VaiTroNguoiGui { get; set; } = string.Empty;
@@ -18,5 +20,9 @@ namespace MyPhamAI.Models
         public DateTime NgayTao { get; set; } = DateTime.UtcNow;
 
         public CuocTroChuyen CuocTroChuyen { get; set; } = null!;
+
+        public NguoiDung? NguoiGui { get; set; }
+
+        public AnhTinNhan? Anh { get; set; }
     }
 }

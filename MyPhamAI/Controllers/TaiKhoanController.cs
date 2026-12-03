@@ -92,6 +92,40 @@ public class TaiKhoanController : Controller
     }
 
     [Authorize]
+    [HttpGet("ho-so")]
+    public async Task<IActionResult> HoSo()
+    {
+        var hoSo = await _taiKhoanService.LayHoSoAsync(int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!));
+        return hoSo is null ? NotFound() : View(hoSo);
+    }
+
+    [Authorize]
+    [HttpPost("ho-so")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> HoSo(HoSoCaNhanViewModel duLieu)
+    {
+        if (!ModelState.IsValid) return View(duLieu);
+        var loi = await _taiKhoanService.CapNhatHoSoAsync(int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!), duLieu);
+        if (loi is not null) { ModelState.AddModelError(string.Empty, loi); return View(duLieu); }
+        TempData["ThongBao"] = "Đã cập nhật hồ sơ cá nhân."; return RedirectToAction(nameof(HoSo));
+    }
+
+    [Authorize]
+    [HttpGet("doi-mat-khau")]
+    public IActionResult DoiMatKhau() => View(new DoiMatKhauViewModel());
+
+    [Authorize]
+    [HttpPost("doi-mat-khau")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DoiMatKhau(DoiMatKhauViewModel duLieu)
+    {
+        if (!ModelState.IsValid) return View(duLieu);
+        var loi = await _taiKhoanService.DoiMatKhauAsync(int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!), duLieu);
+        if (loi is not null) { ModelState.AddModelError(string.Empty, loi); return View(duLieu); }
+        TempData["ThongBao"] = "Đã đổi mật khẩu thành công."; return RedirectToAction(nameof(HoSo));
+    }
+
+    [Authorize]
     [HttpPost("dang-xuat")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DangXuat()

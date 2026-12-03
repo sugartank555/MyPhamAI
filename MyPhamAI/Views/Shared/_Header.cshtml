@@ -1,0 +1,137 @@
+@using Microsoft.EntityFrameworkCore
+@using System.Security.Claims
+@inject MyPhamAI.Data.ApplicationDbContext DuLieu
+@{
+    var daDangNhap = User.Identity?.IsAuthenticated == true;
+    var coQuyenNhanVien = User.IsInRole("NhanVien") || User.IsInRole("QuanTriVien");
+    var controllerHienTai = ViewContext.RouteData.Values["controller"]?.ToString();
+    var soYeuThich = 0;
+    var soLuongGioHang = 0;
+    if (daDangNhap && int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var nguoiDungId))
+    {
+        soYeuThich = await DuLieu.SanPhamYeuThichs.CountAsync(x => x.NguoiDungId == nguoiDungId);
+        soLuongGioHang = await DuLieu.ChiTietGioHangs.Where(x => x.GioHang.NguoiDungId == nguoiDungId).SumAsync(x => (int?)x.SoLuong) ?? 0;
+    }
+}
+<div class="announcement-bar"><span>Miễn phí giao hàng cho đơn từ 500.000đ</span><span class="announcement-note">Vẻ đẹp dành riêng cho bạn · Sài Gòn</span></div>
+<header class="site-header" data-header>
+    <div class="header-shell">
+        <a class="brand brand--image" asp-controller="Home" asp-action="Index" aria-label="MyPhamAI — Trang chủ">
+            <img src="~/images/logo-myphamai-light.svg" alt="MyPhamAI" width="220" height="52" />
+        </a>
+        <nav class="desktop-nav" aria-label="Điều hướng chính">
+            <a class="nav-pill @(controllerHienTai == "SanPham" ? "is-current" : null)" asp-controller="SanPham" asp-action="Index"><span>01</span>Cửa hàng</a>
+            <a class="nav-pill" asp-controller="SanPham" asp-action="Index" asp-route-sapXep="noi-bat"><span>02</span>Chăm sóc da</a>
+            <a class="nav-pill" asp-controller="SanPham" asp-action="Index"><span>03</span>Sản phẩm mới</a>
+            <a class="nav-pill" asp-controller="SanPham" asp-action="Index" asp-route-sapXep="noi-bat"><span>04</span>Bán chạy</a>
+            <a class="nav-pill" href="/#philosophy"><span>05</span>Về chúng tôi</a>
+            <a class="nav-pill @(controllerHienTai == "BaiViet" ? "is-current" : null)" asp-controller="BaiViet" asp-action="Index"><span>06</span>Cẩm nang</a>
+            <a class="nav-pill nav-pill--ai @(controllerHienTai == "TuVanDa" ? "is-current" : null)" asp-controller="TuVanDa" asp-action="Index"><span>07</span>Tư vấn AI <b>✦</b></a>
+        </nav>
+        <div class="header-actions">
+            <button class="header-action hide-tablet" type="button" data-search-toggle aria-controls="searchPanel" aria-expanded="false" aria-label="Mở tìm kiếm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg><span>Tìm kiếm</span></button>
+            @if (daDangNhap)
+            {
+                <div class="account-menu-wrap hide-tablet">
+                    <button class="header-action"
+                            type="button"
+                            data-account-toggle
+                            aria-controls="accountMenu"
+                            aria-expanded="false"
+                            aria-haspopup="menu">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="8" r="3.5"></circle>
+                            <path d="M5 20c.7-4 3-6 7-6s6.3 2 7 6"></path>
+                        </svg>
+                        <span>Tài khoản</span>
+                        <svg class="account-chevron" viewBox="0 0 12 12" aria-hidden="true">
+                            <path d="m2 4 4 4 4-4"></path>
+                        </svg>
+                    </button>
+                    <div class="account-menu" id="accountMenu" data-account-menu aria-hidden="true" role="menu">
+                        <div class="account-menu__head">
+                            <span>Tài khoản của bạn</span>
+                            <strong>@User.Identity?.Name</strong>
+                        </div>
+                        <nav aria-label="Quản lý tài khoản">
+                            <a asp-controller="TuVanDa" asp-action="Index" role="menuitem">
+                                <span>Tư vấn da với AI</span><b>✦</b>
+                            </a>
+                            <a asp-controller="SanPhamYeuThich" asp-action="Index" role="menuitem">
+                                <span>Sản phẩm yêu thích (@soYeuThich)</span><b>→</b>
+                            </a>
+                            <a asp-controller="GioHang" asp-action="Index" role="menuitem">
+                                <span>Giỏ hàng (@soLuongGioHang)</span><b>→</b>
+                            </a>
+                            <a asp-controller="TaiKhoan" asp-action="HoSo" role="menuitem">
+                                <span>Hồ sơ cá nhân</span><b>→</b>
+                            </a>
+                            <a asp-controller="DonHangCuaToi" asp-action="Index" role="menuitem">
+                                <span>Giao hàng và đơn hàng</span><b>→</b>
+                            </a>
+                            <a asp-controller="DiaChiGiaoHang" asp-action="Index" role="menuitem">
+                                <span>Địa chỉ giao hàng</span><b>→</b>
+                            </a>
+                            <a asp-controller="TaiKhoan" asp-action="DoiMatKhau" role="menuitem">
+                                <span>Đổi mật khẩu</span><b>→</b>
+                            </a>
+                            <a asp-controller="Home" asp-action="Privacy" role="menuitem">
+                                <span>Quyền riêng tư</span><b>→</b>
+                            </a>
+                        </nav>
+                        <form asp-controller="TaiKhoan" asp-action="DangXuat" method="post">
+                            <button type="submit" role="menuitem">
+                                <span>Đăng xuất tài khoản</span><b>↗</b>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            }
+            else { <a class="header-action hide-tablet" asp-controller="TaiKhoan" asp-action="DangNhap" aria-label="Đăng nhập"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.7-4 3-6 7-6s6.3 2 7 6"></path></svg><span>Đăng nhập</span></a> }
+            <a class="header-action header-action--square hide-tablet" asp-controller="SanPhamYeuThich" asp-action="Index" aria-label="Sản phẩm yêu thích, @soYeuThich sản phẩm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 5.8c-2-2.1-5.3-1.7-7 .4L12 8.3l-1.7-2.1c-1.7-2.1-5-2.5-7-.4-2.1 2.2-1.8 5.7.4 7.7L12 21l8.3-7.5c2.2-2 2.6-5.5.5-7.7Z"></path></svg><span class="header-count">@soYeuThich</span></a>
+            <button class="header-action header-action--cart cart-trigger" type="button" data-cart-toggle aria-controls="cartDrawer" aria-expanded="false" aria-label="Giỏ hàng, @soLuongGioHang sản phẩm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 12H5L4 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg><span>Giỏ hàng</span><b>@soLuongGioHang</b></button>
+            <button class="menu-toggle" type="button" data-menu-toggle aria-controls="mobileMenu" aria-expanded="false" aria-label="Mở menu"><i></i><i></i></button>
+        </div>
+    </div>
+</header>
+<section class="search-panel" id="searchPanel" aria-hidden="true" aria-label="AI tìm kiếm sản phẩm"><div class="search-panel__inner"><div><span>AI Search / DeepSeek ✦</span><h2>Nói điều làn da<br /><em>đang cần.</em></h2></div><form asp-controller="SanPham" asp-action="TimKiemAI" method="get" data-ai-search-form><label for="headerSearch">Tìm bằng ngôn ngữ tự nhiên</label><div><input id="headerSearch" name="cauHoi" type="search" maxlength="500" required placeholder="Serum cho da dầu mụn dưới 500 nghìn..." autocomplete="off" /><button type="submit" aria-label="Nhờ AI tìm kiếm"><span class="visually-hidden" data-ai-button-text>Nhờ AI tìm</span>✦</button></div><small>AI hiểu loại da, nhu cầu, thương hiệu, mức giá và cách sắp xếp.</small></form><button class="search-panel__close" type="button" data-search-close aria-label="Đóng tìm kiếm">Đóng ×</button></div></section>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+        <span class="menu-kicker">Danh mục / Tài khoản</span>
+        <nav aria-label="Điều hướng di động">
+            <a asp-controller="Home" asp-action="Index"><span>01</span>Trang chủ</a>
+            <a asp-controller="SanPham" asp-action="Index"><span>02</span>Cửa hàng</a>
+            <a asp-controller="SanPham" asp-action="Index" asp-route-sapXep="noi-bat"><span>03</span>Bán chạy</a>
+            <a asp-controller="TuVanDa" asp-action="Index"><span>04</span>Tư vấn da AI ✦</a>
+            <a asp-controller="BaiViet" asp-action="Index"><span>05</span>Cẩm nang</a>
+            <a asp-controller="SanPhamYeuThich" asp-action="Index"><span>06</span>Yêu thích (@soYeuThich)</a>
+            <a asp-controller="GioHang" asp-action="Index"><span>07</span>Giỏ hàng (@soLuongGioHang)</a>
+            @if (daDangNhap)
+            {
+                <a asp-controller="TaiKhoan" asp-action="HoSo"><span>08</span>Hồ sơ cá nhân</a>
+                <a asp-controller="DonHangCuaToi" asp-action="Index"><span>09</span>Đơn hàng</a>
+                <a asp-controller="DiaChiGiaoHang" asp-action="Index"><span>10</span>Địa chỉ giao hàng</a>
+                <a asp-controller="TaiKhoan" asp-action="DoiMatKhau"><span>11</span>Đổi mật khẩu</a>
+                <a asp-controller="Home" asp-action="Privacy"><span>12</span>Quyền riêng tư</a>
+            }
+            else
+            {
+                <a asp-controller="TaiKhoan" asp-action="DangNhap"><span>08</span>Đăng nhập</a>
+                <a asp-controller="TaiKhoan" asp-action="DangKy"><span>09</span>Đăng ký tài khoản</a>
+            }
+            @if (coQuyenNhanVien)
+            {
+                <a asp-area="Staff" asp-controller="TrangChu" asp-action="Index"><span>13</span>Khu vực nhân viên</a>
+            }
+        </nav>
+        @if (daDangNhap)
+        {
+            <form class="mobile-logout" asp-controller="TaiKhoan" asp-action="DangXuat" method="post">
+                <button type="submit">Đăng xuất tài khoản <span>↗</span></button>
+            </form>
+        }
+        <p>Chăm da đầy cân nhắc.<br />Hiệu quả dành riêng cho bạn.</p>
+    </div>
+</div>
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Giỏ hàng"><div class="drawer-head"><span>Giỏ hàng của bạn</span><button type="button" data-cart-close aria-label="Đóng giỏ hàng">Đóng ×</button></div><div class="drawer-body">@if (soLuongGioHang == 0) { <div class="drawer-empty"><span class="drawer-orbit">0</span><h2>Nghi thức của bạn<br />bắt đầu từ đây.</h2><p>Giỏ hàng của bạn đang trống.</p></div> } else { <div class="drawer-empty"><span class="drawer-orbit">@soLuongGioHang</span><h2>@soLuongGioHang sản phẩm<br />đang chờ bạn.</h2><p>Xem lại sản phẩm, số lượng và tổng tiền trong giỏ.</p></div> }</div><div class="drawer-foot"><a class="editorial-button editorial-button--dark" asp-controller="GioHang" asp-action="Index"><span>Xem giỏ hàng</span><b>→</b></a></div></aside>
+<div class="site-overlay" data-overlay aria-hidden="true"></div>

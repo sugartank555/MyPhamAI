@@ -1,11 +1,349 @@
-@{ViewData["Title"]="Quét mã vạch";}
-<div class="mb-4"><h2 class="h4 mb-1">Quét mã vạch sản phẩm</h2><p class="text-muted mb-0">Dùng máy quét, camera hoặc nhập trực tiếp mã vạch để nhận diện sản phẩm.</p></div><div class="row g-4"><div class="col-lg-6"><section class="the-noi-dung"><label for="maVach" class="form-label">Mã vạch</label><div class="input-group"><input id="maVach" class="form-control" autocomplete="off" autofocus placeholder="Quét hoặc nhập mã vạch"/><button id="nutTim" class="btn btn-primary">Kiểm tra</button></div><p class="form-text mb-0">Máy quét mã vạch dạng USB/Bluetooth thường tự nhập mã và gửi Enter.</p><hr/><button id="nutMoCamera" class="btn btn-outline-primary">Mở camera quét mã</button><button id="nutTatCamera" class="btn btn-light d-none">Tắt camera</button><video id="camera" class="w-100 rounded mt-3 d-none" autoplay playsinline></video><p id="thongBaoCamera" class="small text-muted mt-2 mb-0"></p></section></div><div class="col-lg-6"><section class="the-noi-dung h-100"><h3 class="h6">Kết quả</h3><div id="ketQua" class="trang-thai-rong">Chưa có mã vạch được kiểm tra.</div></section></div></div>
-@section Scripts{<script>
-const oMa=document.getElementById('maVach'),oKetQua=document.getElementById('ketQua'),oCamera=document.getElementById('camera'),oThongBao=document.getElementById('thongBaoCamera');let luongCamera,boDoc;
-function hienThi(html){oKetQua.className='';oKetQua.innerHTML=html;}
-async function tim(){const ma=oMa.value.trim();if(!ma)return;try{const p=await fetch('@Url.Action("TimSanPham")?maVach='+encodeURIComponent(ma));const d=await p.json();if(!p.ok)throw new Error(d.loi);hienThi(`<div><strong class="d-block h5">${d.tenSanPham}</strong><p class="mb-1 text-muted">${d.tenThuongHieu}</p><p class="mb-1">Mã sản phẩm: <code>${d.maSanPham}</code></p><p class="mb-0">Trạng thái: ${d.trangThai==='DangBan'?'Đang bán':'Ngừng bán'}</p></div>`);}catch(e){hienThi(`<div class="text-danger">${e.message}</div>`);}}
-document.getElementById('nutTim').addEventListener('click',tim);oMa.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tim();}});
-document.getElementById('nutMoCamera').addEventListener('click',async()=>{if(!('BarcodeDetector'in window)){oThongBao.textContent='Trình duyệt này chưa hỗ trợ quét trực tiếp bằng camera. Hãy dùng máy quét hoặc nhập mã.';return;}try{boDoc=new BarcodeDetector({formats:['ean_13','ean_8','code_128','code_39','upc_a','upc_e']});luongCamera=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});oCamera.srcObject=luongCamera;oCamera.classList.remove('d-none');document.getElementById('nutTatCamera').classList.remove('d-none');oThongBao.textContent='Đưa mã vạch vào khung hình.';quetLienTuc();}catch(e){oThongBao.textContent='Không thể mở camera: '+e.message;}});
-async function quetLienTuc(){if(!luongCamera)return;try{const ma=await boDoc.detect(oCamera);if(ma.length){oMa.value=ma[0].rawValue;tim();tatCamera();return;}}catch{}requestAnimationFrame(quetLienTuc);}
-function tatCamera(){luongCamera?.getTracks().forEach(x=>x.stop());luongCamera=null;oCamera.classList.add('d-none');document.getElementById('nutTatCamera').classList.add('d-none');}document.getElementById('nutTatCamera').addEventListener('click',tatCamera);
-</script>}
+@{
+    ViewData["Title"] = "Quét mã vạch";
+}
+
+<div class="mb-4">
+    <h2 class="h4 mb-1">Quét mã vạch sản phẩm</h2>
+    <p class="text-muted mb-0">Dùng camera điện thoại, máy quét hoặc nhập trực tiếp mã vạch để nhận diện sản phẩm.</p>
+</div>
+
+<div id="trangThaiThietBi" class="trang-thai-thiet-bi mb-3" role="status" aria-live="polite">
+    <span id="chamTrangThaiThietBi" class="trang-thai-thiet-bi__cham dang-kiem-tra" aria-hidden="true"></span>
+    <span id="noiDungTrangThaiThietBi">ESP32: Đang kiểm tra kết nối...</span>
+</div>
+@Html.AntiForgeryToken()
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <section class="the-noi-dung">
+            <label for="maVach" class="form-label">Mã vạch</label>
+            <div class="input-group">
+                <input id="maVach" class="form-control" autocomplete="off" inputmode="numeric"
+                       autofocus placeholder="Quét hoặc nhập mã vạch" />
+                <button id="nutTim" type="button" class="btn btn-primary">Kiểm tra</button>
+            </div>
+            <p class="form-text mb-0">Máy quét USB/Bluetooth thường tự nhập mã và gửi Enter.</p>
+
+            <hr />
+
+            <div class="d-flex flex-wrap gap-2">
+                <button id="nutMoCamera" type="button" class="btn btn-outline-primary">Mở camera quét mã</button>
+                <button id="nutTatCamera" type="button" class="btn btn-light d-none">Tắt camera</button>
+            </div>
+
+            <div id="khungCamera" class="khung-camera d-none mt-3">
+                <video id="camera" autoplay muted playsinline aria-label="Hình ảnh camera quét mã vạch"></video>
+                <div class="khung-camera__vung-quet" aria-hidden="true"></div>
+            </div>
+
+            <p id="thongBaoCamera" class="small text-muted mt-2 mb-0" role="status" aria-live="polite"></p>
+        </section>
+    </div>
+
+    <div class="col-lg-6">
+        <section class="the-noi-dung h-100">
+            <h3 class="h6">Kết quả</h3>
+            <div id="thongBaoQuet" class="alert d-none py-2" role="status" aria-live="polite"></div>
+            <div id="ketQua" class="trang-thai-rong">Chưa có mã vạch được kiểm tra.</div>
+        </section>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .khung-camera {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(29, 29, 27, .2);
+            border-radius: 4px;
+            background: #111;
+            aspect-ratio: 4 / 3;
+        }
+
+        .khung-camera video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .khung-camera__vung-quet {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: min(82%, 420px);
+            height: 38%;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            box-shadow: 0 0 0 999px rgba(0, 0, 0, .34);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .khung-camera__vung-quet::after {
+            position: absolute;
+            top: 50%;
+            right: 8px;
+            left: 8px;
+            height: 2px;
+            background: #e8bfa9;
+            box-shadow: 0 0 8px rgba(232, 191, 169, .8);
+            content: "";
+        }
+
+        .trang-thai-thiet-bi {
+            display: flex;
+            align-items: center;
+            gap: .55rem;
+            min-height: 2.25rem;
+            padding: .45rem .75rem;
+            border: 1px solid rgba(29, 29, 27, .14);
+            border-radius: 4px;
+            background: #fff;
+            font-size: .875rem;
+        }
+
+        .trang-thai-thiet-bi__cham {
+            flex: 0 0 auto;
+            width: .65rem;
+            height: .65rem;
+            border-radius: 50%;
+            background: #8a8a86;
+        }
+
+        .trang-thai-thiet-bi__cham.dang-ket-noi {
+            background: #198754;
+            box-shadow: 0 0 0 3px rgba(25, 135, 84, .14);
+        }
+
+        .trang-thai-thiet-bi__cham.mat-ket-noi { background: #dc3545; }
+        .trang-thai-thiet-bi__cham.dang-kiem-tra { background: #d39e00; }
+
+        @@media (max-width: 575.98px) {
+            .khung-camera { aspect-ratio: 3 / 4; }
+            #nutMoCamera, #nutTatCamera { width: 100%; }
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="~/lib/zxing-browser/zxing-browser.min.js"></script>
+    <script>
+        (() => {
+            const oMa = document.getElementById('maVach');
+            const oKetQua = document.getElementById('ketQua');
+            const oCamera = document.getElementById('camera');
+            const oKhungCamera = document.getElementById('khungCamera');
+            const oThongBao = document.getElementById('thongBaoCamera');
+            const oNutMo = document.getElementById('nutMoCamera');
+            const oNutTat = document.getElementById('nutTatCamera');
+            const oNutTim = document.getElementById('nutTim');
+            const oThongBaoQuet = document.getElementById('thongBaoQuet');
+            const oChamThietBi = document.getElementById('chamTrangThaiThietBi');
+            const oNoiDungThietBi = document.getElementById('noiDungTrangThaiThietBi');
+
+            let boDoc = null;
+            let dieuKhienCamera = null;
+            let dangXuLyMa = false;
+
+            const maHoaHtml = giaTri => String(giaTri ?? '')
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#039;');
+
+            function hienThi(html) {
+                oKetQua.className = '';
+                oKetQua.innerHTML = html;
+            }
+
+            function baoQuet(noiDung, loai) {
+                oThongBaoQuet.className = `alert alert-${loai} py-2`;
+                oThongBaoQuet.textContent = noiDung;
+            }
+
+            function baoCamera(noiDung, loai = 'muted') {
+                oThongBao.className = `small text-${loai} mt-2 mb-0`;
+                oThongBao.textContent = noiDung;
+            }
+
+            async function baoHieuEsp32(trangThai, maVach) {
+                const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+                if (!token) return false;
+
+                const noiDung = new URLSearchParams({ trangThai, maVach, __RequestVerificationToken: token });
+                try {
+                    const phanHoi = await fetch('@Url.Action("BaoHieu")', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+                        body: noiDung
+                    });
+                    return phanHoi.ok;
+                } catch {
+                    return false;
+                }
+            }
+
+            async function capNhatTrangThaiThietBi() {
+                try {
+                    const phanHoi = await fetch('@Url.Action("TrangThaiThietBi")', {
+                        cache: 'no-store'
+                    });
+                    if (!phanHoi.ok) throw new Error();
+
+                    const duLieu = await phanHoi.json();
+                    oChamThietBi.className = `trang-thai-thiet-bi__cham ${duLieu.dangKetNoi ? 'dang-ket-noi' : 'mat-ket-noi'}`;
+                    oNoiDungThietBi.textContent = duLieu.dangKetNoi
+                        ? `ESP32 ${duLieu.maThietBi}: Đang kết nối`
+                        : `ESP32 ${duLieu.maThietBi}: Chưa kết nối`;
+                } catch {
+                    oChamThietBi.className = 'trang-thai-thiet-bi__cham dang-kiem-tra';
+                    oNoiDungThietBi.textContent = 'ESP32: Không kiểm tra được trạng thái';
+                }
+            }
+
+            async function tim() {
+                const ma = oMa.value.trim();
+                if (!ma) {
+                    baoQuet('Vui lòng nhập hoặc quét mã vạch trước khi kiểm tra.', 'warning');
+                    oMa.focus();
+                    return;
+                }
+
+                oNutTim.disabled = true;
+                baoQuet(`Đang kiểm tra mã ${ma}...`, 'info');
+                try {
+                    const phanHoi = await fetch('@Url.Action("TimSanPham")?maVach=' + encodeURIComponent(ma));
+                    const duLieu = await phanHoi.json().catch(() => ({}));
+                    if (!phanHoi.ok) {
+                        const loi = new Error(duLieu.loi || 'Không kiểm tra được mã vạch.');
+                        loi.status = phanHoi.status;
+                        throw loi;
+                    }
+
+                    hienThi(`<div>
+                        <strong class="d-block h5">${maHoaHtml(duLieu.tenSanPham)}</strong>
+                        <p class="mb-1 text-muted">${maHoaHtml(duLieu.tenThuongHieu)}</p>
+                        <p class="mb-1">Mã sản phẩm: <code>${maHoaHtml(duLieu.maSanPham)}</code></p>
+                        <p class="mb-0">Trạng thái: ${duLieu.trangThai === 'DangBan' ? 'Đang bán' : 'Ngừng bán'}</p>
+                    </div>`);
+                    const daGuiTinHieu = await baoHieuEsp32('TimThay', ma);
+                    baoQuet(daGuiTinHieu
+                        ? 'Đã tìm thấy sản phẩm và gửi tín hiệu màu xanh tới ESP32.'
+                        : 'Đã tìm thấy sản phẩm nhưng chưa gửi được tín hiệu tới ESP32.',
+                        daGuiTinHieu ? 'success' : 'warning');
+                } catch (loi) {
+                    hienThi(`<div class="text-danger">${maHoaHtml(loi.message)}</div>`);
+                    const daGuiTinHieu = loi.status === 404
+                        ? await baoHieuEsp32('KhongTimThay', ma)
+                        : false;
+                    baoQuet(
+                        loi.status === 404
+                            ? (daGuiTinHieu
+                                ? 'Không tìm thấy sản phẩm. Đã gửi tín hiệu màu đỏ tới ESP32.'
+                                : 'Không tìm thấy sản phẩm nhưng chưa gửi được tín hiệu tới ESP32.')
+                            : 'Không thể kiểm tra mã vạch. Vui lòng kiểm tra kết nối và thử lại.',
+                        loi.status === 404 && !daGuiTinHieu ? 'warning' : 'danger');
+                } finally {
+                    oNutTim.disabled = false;
+                }
+            }
+
+            function tatCamera(thongBao = '', loai = 'muted') {
+                dieuKhienCamera?.stop();
+                dieuKhienCamera = null;
+                oCamera.srcObject?.getTracks().forEach(track => track.stop());
+                oCamera.srcObject = null;
+                oKhungCamera.classList.add('d-none');
+                oNutTat.classList.add('d-none');
+                oNutMo.classList.remove('d-none');
+                oNutMo.disabled = false;
+                dangXuLyMa = false;
+                if (thongBao) baoCamera(thongBao, loai);
+            }
+
+            async function moCamera() {
+                if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+                    baoCamera('Camera chỉ hoạt động trên HTTPS và trình duyệt có hỗ trợ camera.', 'danger');
+                    return;
+                }
+
+                if (!window.ZXingBrowser?.BrowserMultiFormatReader || !window.ZXingBrowser?.BarcodeFormat) {
+                    baoCamera('Không tải được thư viện quét mã. Hãy tải lại trang và thử lại.', 'danger');
+                    return;
+                }
+
+                oNutMo.disabled = true;
+                baoCamera('Đang yêu cầu quyền truy cập camera...', 'primary');
+
+                try {
+                    if (!boDoc) {
+                        boDoc = new ZXingBrowser.BrowserMultiFormatReader(undefined, {
+                            delayBetweenScanAttempts: 70,
+                            delayBetweenScanSuccess: 150,
+                            tryPlayVideoTimeout: 5000
+                        });
+
+                        boDoc.possibleFormats = [
+                            ZXingBrowser.BarcodeFormat.EAN_13,
+                            ZXingBrowser.BarcodeFormat.EAN_8,
+                            ZXingBrowser.BarcodeFormat.UPC_A,
+                            ZXingBrowser.BarcodeFormat.UPC_E,
+                            ZXingBrowser.BarcodeFormat.CODE_128,
+                            ZXingBrowser.BarcodeFormat.CODE_39,
+                            ZXingBrowser.BarcodeFormat.ITF
+                        ];
+                    }
+                    oKhungCamera.classList.remove('d-none');
+                    oNutMo.classList.add('d-none');
+                    oNutTat.classList.remove('d-none');
+
+                    const rangBuoc = {
+                        audio: false,
+                        video: {
+                            facingMode: { ideal: 'environment' },
+                            width: { ideal: 960 },
+                            height: { ideal: 540 },
+                            frameRate: { ideal: 30, min: 15 }
+                        }
+                    };
+
+                    dieuKhienCamera = await boDoc.decodeFromConstraints(
+                        rangBuoc,
+                        oCamera,
+                        async (ketQua) => {
+                            if (!ketQua || dangXuLyMa) return;
+
+                            dangXuLyMa = true;
+                            oMa.value = ketQua.getText();
+                            navigator.vibrate?.(80);
+                            tatCamera('Đã đọc được mã vạch từ camera.', 'success');
+                            await tim();
+                            oMa.focus();
+                        });
+
+                    baoCamera('Camera đã sẵn sàng. Đưa mã vạch vào giữa khung.', 'success');
+                } catch (loi) {
+                    const biTuChoi = loi?.name === 'NotAllowedError' || loi?.name === 'SecurityError';
+                    tatCamera(biTuChoi
+                        ? 'Bạn chưa cấp quyền camera. Hãy cho phép camera trong cài đặt trình duyệt rồi thử lại.'
+                        : `Không thể mở camera: ${loi?.message || 'Lỗi không xác định.'}`, 'danger');
+                }
+            }
+
+            oNutTim.addEventListener('click', tim);
+            oMa.addEventListener('keydown', suKien => {
+                if (suKien.key === 'Enter') {
+                    suKien.preventDefault();
+                    tim();
+                }
+            });
+            oNutMo.addEventListener('click', moCamera);
+            oNutTat.addEventListener('click', () => tatCamera('Đã tắt camera.'));
+            window.addEventListener('pagehide', () => tatCamera());
+            capNhatTrangThaiThietBi();
+            window.setInterval(capNhatTrangThaiThietBi, 3000);
+        })();
+    </script>
+}

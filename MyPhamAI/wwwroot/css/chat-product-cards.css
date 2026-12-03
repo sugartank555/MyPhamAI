@@ -1,0 +1,7 @@
+.chat-products{display:grid;gap:8px;margin-top:12px;min-width:0}
+.chat-products .chat-product{display:grid;gap:5px;padding:12px 14px;border:1px solid #d8d4c9;border-radius:10px;background:#fffdf7;color:#262b24;text-decoration:none;overflow-wrap:anywhere;transition:border-color .15s,background .15s}
+.chat-products .chat-product:hover{border-color:#627457;background:#f1f4ec}
+.chat-products .chat-product:focus-visible{outline:2px solid #627457;outline-offset:3px}
+.chat-product .chat-product__name{font-family:var(--sans,sans-serif);font-size:13px;font-weight:600;line-height:1.5}
+.chat-product>b{font-size:13px;color:#45623d}
+.chat-products .chat-product>small{font-size:11px;color:#586252}

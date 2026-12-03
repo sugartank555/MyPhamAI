@@ -1,3 +1,195 @@
 @model MyPhamAI.ViewModels.DonHangQuanTriViewModel
-@{ViewData["Title"]="Chi tiết đơn hàng";}
-<a asp-action="Index" class="btn btn-outline-secondary mb-3">← Danh sách đơn hàng</a><div class="row g-4"><div class="col-lg-8"><div class="card"><div class="card-body"><h3 class="h5">@Model.MaDonHang</h3><p class="mb-1"><strong>Khách hàng:</strong> @Model.KhachHang - @Model.SoDienThoai</p><p><strong>Giao đến:</strong> @Model.DiaChiGiaoHang</p><table class="table"><thead><tr><th>Sản phẩm</th><th>SL</th><th>Đơn giá</th><th>Thành tiền</th></tr></thead><tbody>@foreach(var x in Model.ChiTiets){<tr><td>@x.TenSanPham</td><td>@x.SoLuong</td><td>@x.DonGia.ToString("N0") đ</td><td>@x.ThanhTien.ToString("N0") đ</td></tr>}</tbody><tfoot><tr><th colspan="3" class="text-end">Tổng tiền</th><th>@Model.TongTien.ToString("N0") đ</th></tr></tfoot></table>@if(!string.IsNullOrWhiteSpace(Model.GhiChu)){<p><strong>Ghi chú:</strong> @Model.GhiChu</p>}</div></div></div><div class="col-lg-4"><div class="card"><div class="card-body"><h3 class="h5">Xử lý đơn hàng</h3><p>Thanh toán: <strong>@Model.TrangThaiThanhToan</strong></p><form asp-action="CapNhatTrangThai" method="post"><input type="hidden" name="id" value="@Model.Id"/><label class="form-label">Trạng thái</label><select class="form-select" name="trangThai">@foreach(var tt in new[]{"ChoXacNhan","DaXacNhan","DangGiao","DaGiao","DaHuy"}){<option value="@tt" selected="@(Model.TrangThaiDonHang==tt)">@tt</option>}</select><button class="btn btn-primary w-100 mt-3">Cập nhật</button></form></div></div></div></div>
+
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+    var laPayOS = Model.PhuongThucThanhToan == "PAYOS";
+    var daThanhToan = Model.TrangThaiThanhToan == "DaThanhToan";
+    var buocTiep = Model.TrangThaiDonHang switch
+    {
+        "ChoXacNhan" => new[] { "DaXacNhan", "DaHuy" },
+        "DaXacNhan" when laPayOS && !daThanhToan => new[] { "DaHuy" },
+        "DaXacNhan" => new[] { "DangGiao", "DaHuy" },
+        "DangGiao" => new[] { "DaGiao" },
+        _ => Array.Empty<string>()
+    };
+    var coTheXuatKho = Model.TrangThaiDonHang is "ChoXacNhan" or "DaXacNhan"
+        && (!laPayOS || daThanhToan);
+}
+
+<a asp-action="Index" class="btn btn-outline-secondary mb-3">← Danh sách đơn hàng</a>
+
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="alert alert-success">@thongBao</div>
+}
+@if (TempData["Loi"] is string loi)
+{
+    <div class="alert alert-danger">@loi</div>
+}
+
+<header class="order-detail-heading mb-4">
+    <div>
+        <span>Đơn hàng · @Model.NgayTao.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</span>
+        <h2>@Model.MaDonHang</h2>
+        <p>@Model.KhachHang · @Model.SoDienThoai</p>
+    </div>
+    <div class="order-detail-heading__total">
+        <small>Tổng thanh toán</small>
+        <strong>@Model.TongTien.ToString("N0") đ</strong>
+    </div>
+</header>
+
+<div class="order-state-grid mb-4">
+    <article class="order-state-card @TrangThaiHienThi.LopDonHang(Model.TrangThaiDonHang)">
+        <small>Vận hành đơn hàng</small>
+        <strong>@TrangThaiHienThi.TenDonHang(Model.TrangThaiDonHang)</strong>
+        <span>Cập nhật gần nhất: @((Model.NgayCapNhat ?? Model.NgayTao).ToLocalTime().ToString("dd/MM/yyyy HH:mm"))</span>
+    </article>
+    <article class="order-state-card @TrangThaiHienThi.LopThanhToan(Model.TrangThaiThanhToan, Model.PhuongThucThanhToan)">
+        <small>Trạng thái thanh toán</small>
+        <strong>@TrangThaiHienThi.TenThanhToan(Model.TrangThaiThanhToan, Model.PhuongThucThanhToan)</strong>
+        <span>@TrangThaiHienThi.TenPhuongThuc(Model.PhuongThucThanhToan)</span>
+    </article>
+</div>
+
+@if (laPayOS && !daThanhToan && Model.TrangThaiDonHang != "DaHuy")
+{
+    <div class="alert alert-warning">
+        <strong>Chưa nhận được chuyển khoản PayOS.</strong>
+        Không xuất kho hoặc giao hàng cho đến khi webhook PayOS xác nhận thanh toán thành công.
+    </div>
+}
+@if (Model.TrangThaiThanhToan == "ChoHoanTien")
+{
+    <div class="alert alert-warning">
+        Đơn đã hủy sau khi thanh toán. Cần hoàn tiền cho khách và đối soát trên PayOS.
+    </div>
+}
+
+<div class="row g-4">
+    <div class="col-xl-8">
+        <section class="the-noi-dung mb-4">
+            <div class="order-section-heading">
+                <div><small>01</small><h3>Thông tin giao nhận</h3></div>
+            </div>
+            <div class="order-info-grid">
+                <div><small>Người nhận</small><strong>@Model.KhachHang</strong></div>
+                <div><small>Số điện thoại</small><strong>@Model.SoDienThoai</strong></div>
+                <div class="order-info-grid__full"><small>Địa chỉ</small><strong>@Model.DiaChiGiaoHang</strong></div>
+                @if (!string.IsNullOrWhiteSpace(Model.GhiChu))
+                {
+                    <div class="order-info-grid__full"><small>Ghi chú</small><strong>@Model.GhiChu</strong></div>
+                }
+            </div>
+        </section>
+
+        <section class="the-noi-dung">
+            <div class="order-section-heading">
+                <div><small>02</small><h3>Sản phẩm trong đơn</h3></div>
+                <span>@Model.TongSoLuong sản phẩm</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead><tr><th>Sản phẩm</th><th>SL</th><th>Đơn giá</th><th>Thành tiền</th></tr></thead>
+                    <tbody>
+                        @foreach (var chiTiet in Model.ChiTiets)
+                        {
+                            <tr>
+                                <td><strong>@chiTiet.TenSanPham</strong></td>
+                                <td>@chiTiet.SoLuong</td>
+                                <td>@chiTiet.DonGia.ToString("N0") đ</td>
+                                <td><strong>@chiTiet.ThanhTien.ToString("N0") đ</strong></td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr><td colspan="3">Tạm tính</td><td>@Model.TamTinh.ToString("N0") đ</td></tr>
+                        @if (Model.TienGiam > 0)
+                        {
+                            <tr><td colspan="3">Giảm giá</td><td>-@Model.TienGiam.ToString("N0") đ</td></tr>
+                        }
+                        <tr><td colspan="3">Phí vận chuyển</td><td>@Model.PhiVanChuyen.ToString("N0") đ</td></tr>
+                        <tr class="order-grand-total"><th colspan="3">Tổng thanh toán</th><th>@Model.TongTien.ToString("N0") đ</th></tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <div class="col-xl-4">
+        <section class="the-noi-dung mb-4">
+            <div class="order-section-heading">
+                <div><small>03</small><h3>Thanh toán</h3></div>
+            </div>
+            <div class="payment-detail">
+                <small>Phương thức</small>
+                <strong>@TrangThaiHienThi.TenPhuongThuc(Model.PhuongThucThanhToan)</strong>
+                <small>Trạng thái tổng</small>
+                <span class="order-status @TrangThaiHienThi.LopThanhToan(Model.TrangThaiThanhToan, Model.PhuongThucThanhToan)">
+                    @TrangThaiHienThi.TenThanhToan(Model.TrangThaiThanhToan, Model.PhuongThucThanhToan)
+                </span>
+                @if (Model.NgayThanhToan is not null)
+                {
+                    <small>Đã nhận tiền lúc</small>
+                    <strong>@Model.NgayThanhToan.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")</strong>
+                }
+            </div>
+
+            <div class="payment-history mt-4">
+                <h4>Lịch sử giao dịch</h4>
+                @foreach (var giaoDich in Model.ThanhToans)
+                {
+                    <article>
+                        <div>
+                            <strong>@giaoDich.NhaCungCap</strong>
+                            <span class="order-status @TrangThaiHienThi.LopThanhToan(giaoDich.TrangThai, Model.PhuongThucThanhToan)">
+                                @TrangThaiHienThi.TenThanhToan(giaoDich.TrangThai, Model.PhuongThucThanhToan)
+                            </span>
+                        </div>
+                        <p>@giaoDich.SoTien.ToString("N0") đ · @giaoDich.NgayTao.ToLocalTime().ToString("dd/MM HH:mm")</p>
+                        @if (!string.IsNullOrWhiteSpace(giaoDich.MaGiaoDich))
+                        {
+                            <code>@giaoDich.MaGiaoDich</code>
+                        }
+                    </article>
+                }
+            </div>
+        </section>
+
+        <section class="the-noi-dung">
+            <div class="order-section-heading">
+                <div><small>04</small><h3>Xử lý đơn hàng</h3></div>
+            </div>
+
+            @if (coTheXuatKho)
+            {
+                <a class="btn btn-success w-100 mb-3" asp-action="XuatKho" asp-route-id="@Model.Id">
+                    📦 Xuất kho bằng quét mã
+                </a>
+            }
+
+            @if (buocTiep.Any())
+            {
+                <form asp-action="CapNhatTrangThai" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <label class="form-label">Chuyển trạng thái đơn sang</label>
+                    <select class="form-select" name="trangThai">
+                        @foreach (var trangThai in buocTiep)
+                        {
+                            <option value="@trangThai">@TrangThaiHienThi.TenDonHang(trangThai)</option>
+                        }
+                    </select>
+                    <button class="btn btn-primary w-100 mt-3">Cập nhật trạng thái</button>
+                </form>
+            }
+            else if (laPayOS && !daThanhToan && Model.TrangThaiDonHang != "DaHuy")
+            {
+                <div class="alert alert-warning mb-0">Đang khóa xử lý để chờ PayOS xác nhận tiền.</div>
+            }
+            else
+            {
+                <div class="alert alert-secondary mb-0">Đơn hàng không còn bước xử lý tiếp theo.</div>
+            }
+        </section>
+    </div>
+</div>

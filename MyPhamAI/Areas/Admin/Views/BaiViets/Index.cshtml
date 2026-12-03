@@ -1,0 +1,3 @@
+@model List<MyPhamAI.Models.BaiViet>
+@{ViewData["Title"]="Bài viết";}
+<div class="d-flex justify-content-between mb-4"><h2 class="h4">Bài viết</h2><a class="btn btn-primary" asp-action="Tao">Viết bài</a></div><div class="the-noi-dung p-0"><table class="table mb-0"><thead><tr><th>Tiêu đề</th><th>Tác giả</th><th>Ngày</th><th></th></tr></thead><tbody>@foreach(var x in Model){<tr><td>@x.TieuDe @(x.HienThi?"":"(Ẩn)")</td><td>@x.TacGia.HoTen</td><td>@x.NgayTao.ToLocalTime().ToString("dd/MM/yyyy")</td><td><a asp-action="Sua" asp-route-id="@x.Id">Sửa</a> <form asp-action="Xoa" method="post" class="d-inline"><input type="hidden" name="id" value="@x.Id"/><button class="btn btn-link text-danger">Xóa</button></form></td></tr>}</tbody></table></div>

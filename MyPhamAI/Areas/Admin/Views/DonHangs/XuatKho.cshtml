@@ -1,0 +1,400 @@
+@model MyPhamAI.ViewModels.XuatKhoDonHangViewModel
+
+@{
+    ViewData["Title"] = "Xuất kho đơn hàng";
+}
+
+<a asp-action="ChiTiet" asp-route-id="@Model.DonHangId" class="btn btn-outline-secondary mb-3">
+    ← Quay lại đơn hàng
+</a>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <section class="the-noi-dung">
+            <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                <div>
+                    <h2 class="h4 mb-1">Xuất kho @Model.MaDonHang</h2>
+                    <p class="text-muted mb-0">
+                        Khách hàng: @Model.KhachHang · Trạng thái: @Model.TrangThaiDonHang
+                    </p>
+                </div>
+                <span id="trangThaiQuet" class="badge text-bg-warning">Chưa quét đủ</span>
+            </div>
+
+            <div class="alert alert-info small">
+                Dùng camera điện thoại, máy quét mã vạch hoặc nhập mã rồi nhấn Enter.
+                Hệ thống chỉ nhận sản phẩm thuộc đơn hàng và không cho quét vượt số lượng yêu cầu.
+            </div>
+
+            <label class="form-label" for="maVach">Mã vạch sản phẩm</label>
+            <div class="input-group mb-2">
+                <input id="maVach" class="form-control" autocomplete="off" inputmode="numeric"
+                       autofocus placeholder="Quét hoặc nhập mã vạch" />
+                <button id="nutQuet" type="button" class="btn btn-primary">Kiểm tra</button>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-3">
+                <button id="nutMoCamera" type="button" class="btn btn-outline-primary">
+                    Mở camera quét mã
+                </button>
+                <button id="nutTatCamera" type="button" class="btn btn-light d-none">
+                    Tắt camera
+                </button>
+            </div>
+
+            <div id="khungCamera" class="khung-camera d-none mt-3">
+                <video id="camera" autoplay muted playsinline
+                       aria-label="Hình ảnh camera quét mã vạch"></video>
+                <div class="khung-camera__vung-quet" aria-hidden="true"></div>
+            </div>
+            <p id="thongBaoCamera" class="small text-muted mt-2 mb-0"
+               role="status" aria-live="polite"></p>
+
+            <div id="thongBao" class="small my-3" role="status" aria-live="polite"></div>
+
+            <div class="table-responsive">
+                <table class="table table-sm align-middle">
+                    <thead>
+                        <tr>
+                            <th>Sản phẩm cần xuất</th>
+                            <th class="text-center">Cần</th>
+                            <th class="text-center">Đã quét</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var chiTiet in Model.ChiTiets)
+                        {
+                            <tr data-san-pham="@chiTiet.SanPhamId" data-can="@chiTiet.SoLuongCanXuat">
+                                <td>
+                                    <strong>@chiTiet.TenSanPham</strong><br />
+                                    <small class="text-muted">Mã vạch: @(chiTiet.MaVach ?? "Chưa khai báo")</small>
+                                </td>
+                                <td class="text-center">@chiTiet.SoLuongCanXuat</td>
+                                <td class="text-center"><strong class="so-da-quet">0</strong></td>
+                                <td class="text-end">
+                                    <span class="badge text-bg-secondary trang-dong">Chưa đủ</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <div class="col-lg-5">
+        <section class="the-noi-dung">
+            <h3 class="h5">Xác nhận xuất kho</h3>
+            <form id="formXacNhan" asp-action="XacNhanXuatKho" method="post">
+                <input type="hidden" name="DonHangId" value="@Model.DonHangId" />
+                <label class="form-label">Kho xuất</label>
+                <select class="form-select" name="KhoId" required>
+                    <option value="">-- Chọn kho --</option>
+                    @foreach (var kho in Model.Khos)
+                    {
+                        <option value="@kho.Id">@kho.TenKho</option>
+                    }
+                </select>
+                <div id="duLieuQuet"></div>
+                <hr />
+                <p class="small text-muted">
+                    Chỉ khi số lượng quét khớp hoàn toàn, nút xác nhận mới được bật.
+                    Khi xác nhận: tồn kho được trừ theo lô FEFO, phiếu xuất được tạo và đơn hàng
+                    chuyển sang <strong>Đang giao</strong>.
+                </p>
+                <button id="nutXacNhan" class="btn btn-success w-100" disabled>
+                    ✓ Xác nhận xuất kho
+                </button>
+            </form>
+        </section>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .khung-camera {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border: 1px solid rgba(29, 29, 27, .2);
+            border-radius: 4px;
+            background: #111;
+        }
+
+        .khung-camera video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .khung-camera__vung-quet {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: min(84%, 440px);
+            height: 34%;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            box-shadow: 0 0 0 999px rgba(0, 0, 0, .34);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .khung-camera__vung-quet::after {
+            position: absolute;
+            top: 50%;
+            right: 8px;
+            left: 8px;
+            height: 2px;
+            background: #e8bfa9;
+            box-shadow: 0 0 8px rgba(232, 191, 169, .8);
+            content: "";
+        }
+
+        @@media (max-width: 575.98px) {
+            .khung-camera { aspect-ratio: 3 / 4; }
+            #nutMoCamera, #nutTatCamera { width: 100%; }
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="~/lib/zxing-browser/zxing-browser.min.js"></script>
+    <script>
+        (() => {
+            const oMa = document.getElementById('maVach');
+            const oThongBao = document.getElementById('thongBao');
+            const oNut = document.getElementById('nutQuet');
+            const oXacNhan = document.getElementById('nutXacNhan');
+            const oDuLieu = document.getElementById('duLieuQuet');
+            const oTrangThai = document.getElementById('trangThaiQuet');
+            const oCamera = document.getElementById('camera');
+            const oKhungCamera = document.getElementById('khungCamera');
+            const oThongBaoCamera = document.getElementById('thongBaoCamera');
+            const oNutMoCamera = document.getElementById('nutMoCamera');
+            const oNutTatCamera = document.getElementById('nutTatCamera');
+            const cacDong = [...document.querySelectorAll('tr[data-san-pham]')];
+            const daQuet = {};
+
+            let boDoc = null;
+            let dieuKhienCamera = null;
+            let dangXuLyMa = false;
+            let maGanNhat = '';
+            let soKhungKhongThayMa = 0;
+            let choMaRoiKhoiKhung = false;
+
+            function bao(noiDung, laLoi = false) {
+                oThongBao.className = 'small my-3 ' + (laLoi ? 'text-danger' : 'text-success');
+                oThongBao.textContent = noiDung;
+            }
+
+            async function baoHieuEsp32(trangThai, maVach) {
+                const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+                if (!token) return false;
+                const noiDung = new URLSearchParams({ trangThai, maVach, __RequestVerificationToken: token });
+                try {
+                    const phanHoi = await fetch('@Url.Action("BaoHieu", "QuetMaVachs")', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+                        body: noiDung
+                    });
+                    return phanHoi.ok;
+                } catch {
+                    return false;
+                }
+            }
+
+            function capNhat() {
+                let daDu = true;
+                oDuLieu.innerHTML = '';
+
+                cacDong.forEach((dong, viTri) => {
+                    const sanPhamId = dong.dataset.sanPham;
+                    const soLuongCan = Number(dong.dataset.can);
+                    const soLuongDaQuet = daQuet[sanPhamId] || 0;
+                    const dongDaDu = soLuongDaQuet === soLuongCan;
+
+                    dong.querySelector('.so-da-quet').textContent = soLuongDaQuet;
+                    const trangThaiDong = dong.querySelector('.trang-dong');
+                    trangThaiDong.className = 'badge trang-dong '
+                        + (dongDaDu ? 'text-bg-success' : 'text-bg-secondary');
+                    trangThaiDong.textContent = dongDaDu ? 'Đủ' : 'Chưa đủ';
+                    if (!dongDaDu) daDu = false;
+
+                    oDuLieu.insertAdjacentHTML('beforeend',
+                        `<input type="hidden" name="ChiTiets[${viTri}].SanPhamId" value="${sanPhamId}">`
+                        + `<input type="hidden" name="ChiTiets[${viTri}].SoLuongCanXuat" value="${soLuongDaQuet}">`);
+                });
+
+                oXacNhan.disabled = !daDu;
+                oTrangThai.className = 'badge ' + (daDu ? 'text-bg-success' : 'text-bg-warning');
+                oTrangThai.textContent = daDu ? 'Đã quét đủ' : 'Chưa quét đủ';
+                return daDu;
+            }
+
+            async function quet(maTuCamera = null) {
+                const maVach = String(maTuCamera ?? oMa.value).trim();
+                if (!maVach) return false;
+
+                oNut.disabled = true;
+                try {
+                    const phanHoi = await fetch(
+                        '@Url.Action("KiemTraMaVachXuatKho")?id=@Model.DonHangId&maVach='
+                        + encodeURIComponent(maVach));
+                    const duLieu = await phanHoi.json();
+                    if (!phanHoi.ok) {
+                        const loi = new Error(duLieu.loi || 'Không kiểm tra được mã vạch.');
+                        loi.canBaoDo = phanHoi.status < 500;
+                        throw loi;
+                    }
+
+                    const dong = document.querySelector(`tr[data-san-pham="${duLieu.sanPhamId}"]`);
+                    if (!dong) {
+                        const loi = new Error('Mã vạch không thuộc đơn hàng này.');
+                        loi.canBaoDo = true;
+                        throw loi;
+                    }
+
+                    const soLuongCan = Number(dong.dataset.can);
+                    const soLuongDaQuet = daQuet[duLieu.sanPhamId] || 0;
+                    if (soLuongDaQuet >= soLuongCan) {
+                        const loi = new Error(`Sản phẩm «${duLieu.tenSanPham}» đã quét đủ số lượng.`);
+                        loi.canBaoDo = true;
+                        throw loi;
+                    }
+
+                    daQuet[duLieu.sanPhamId] = soLuongDaQuet + 1;
+                    const daDu = capNhat();
+                    bao(`Đã nhận ${duLieu.tenSanPham} (${soLuongDaQuet + 1}/${soLuongCan}).`);
+                    oMa.value = '';
+                    navigator.vibrate?.(80);
+                    await baoHieuEsp32('TimThay', maVach);
+
+                    if (daDu && dieuKhienCamera) {
+                        tatCamera('Đã quét đủ sản phẩm của đơn hàng.');
+                    }
+                    return true;
+                } catch (loi) {
+                    bao(loi.message, true);
+                    if (loi.canBaoDo) await baoHieuEsp32('KhongTimThay', maVach);
+                    if (!dieuKhienCamera) oMa.select();
+                    return false;
+                } finally {
+                    oNut.disabled = false;
+                }
+            }
+
+            function tatCamera(thongBao = '') {
+                dieuKhienCamera?.stop();
+                dieuKhienCamera = null;
+                oCamera.srcObject?.getTracks().forEach(track => track.stop());
+                oCamera.srcObject = null;
+                oKhungCamera.classList.add('d-none');
+                oNutTatCamera.classList.add('d-none');
+                oNutMoCamera.classList.remove('d-none');
+                oNutMoCamera.disabled = false;
+                dangXuLyMa = false;
+                choMaRoiKhoiKhung = false;
+                soKhungKhongThayMa = 0;
+                if (thongBao) oThongBaoCamera.textContent = thongBao;
+            }
+
+            async function moCamera() {
+                if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+                    oThongBaoCamera.textContent =
+                        'Camera chỉ hoạt động trên HTTPS và trình duyệt có hỗ trợ camera.';
+                    return;
+                }
+
+                if (!window.ZXingBrowser?.BrowserMultiFormatReader || !window.ZXingBrowser?.BarcodeFormat) {
+                    oThongBaoCamera.textContent =
+                        'Không tải được thư viện quét mã. Hãy tải lại trang và thử lại.';
+                    return;
+                }
+
+                oNutMoCamera.disabled = true;
+                oThongBaoCamera.textContent = 'Đang yêu cầu quyền truy cập camera…';
+
+                try {
+                    if (!boDoc) {
+                        boDoc = new ZXingBrowser.BrowserMultiFormatReader(undefined, {
+                            delayBetweenScanAttempts: 70,
+                            delayBetweenScanSuccess: 150,
+                            tryPlayVideoTimeout: 5000
+                        });
+                        boDoc.possibleFormats = [
+                            ZXingBrowser.BarcodeFormat.EAN_13,
+                            ZXingBrowser.BarcodeFormat.EAN_8,
+                            ZXingBrowser.BarcodeFormat.UPC_A,
+                            ZXingBrowser.BarcodeFormat.UPC_E,
+                            ZXingBrowser.BarcodeFormat.CODE_128,
+                            ZXingBrowser.BarcodeFormat.CODE_39,
+                            ZXingBrowser.BarcodeFormat.ITF
+                        ];
+                    }
+
+                    oKhungCamera.classList.remove('d-none');
+                    oNutMoCamera.classList.add('d-none');
+                    oNutTatCamera.classList.remove('d-none');
+
+                    dieuKhienCamera = await boDoc.decodeFromConstraints({
+                        audio: false,
+                        video: {
+                            facingMode: { ideal: 'environment' },
+                            width: { ideal: 960 },
+                            height: { ideal: 540 },
+                            frameRate: { ideal: 30, min: 15 }
+                        }
+                    }, oCamera, async (ketQua) => {
+                        if (!ketQua) {
+                            if (choMaRoiKhoiKhung && ++soKhungKhongThayMa >= 5) {
+                                choMaRoiKhoiKhung = false;
+                                soKhungKhongThayMa = 0;
+                            }
+                            return;
+                        }
+
+                        const maVach = ketQua.getText().trim();
+                        soKhungKhongThayMa = 0;
+                        if (dangXuLyMa || (choMaRoiKhoiKhung && maVach === maGanNhat)) return;
+
+                        dangXuLyMa = true;
+                        maGanNhat = maVach;
+                        choMaRoiKhoiKhung = true;
+                        oMa.value = maVach;
+                        await quet(maVach);
+                        dangXuLyMa = false;
+
+                        if (dieuKhienCamera) {
+                            oThongBaoCamera.textContent =
+                                'Đã đọc mã. Đưa mã ra khỏi khung rồi quét sản phẩm tiếp theo.';
+                        }
+                    });
+
+                    oThongBaoCamera.textContent =
+                        'Đưa mã vạch vào giữa khung và giữ điện thoại ổn định.';
+                } catch (loi) {
+                    const biTuChoi = loi?.name === 'NotAllowedError' || loi?.name === 'SecurityError';
+                    tatCamera(biTuChoi
+                        ? 'Bạn chưa cấp quyền camera. Hãy cho phép camera trong cài đặt trình duyệt.'
+                        : `Không thể mở camera: ${loi?.message || 'Lỗi không xác định.'}`);
+                }
+            }
+
+            oNut.addEventListener('click', () => quet());
+            oMa.addEventListener('keydown', suKien => {
+                if (suKien.key === 'Enter') {
+                    suKien.preventDefault();
+                    quet();
+                }
+            });
+            oNutMoCamera.addEventListener('click', moCamera);
+            oNutTatCamera.addEventListener('click', () => tatCamera('Đã tắt camera.'));
+            window.addEventListener('pagehide', () => tatCamera());
+            capNhat();
+        })();
+    </script>
+}

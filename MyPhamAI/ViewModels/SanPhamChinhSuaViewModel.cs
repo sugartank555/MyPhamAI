@@ -84,4 +84,6 @@ public class SanPhamChinhSuaViewModel
     public List<int> LoaiDaIds { get; set; } = [];
 
     public List<int> CongDungIds { get; set; } = [];
+
+    public List<int> ThanhPhanIds { get; set; } = [];
 }

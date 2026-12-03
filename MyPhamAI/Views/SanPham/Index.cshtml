@@ -1,3 +1,108 @@
 @model SanPhamCongKhaiViewModel
-@{ViewData["Title"]="Sản phẩm";}
-<div class="mb-4"><h1 class="h3">Mỹ phẩm dành cho bạn</h1><p class="text-muted">Khám phá sản phẩm theo nhu cầu làn da của bạn.</p></div><form method="get" class="card card-body shadow-sm border-0 mb-4"><div class="row g-2"><div class="col-lg-5"><input class="form-control" name="tuKhoa" value="@Model.TuKhoa" placeholder="Tìm tên sản phẩm, danh mục hoặc thương hiệu"/></div><div class="col-lg-3"><select class="form-select" name="danhMucId"><option value="">Tất cả danh mục</option>@foreach(var x in Model.DanhMucs){if(x.Id==Model.DanhMucId){<option value="@x.Id" selected>@x.Ten</option>}else{<option value="@x.Id">@x.Ten</option>}}</select></div><div class="col-lg-3"><select class="form-select" name="thuongHieuId"><option value="">Tất cả thương hiệu</option>@foreach(var x in Model.ThuongHieus){if(x.Id==Model.ThuongHieuId){<option value="@x.Id" selected>@x.Ten</option>}else{<option value="@x.Id">@x.Ten</option>}}</select></div><div class="col-lg-1"><button class="btn btn-primary w-100">Tìm</button></div></div></form><div class="row g-4">@if(!Model.SanPhams.Any()){<div class="col-12 text-center text-muted py-5">Chưa tìm thấy sản phẩm phù hợp.</div>}@foreach(var x in Model.SanPhams){<div class="col-6 col-md-4 col-lg-3"><article class="card h-100 border-0 shadow-sm"><a asp-action="ChiTiet" asp-route-duongDan="@x.DuongDan" class="text-decoration-none text-dark"><div class="bg-light ratio ratio-1x1">@if(x.AnhChinh is not null){<img src="@x.AnhChinh" class="object-fit-cover" alt="@x.TenSanPham"/>}else{<span class="d-flex align-items-center justify-content-center text-muted small">Chưa có ảnh</span>}</div><div class="card-body"><small class="text-muted">@x.TenThuongHieu</small><h2 class="h6 mt-1">@x.TenSanPham</h2><div>@if(x.GiaKhuyenMai is not null){<strong class="text-danger">@x.GiaKhuyenMai?.ToString("N0") đ</strong><del class="small text-muted ms-1">@x.GiaBan.ToString("N0") đ</del>}else{<strong>@x.GiaBan.ToString("N0") đ</strong>}</div></div></a></article></div>}</div>
+@{
+    ViewData["Title"] = "Tuyển chọn chăm sóc da";
+    ViewData["FullBleed"] = true;
+    ViewData["BodyClass"] = "shop-page";
+}
+
+<header class="shop-hero">
+    <span>Cửa hàng / @Model.SanPhams.Count.ToString("00") công thức</span>
+    <h1>Chăm sóc da<br />cho mọi <em>nghi thức.</em></h1>
+    <p>Từ bước làm sạch đầu tiên đến lớp bảo vệ cuối cùng — chọn điều làn da bạn đang cần.</p>
+</header>
+
+@if (TempData["Loi"] is string loi)
+{
+    <div class="ai-search-notice ai-search-notice--error" role="alert">@loi</div>
+}
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="ai-search-notice" role="status">@thongBao</div>
+}
+
+<section class="ai-shop-search" aria-labelledby="aiSearchTitle">
+    <div class="ai-shop-search__intro">
+        <span>AI Search / DeepSeek ✦</span>
+        <h2 id="aiSearchTitle">Nói điều làn da<br /><em>đang cần.</em></h2>
+        <p>AI sẽ hiểu nhu cầu, loại da, khoảng giá và tự chọn bộ lọc phù hợp.</p>
+    </div>
+    <form asp-action="TimKiemAI" method="get" data-ai-search-form>
+        <label for="aiSearchInput">Mô tả sản phẩm bạn muốn tìm</label>
+        <div class="ai-shop-search__field">
+            <input id="aiSearchInput" name="cauHoi" value="@Model.CauHoiAI" maxlength="500" required
+                   placeholder="Ví dụ: serum dịu nhẹ cho da dầu mụn dưới 500 nghìn" autocomplete="off" />
+            <button type="submit"><span data-ai-button-text>Nhờ AI tìm</span><b>✦</b></button>
+        </div>
+        <small>Thử: “kem dưỡng cho da khô dưới 400k” hoặc “sản phẩm bán chạy giá thấp nhất”.</small>
+    </form>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Model.CauHoiAI))
+{
+    <div class="ai-search-result-head">
+        <span>AI đang lọc theo</span>
+        <strong>“@Model.CauHoiAI”</strong>
+        <a asp-action="Index">Xóa kết quả AI ×</a>
+    </div>
+}
+
+<section class="shop-toolbar" data-shop-toolbar>
+    <div class="shop-categories">
+        <a class="@(Model.DanhMucId is null ? "is-active" : null)" asp-action="Index">Tất cả</a>
+        @foreach (var category in Model.DanhMucs.Take(6))
+        {
+            <a class="@(Model.DanhMucId == category.Id ? "is-active" : null)" asp-action="Index" asp-route-danhMucId="@category.Id">@category.Ten</a>
+        }
+    </div>
+    <button type="button" data-filter-toggle aria-expanded="false" aria-controls="filterPanel">Bộ lọc +</button>
+</section>
+
+<form method="get" class="editorial-filter" id="filterPanel" aria-hidden="true">
+    @if (!string.IsNullOrWhiteSpace(Model.CauHoiAI))
+    {
+        <input type="hidden" name="cauHoiAI" value="@Model.CauHoiAI" />
+    }
+    <div><label for="tuKhoa">Tìm kiếm</label><input id="tuKhoa" name="tuKhoa" value="@Model.TuKhoa" placeholder="Tên, thành phần..." /></div>
+    <div><label for="thuongHieuId">Thương hiệu</label><select id="thuongHieuId" name="thuongHieuId"><option value="">Tất cả thương hiệu</option>@foreach (var x in Model.ThuongHieus) { <option value="@x.Id" selected="@(x.Id == Model.ThuongHieuId)">@x.Ten</option> }</select></div>
+    <div><label for="loaiDaId">Loại da</label><select id="loaiDaId" name="loaiDaId"><option value="">Tất cả loại da</option>@foreach (var x in Model.LoaiDas) { <option value="@x.Id" selected="@(x.Id == Model.LoaiDaId)">@x.Ten</option> }</select></div>
+    <div><label for="congDungId">Nhu cầu</label><select id="congDungId" name="congDungId"><option value="">Tất cả nhu cầu</option>@foreach (var x in Model.CongDungs) { <option value="@x.Id" selected="@(x.Id == Model.CongDungId)">@x.Ten</option> }</select></div>
+    <div class="price-filter">
+        <label>Khoảng giá (đ)</label>
+        <span><input name="giaTu" value="@Model.GiaTu?.ToString("0")" type="number" min="0" step="1000" placeholder="Từ" aria-label="Giá từ" /><input name="giaDen" value="@Model.GiaDen?.ToString("0")" type="number" min="0" step="1000" placeholder="Đến" aria-label="Giá đến" /></span>
+    </div>
+    <div><label for="sapXep">Sắp xếp</label><select id="sapXep" name="sapXep"><option value="">Mới nhất</option><option value="noi-bat" selected="@(Model.SapXep == "noi-bat")">Nổi bật</option><option value="gia-tang" selected="@(Model.SapXep == "gia-tang")">Giá thấp đến cao</option><option value="gia-giam" selected="@(Model.SapXep == "gia-giam")">Giá cao đến thấp</option></select></div>
+    <button class="editorial-button editorial-button--dark" type="submit"><span>Áp dụng</span><b>→</b></button>
+</form>
+
+<section class="shop-grid-wrap">
+    @if (!Model.SanPhams.Any())
+    {
+        <div class="shop-empty"><span>0 kết quả</span><h2>Chưa có gì<br /><em>ở đây.</em></h2><p>Thử mô tả lại nhu cầu hoặc thay đổi bộ lọc.</p><a class="text-link" asp-action="Index">Đặt lại bộ lọc <span>→</span></a></div>
+    }
+    else
+    {
+        <div class="shop-grid">@foreach (var product in Model.SanPhams) { <partial name="_ProductCard" model="product" /> }</div>
+    }
+</section>
+
+@if (Model.TongTrang > 1)
+{
+    <nav class="shop-pagination" aria-label="Phân trang">
+        <a class="@(Model.Trang == 1 ? "is-disabled" : null)" asp-route-tuKhoa="@Model.TuKhoa" asp-route-danhMucId="@Model.DanhMucId" asp-route-thuongHieuId="@Model.ThuongHieuId" asp-route-loaiDaId="@Model.LoaiDaId" asp-route-congDungId="@Model.CongDungId" asp-route-giaTu="@Model.GiaTu" asp-route-giaDen="@Model.GiaDen" asp-route-sapXep="@Model.SapXep" asp-route-cauHoiAI="@Model.CauHoiAI" asp-route-trang="@(Model.Trang - 1)">← Trang trước</a>
+        <span>@Model.Trang.ToString("00") / @Model.TongTrang.ToString("00")</span>
+        <a class="@(Model.Trang == Model.TongTrang ? "is-disabled" : null)" asp-route-tuKhoa="@Model.TuKhoa" asp-route-danhMucId="@Model.DanhMucId" asp-route-thuongHieuId="@Model.ThuongHieuId" asp-route-loaiDaId="@Model.LoaiDaId" asp-route-congDungId="@Model.CongDungId" asp-route-giaTu="@Model.GiaTu" asp-route-giaDen="@Model.GiaDen" asp-route-sapXep="@Model.SapXep" asp-route-cauHoiAI="@Model.CauHoiAI" asp-route-trang="@(Model.Trang + 1)">Trang sau →</a>
+    </nav>
+}
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('[data-ai-search-form]').forEach(function (form) {
+            form.addEventListener('submit', function () {
+                var button = form.querySelector('button[type="submit"]');
+                var text = form.querySelector('[data-ai-button-text]');
+                if (button) button.disabled = true;
+                if (text) text.textContent = 'AI đang hiểu...';
+            });
+        });
+    </script>
+}

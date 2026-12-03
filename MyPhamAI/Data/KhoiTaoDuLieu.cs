@@ -49,32 +49,41 @@ namespace MyPhamAI.Data
             }
 
 
-            var daTonTai = await context.NguoiDungs
-                .AnyAsync(x =>
-                    x.TenDangNhap == tenDangNhap ||
-                    x.Email == email);
+            tenDangNhap = tenDangNhap.Trim();
+            email = email.Trim().ToLowerInvariant();
 
+            var taiKhoanTheoTen = await context.NguoiDungs
+                .SingleOrDefaultAsync(x => x.TenDangNhap == tenDangNhap);
 
-            if (daTonTai)
+            var taiKhoanTheoEmail = await context.NguoiDungs
+                .SingleOrDefaultAsync(x => x.Email == email);
+
+            if (taiKhoanTheoTen is not null &&
+                taiKhoanTheoEmail is not null &&
+                taiKhoanTheoTen.Id != taiKhoanTheoEmail.Id)
             {
-                return;
+                throw new InvalidOperationException(
+                    "Tên đăng nhập và email quản trị đang thuộc hai tài khoản khác nhau.");
             }
 
+            var quanTriVien = taiKhoanTheoTen ?? taiKhoanTheoEmail;
 
-            var quanTriVien = new NguoiDung
+            if (quanTriVien is null)
             {
-                TenDangNhap = tenDangNhap.Trim(),
+                quanTriVien = new NguoiDung
+                {
+                    NgayTao = DateTime.UtcNow
+                };
 
-                Email = email.Trim().ToLower(),
+                context.NguoiDungs.Add(quanTriVien);
+            }
 
-                HoTen = "Quản trị viên",
-
-                VaiTro = "QuanTriVien",
-
-                DangHoatDong = true,
-
-                NgayTao = DateTime.UtcNow
-            };
+            quanTriVien.TenDangNhap = tenDangNhap;
+            quanTriVien.Email = email;
+            quanTriVien.HoTen = "Quản trị viên";
+            quanTriVien.VaiTro = "QuanTriVien";
+            quanTriVien.DangHoatDong = true;
+            quanTriVien.NgayCapNhat = DateTime.UtcNow;
 
 
             quanTriVien.MatKhauMaHoa =
@@ -83,12 +92,10 @@ namespace MyPhamAI.Data
                     matKhau);
 
 
-            context.NguoiDungs.Add(quanTriVien);
-
             await context.SaveChangesAsync();
 
             Console.WriteLine(
-                "Đã tạo tài khoản quản trị.");
+                "Đã đồng bộ tài khoản quản trị.");
         }
     }
 }

@@ -1,0 +1,3 @@
+using System.Security.Claims;using Microsoft.AspNetCore.Authorization;using Microsoft.AspNetCore.Mvc;using MyPhamAI.Interfaces;
+namespace MyPhamAI.Controllers;
+[Authorize][Route("danh-gia")]public class DanhGiaController:Controller{private readonly IDanhGiaService _d;public DanhGiaController(IDanhGiaService d)=>_d=d;[HttpPost("tao"),ValidateAntiForgeryToken]public async Task<IActionResult> Tao(int sanPhamId,int soSao,string? noiDung,string returnUrl){var e=await _d.TaoAsync(int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!),sanPhamId,soSao,noiDung);TempData[e is null?"ThongBao":"Loi"]=e??"Cảm ơn bạn đã đánh giá sản phẩm.";return Url.IsLocalUrl(returnUrl)?LocalRedirect(returnUrl):RedirectToAction("Index","SanPham");}}

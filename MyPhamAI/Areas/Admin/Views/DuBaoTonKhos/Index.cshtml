@@ -1,0 +1,104 @@
+@model DuBaoTonKhoTrangViewModel
+@{
+    ViewData["Title"] = "AI dự báo tồn kho";
+    string NhanCanhBao(string mucDo) => mucDo switch { "KhanCap" => "Khẩn cấp", "Cao" => "Cao", "TrungBinh" => "Theo dõi", _ => "Bình thường" };
+    string MauCanhBao(string mucDo) => mucDo switch { "KhanCap" => "text-bg-danger", "Cao" => "text-bg-warning", "TrungBinh" => "text-bg-secondary", _ => "text-bg-success" };
+}
+
+<div class="du-bao-hero">
+    <div>
+        <span>DEEPSEEK / WMA-90 ✦</span>
+        <h2>Dự báo nhu cầu.<br /><em>Nhập đúng lúc.</em></h2>
+        <p>Phân tích 90 ngày xuất kho gần nhất, xu hướng bán và tồn an toàn để đề xuất lượng nhập.</p>
+    </div>
+    <form asp-action="Chay" method="post" data-forecast-form>
+        <label for="soNgayDuBao">Kỳ dự báo</label>
+        <select id="soNgayDuBao" name="soNgayDuBao">
+            @foreach (var ngay in new[] { 7, 14, 30, 60, 90 })
+            {
+                <option value="@ngay" selected="@(Model.SoNgayDuBao == ngay)">@ngay ngày tới</option>
+            }
+        </select>
+        <button type="submit"><span data-forecast-label>Chạy dự báo</span><b>→</b></button>
+        @Html.AntiForgeryToken()
+    </form>
+</div>
+
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="alert alert-success mt-4" role="status">@thongBao</div>
+}
+@if (TempData["Loi"] is string loi)
+{
+    <div class="alert alert-danger mt-4" role="alert">@loi</div>
+}
+
+@if (Model.KetQuas.Any())
+{
+    <div class="row g-3 my-2">
+        <div class="col-sm-6 col-xl-3"><div class="the-thong-ke"><span class="the-thong-ke-bieu-tuong mau-hong">!</span><div><p>Cảnh báo cao</p><strong>@Model.SoCanhBaoCao</strong></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="the-thong-ke"><span class="the-thong-ke-bieu-tuong mau-vang">↓</span><div><p>Sản phẩm cần nhập</p><strong>@Model.SoCanNhap</strong></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="the-thong-ke"><span class="the-thong-ke-bieu-tuong mau-xanh">∑</span><div><p>Tổng lượng đề xuất</p><strong>@Model.TongDeXuatNhap</strong></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="the-thong-ke"><span class="the-thong-ke-bieu-tuong mau-tim">◷</span><div><p>Lần dự báo cuối</p><strong class="du-bao-ngay">@Model.NgayChayGanNhat?.ToLocalTime().ToString("dd/MM HH:mm")</strong></div></div></div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.PhanTichAI))
+    {
+        <section class="du-bao-ai-note" aria-labelledby="aiInventoryTitle">
+            <span>Phân tích từ DeepSeek ✦</span>
+            <h3 id="aiInventoryTitle">Kế hoạch ưu tiên</h3>
+            <p>@Model.PhanTichAI</p>
+            <small>Gợi ý AI hỗ trợ ra quyết định; hãy đối chiếu thời gian giao hàng và chương trình bán sắp tới.</small>
+        </section>
+    }
+    else
+    {
+        <form asp-action="PhanTichAI" method="post" class="du-bao-deepseek-form">
+            <div><span>Phân tích nâng cao ✦</span><p>Gửi mã, tên và số liệu dự báo tồn kho hiện tại tới DeepSeek để tạo kế hoạch ưu tiên.</p></div>
+            <input type="hidden" name="soNgayDuBao" value="@Model.SoNgayDuBao" />
+            <button class="btn btn-outline-primary" type="submit">Nhờ DeepSeek phân tích</button>
+        </form>
+    }
+
+    <div class="the-noi-dung p-0 mt-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light"><tr><th class="ps-3">Sản phẩm</th><th>Tồn hiện tại</th><th>Dự báo/ngày</th><th>Nhu cầu @Model.SoNgayDuBao ngày</th><th>Còn hàng</th><th>Đề xuất nhập</th><th>Độ tin cậy</th><th>Cảnh báo</th></tr></thead>
+                <tbody>
+                @foreach (var x in Model.KetQuas)
+                {
+                    <tr>
+                        <td class="ps-3"><strong>@x.TenSanPham</strong><div class="small text-muted">@x.MaSanPham · Tồn an toàn @x.TonAnToan</div></td>
+                        <td><strong>@x.TonHienTai</strong></td>
+                        <td>@x.BanTrungBinhNgay.ToString("0.##")</td>
+                        <td>@x.NhuCauDuBao.ToString("0.##")</td>
+                        <td>@(x.SoNgayConHang?.ToString("0.#") ?? "Chưa đủ dữ liệu")@(x.SoNgayConHang is not null ? " ngày" : "")</td>
+                        <td><strong class="@(x.SoLuongDeXuatNhap > 0 ? "text-danger" : null)">@x.SoLuongDeXuatNhap</strong></td>
+                        <td><div class="du-bao-confidence"><span style="width:@x.DoTinCay%"></span></div><small>@x.DoTinCay%</small></td>
+                        <td><span class="badge @MauCanhBao(x.MucDoCanhBao)">@NhanCanhBao(x.MucDoCanhBao)</span></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+else
+{
+    <div class="du-bao-empty">
+        <span>✦</span>
+        <h3>Chưa có dự báo</h3>
+        <p>Chọn khoảng thời gian rồi nhấn “Chạy dự báo” để tạo kế hoạch nhập hàng đầu tiên.</p>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        document.querySelector('[data-forecast-form]')?.addEventListener('submit', function () {
+            var button = this.querySelector('button');
+            var label = this.querySelector('[data-forecast-label]');
+            button.disabled = true;
+            label.textContent = 'AI đang phân tích...';
+        });
+    </script>
+}

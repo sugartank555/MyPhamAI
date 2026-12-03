@@ -1,0 +1,153 @@
+@model TuVanDaViewModel
+@{ ViewData["Title"] = "AI tư vấn da"; ViewData["FullBleed"] = true; ViewData["BodyClass"] = "consultant-page"; }
+<section class="consultant-shell">
+    <header class="consultant-intro"><span>Trí tuệ cá nhân hoá / 01</span><h1>Làn da của bạn,<br /><em>được thấu hiểu.</em></h1><p>Chia sẻ tình trạng da hiện tại. Trợ lý MyPhamAI sẽ giúp bạn bắt đầu một chu trình rõ ràng, nhẹ nhàng và phù hợp hơn.</p><small>Gợi ý mang tính tham khảo, không thay thế chẩn đoán y khoa.</small></header>
+    <div class="consultant-workspace">
+        <div class="consultant-orbit" aria-hidden="true"><span>AI</span><i></i></div>
+        <div class="consultant-chat" aria-live="polite">
+            <div class="chat-head">
+                <span>Phiên tư vấn da</span>
+                <i>@(Model.DeepSeekDaCauHinh ? "DeepSeek AI · Trực tiếp" : "Chế độ cơ bản · Chưa có API key")</i>
+            </div>
+            @if (Model.DaDungTraLoiDuPhong)
+            {
+                <div class="alert alert-warning mx-3 mt-3 mb-0 py-2 small">
+                    DeepSeek chưa phản hồi; hệ thống đang hiển thị tư vấn cơ bản để bạn không bị gián đoạn.
+                </div>
+            }
+            <div class="chat-messages">
+                @if (!Model.TinNhans.Any()) { <div class="message message--ai"><span>MyPhamAI / 00:01</span><p>Xin chào. Hôm nay làn da của bạn đang cảm thấy thế nào?</p><small>Bạn có thể hỏi: “Da dầu mụn nên chăm sóc thế nào?”</small></div> }
+                @foreach (var message in Model.TinNhans)
+                {
+                    <div class="message @(message.VaiTro == "KhachHang" ? "message--user" : "message--ai")">
+                        <span>@(message.VaiTro == "KhachHang" ? "You" : "MyPhamAI")</span>
+                        <p>@message.NoiDung</p>
+                        @if (message.VaiTro != "KhachHang")
+                        {
+                            <partial name="_ChatProductCards" model="message.GoiYSanPhams" />
+                        }
+                    </div>
+                }
+            </div>
+            <form asp-action="Gui" method="post" class="consultant-form" id="form-tu-van"
+                  data-realtime-url="@Url.Action("GuiTrucTiep", "TuVanDa")"><div><label asp-for="LoaiDa">Loại da</label><select asp-for="LoaiDa"><option value="">Mình chưa chắc</option><option>Da dầu</option><option>Da khô</option><option>Da hỗn hợp</option><option>Da nhạy cảm</option></select></div><div><label asp-for="CauHoi">Chia sẻ về làn da</label><textarea asp-for="CauHoi" rows="2" placeholder="Da mình thường khô căng sau khi rửa mặt..." autocomplete="off"></textarea><span asp-validation-for="CauHoi" id="loi-tu-van"></span><small class="chat-shortcut">Ctrl + Enter để gửi nhanh</small></div><button class="editorial-button editorial-button--dark" id="nut-tu-van"><span>Gửi để phân tích</span><b>→</b></button></form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        (() => {
+            const messages = document.querySelector('.chat-messages');
+            const form = document.getElementById('form-tu-van');
+            const button = document.getElementById('nut-tu-van');
+            const input = document.getElementById('CauHoi');
+            const error = document.getElementById('loi-tu-van');
+            const fallbackAlert = document.querySelector('.consultant-chat > .alert-warning');
+
+            const cleanAssistantText = value => String(value ?? '')
+                .replace(/\*\*(.*?)\*\*/gs, '$1')
+                .replace(/^#{1,6}\s+/gm, '')
+                .replace(/^\s*[-*]\s+/gm, '• ')
+                .trim();
+
+            function scrollToLatest() {
+                messages.scrollTo({ top: messages.scrollHeight, behavior: 'smooth' });
+            }
+
+            function createMessage(role, content, pending = false) {
+                const item = document.createElement('div');
+                item.className = `message ${role === 'user' ? 'message--user' : 'message--ai'}`
+                    + (pending ? ' message--pending' : '');
+
+                const heading = document.createElement('span');
+                heading.textContent = role === 'user' ? 'You' : 'MyPhamAI';
+                const body = document.createElement('p');
+                body.textContent = content;
+                item.append(heading, body);
+                messages.appendChild(item);
+                scrollToLatest();
+                return item;
+            }
+
+            if (messages) messages.scrollTop = messages.scrollHeight;
+
+            form?.addEventListener('submit', async event => {
+                if (!window.fetch || !form.dataset.realtimeUrl) return;
+                event.preventDefault();
+                if (button.disabled) {
+                    error.textContent = 'AI đang trả lời câu trước. Bạn có thể tiếp tục soạn câu tiếp theo.';
+                    input.focus();
+                    return;
+                }
+
+                const question = input.value.trim();
+                if (!question) {
+                    error.textContent = 'Vui lòng chia sẻ tình trạng da hoặc câu hỏi của bạn.';
+                    input.focus();
+                    return;
+                }
+
+                error.textContent = '';
+                const requestData = new FormData(form);
+                requestData.set('CauHoi', question);
+                createMessage('user', question);
+                input.value = '';
+                input.focus();
+
+                const pendingMessage = createMessage('ai', 'Đang phân tích làn da của bạn…', true);
+                button.disabled = true;
+                button.querySelector('span').textContent = 'AI đang phân tích...';
+                fallbackAlert?.remove();
+
+                try {
+                    const response = await fetch(form.dataset.realtimeUrl, {
+                        method: 'POST',
+                        body: requestData,
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                    });
+                    if (response.redirected && response.url.includes('/tai-khoan/dang-nhap')) {
+                        throw new Error('Phiên đăng nhập đã hết hạn. Hãy tải lại trang để đăng nhập.');
+                    }
+                    const contentType = response.headers.get('content-type') ?? '';
+                    const result = contentType.includes('application/json')
+                        ? await response.json()
+                        : {};
+                    if (!response.ok) {
+                        throw new Error(result.loi || (response.status === 429
+                            ? 'Bạn đang gửi quá nhanh. Hãy chờ một chút rồi thử lại.'
+                            : 'Không thể kết nối với trợ lý lúc này.'));
+                    }
+                    if (!result.traLoi) {
+                        throw new Error('Trợ lý chưa trả về nội dung. Hãy thử lại sau ít phút.');
+                    }
+
+                    pendingMessage.classList.remove('message--pending');
+                    pendingMessage.querySelector('p').textContent = cleanAssistantText(result.traLoi);
+                    if (result.daDungTraLoiDuPhong) {
+                        const note = document.createElement('small');
+                        note.textContent = 'DeepSeek chưa phản hồi; đây là tư vấn cơ bản của hệ thống.';
+                        pendingMessage.appendChild(note);
+                    }
+                    window.MyPhamChatProducts.render(pendingMessage, result.goiYSanPhams);
+                } catch (requestError) {
+                    pendingMessage.classList.remove('message--pending');
+                    pendingMessage.classList.add('message--error');
+                    pendingMessage.querySelector('p').textContent = requestError.message;
+                } finally {
+                    button.disabled = false;
+                    button.querySelector('span').textContent = 'Gửi để phân tích';
+                    scrollToLatest();
+                    input.focus();
+                }
+            });
+
+            input?.addEventListener('keydown', event => {
+                if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+                    event.preventDefault();
+                    form.requestSubmit();
+                }
+            });
+        })();
+    </script>
+}

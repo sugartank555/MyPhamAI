@@ -36,7 +36,7 @@ public class SanPhamsController : Controller
         var sanPham = await _sanPhamService.LayTheoIdAsync(id);
         if (sanPham is null) return NotFound();
         await NapLuaChonAsync();
-        return View("ChinhSua", new SanPhamChinhSuaViewModel { Id = sanPham.Id, MaSanPham = sanPham.MaSanPham, MaVach = sanPham.MaVach, TenSanPham = sanPham.TenSanPham, DuongDan = sanPham.DuongDan, DanhMucId = sanPham.DanhMucId, ThuongHieuId = sanPham.ThuongHieuId, MoTaNgan = sanPham.MoTaNgan, MoTaChiTiet = sanPham.MoTaChiTiet, ThanhPhan = sanPham.ThanhPhan, HuongDanSuDung = sanPham.HuongDanSuDung, XuatXu = sanPham.XuatXu, DungTich = sanPham.DungTich, DonVi = sanPham.DonVi, GiaBan = sanPham.GiaBan, GiaKhuyenMai = sanPham.GiaKhuyenMai, GiaNhapThamKhao = sanPham.GiaNhapThamKhao, MucTonToiThieu = sanPham.MucTonToiThieu, TrangThai = sanPham.TrangThai, NoiBat = sanPham.NoiBat, SanPhamMoi = sanPham.SanPhamMoi, LoaiDaIds = sanPham.SanPhamLoaiDas.Select(x => x.LoaiDaId).ToList(), CongDungIds = sanPham.SanPhamCongDungs.Select(x => x.CongDungId).ToList() });
+        return View("ChinhSua", new SanPhamChinhSuaViewModel { Id = sanPham.Id, MaSanPham = sanPham.MaSanPham, MaVach = sanPham.MaVach, TenSanPham = sanPham.TenSanPham, DuongDan = sanPham.DuongDan, DanhMucId = sanPham.DanhMucId, ThuongHieuId = sanPham.ThuongHieuId, MoTaNgan = sanPham.MoTaNgan, MoTaChiTiet = sanPham.MoTaChiTiet, ThanhPhan = sanPham.ThanhPhan, HuongDanSuDung = sanPham.HuongDanSuDung, XuatXu = sanPham.XuatXu, DungTich = sanPham.DungTich, DonVi = sanPham.DonVi, GiaBan = sanPham.GiaBan, GiaKhuyenMai = sanPham.GiaKhuyenMai, GiaNhapThamKhao = sanPham.GiaNhapThamKhao, MucTonToiThieu = sanPham.MucTonToiThieu, TrangThai = sanPham.TrangThai, NoiBat = sanPham.NoiBat, SanPhamMoi = sanPham.SanPhamMoi, LoaiDaIds = sanPham.SanPhamLoaiDas.Select(x => x.LoaiDaId).ToList(), CongDungIds = sanPham.SanPhamCongDungs.Select(x => x.CongDungId).ToList(), ThanhPhanIds = sanPham.SanPhamThanhPhans.Select(x => x.ThanhPhanId).ToList() });
     }
 
     [HttpPost]
@@ -73,5 +73,6 @@ public class SanPhamsController : Controller
         ViewBag.ThuongHieus = new SelectList(await _sanPhamService.LayThuongHieusAsync(), "Id", "TenThuongHieu");
         ViewBag.LoaiDas = await _sanPhamService.LayLoaiDasAsync();
         ViewBag.CongDungs = await _sanPhamService.LayCongDungsAsync();
+        ViewBag.ThanhPhans = await _sanPhamService.LayThanhPhansAsync();
     }
 }

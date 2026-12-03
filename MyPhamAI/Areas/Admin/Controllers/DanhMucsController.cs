@@ -30,7 +30,7 @@ public class DanhMucsController : Controller
         return View("ChinhSua", new DanhMucChinhSuaViewModel
         {
             Id = danhMuc.Id, TenDanhMuc = danhMuc.TenDanhMuc, DuongDan = danhMuc.DuongDan,
-            MoTa = danhMuc.MoTa, HinhAnh = danhMuc.HinhAnh, HienThi = danhMuc.HienThi
+            MoTa = danhMuc.MoTa, HinhAnhHienTai = danhMuc.HinhAnh, HienThi = danhMuc.HienThi
         });
     }
 

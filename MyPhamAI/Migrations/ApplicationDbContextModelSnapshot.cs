@@ -22,6 +22,51 @@ namespace MyPhamAI.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("MyPhamAI.Models.AnhTinNhan", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<long>("DungLuong")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("DuongDanGoc")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("DuongDanThumbnail")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("LoaiNoiDung")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("NgayTao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("TenTepGoc")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<int>("TinNhanId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TinNhanId")
+                        .IsUnique();
+
+                    b.ToTable("AnhTinNhans");
+                });
+
             modelBuilder.Entity("MyPhamAI.Models.BaiViet", b =>
                 {
                     b.Property<int>("Id")
@@ -316,11 +361,22 @@ namespace MyPhamAI.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Loai")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
                     b.Property<string>("MaPhien")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
                     b.Property<DateTime?>("NgayCapNhat")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("NgayDong")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("NgayNhan")
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime>("NgayTao")
@@ -329,13 +385,25 @@ namespace MyPhamAI.Migrations
                     b.Property<int?>("NguoiDungId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("NhanVienPhuTrachId")
+                        .HasColumnType("int");
+
                     b.Property<string>("TieuDe")
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
 
+                    b.Property<string>("TrangThai")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("NguoiDungId");
+
+                    b.HasIndex("NhanVienPhuTrachId");
+
+                    b.HasIndex("Loai", "TrangThai", "NhanVienPhuTrachId");
 
                     b.ToTable("CuocTroChuyens");
                 });
@@ -1354,6 +1422,21 @@ namespace MyPhamAI.Migrations
                     b.ToTable("SanPhamLoaiDas");
                 });
 
+            modelBuilder.Entity("MyPhamAI.Models.SanPhamThanhPhan", b =>
+                {
+                    b.Property<int>("SanPhamId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ThanhPhanId")
+                        .HasColumnType("int");
+
+                    b.HasKey("SanPhamId", "ThanhPhanId");
+
+                    b.HasIndex("ThanhPhanId");
+
+                    b.ToTable("SanPhamThanhPhans");
+                });
+
             modelBuilder.Entity("MyPhamAI.Models.SanPhamYeuThich", b =>
                 {
                     b.Property<int>("Id")
@@ -1379,6 +1462,57 @@ namespace MyPhamAI.Migrations
                         .IsUnique();
 
                     b.ToTable("SanPhamYeuThichs");
+                });
+
+            modelBuilder.Entity("MyPhamAI.Models.ThanhPhan", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("MoTa")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("TenThanhPhan")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenThanhPhan")
+                        .IsUnique();
+
+                    b.ToTable("ThanhPhans");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            MoTa = "Làm sáng và hỗ trợ hàng rào bảo vệ da.",
+                            TenThanhPhan = "Niacinamide"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            MoTa = "Dưỡng ẩm đa tầng và lâu dài.",
+                            TenThanhPhan = "Axit hyaluronic"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            MoTa = "Bổ sung và củng cố hàng rào da.",
+                            TenThanhPhan = "Ceramide"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            MoTa = "Làm dịu làn da mỏng manh, căng thẳng.",
+                            TenThanhPhan = "Panthenol"
+                        });
                 });
 
             modelBuilder.Entity("MyPhamAI.Models.ThanhToan", b =>
@@ -1492,6 +1626,9 @@ namespace MyPhamAI.Migrations
                     b.Property<DateTime>("NgayTao")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("NguoiGuiId")
+                        .HasColumnType("int");
+
                     b.Property<string>("NoiDung")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -1504,6 +1641,8 @@ namespace MyPhamAI.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CuocTroChuyenId");
+
+                    b.HasIndex("NguoiGuiId");
 
                     b.ToTable("TinNhans");
                 });
@@ -1536,6 +1675,17 @@ namespace MyPhamAI.Migrations
                         .IsUnique();
 
                     b.ToTable("TonKhos");
+                });
+
+            modelBuilder.Entity("MyPhamAI.Models.AnhTinNhan", b =>
+                {
+                    b.HasOne("MyPhamAI.Models.TinNhan", "TinNhan")
+                        .WithOne("Anh")
+                        .HasForeignKey("MyPhamAI.Models.AnhTinNhan", "TinNhanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("TinNhan");
                 });
 
             modelBuilder.Entity("MyPhamAI.Models.BaiViet", b =>
@@ -1674,7 +1824,14 @@ namespace MyPhamAI.Migrations
                         .HasForeignKey("NguoiDungId")
                         .OnDelete(DeleteBehavior.NoAction);
 
+                    b.HasOne("MyPhamAI.Models.NguoiDung", "NhanVienPhuTrach")
+                        .WithMany("CuocTroChuyenPhuTrachs")
+                        .HasForeignKey("NhanVienPhuTrachId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.Navigation("NguoiDung");
+
+                    b.Navigation("NhanVienPhuTrach");
                 });
 
             modelBuilder.Entity("MyPhamAI.Models.DanhGia", b =>
@@ -1983,6 +2140,25 @@ namespace MyPhamAI.Migrations
                     b.Navigation("SanPham");
                 });
 
+            modelBuilder.Entity("MyPhamAI.Models.SanPhamThanhPhan", b =>
+                {
+                    b.HasOne("MyPhamAI.Models.SanPham", "SanPham")
+                        .WithMany("SanPhamThanhPhans")
+                        .HasForeignKey("SanPhamId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("MyPhamAI.Models.ThanhPhan", "ThanhPhan")
+                        .WithMany("SanPhamThanhPhans")
+                        .HasForeignKey("ThanhPhanId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("SanPham");
+
+                    b.Navigation("ThanhPhan");
+                });
+
             modelBuilder.Entity("MyPhamAI.Models.SanPhamYeuThich", b =>
                 {
                     b.HasOne("MyPhamAI.Models.NguoiDung", "NguoiDung")
@@ -2021,7 +2197,14 @@ namespace MyPhamAI.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("MyPhamAI.Models.NguoiDung", "NguoiGui")
+                        .WithMany()
+                        .HasForeignKey("NguoiGuiId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.Navigation("CuocTroChuyen");
+
+                    b.Navigation("NguoiGui");
                 });
 
             modelBuilder.Entity("MyPhamAI.Models.TonKho", b =>
@@ -2099,6 +2282,8 @@ namespace MyPhamAI.Migrations
 
             modelBuilder.Entity("MyPhamAI.Models.NguoiDung", b =>
                 {
+                    b.Navigation("CuocTroChuyenPhuTrachs");
+
                     b.Navigation("CuocTroChuyens");
 
                     b.Navigation("DanhGias");
@@ -2145,11 +2330,23 @@ namespace MyPhamAI.Migrations
                     b.Navigation("SanPhamCongDungs");
 
                     b.Navigation("SanPhamLoaiDas");
+
+                    b.Navigation("SanPhamThanhPhans");
+                });
+
+            modelBuilder.Entity("MyPhamAI.Models.ThanhPhan", b =>
+                {
+                    b.Navigation("SanPhamThanhPhans");
                 });
 
             modelBuilder.Entity("MyPhamAI.Models.ThuongHieu", b =>
                 {
                     b.Navigation("SanPhams");
+                });
+
+            modelBuilder.Entity("MyPhamAI.Models.TinNhan", b =>
+                {
+                    b.Navigation("Anh");
                 });
 #pragma warning restore 612, 618
         }

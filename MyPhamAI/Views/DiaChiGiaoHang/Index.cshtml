@@ -1,3 +1,21 @@
 @model IReadOnlyList<DiaChiGiaoHang>
-@{ViewData["Title"]="Địa chỉ giao hàng";}
-<div class="d-flex justify-content-between align-items-center mb-4"><div><h1 class="h3 mb-1">Địa chỉ giao hàng</h1><p class="text-muted mb-0">Quản lý địa chỉ nhận hàng của bạn.</p></div><a asp-action="Tao" class="btn btn-primary">Thêm địa chỉ</a></div>@if(TempData["ThongBao"] is string t){<div class="alert alert-success">@t</div>}@if(TempData["Loi"] is string l&&!string.IsNullOrEmpty(l)){<div class="alert alert-danger">@l</div>}<div class="row g-3">@if(!Model.Any()){<div class="col-12 text-center text-muted py-5">Bạn chưa lưu địa chỉ nào.</div>}@foreach(var x in Model){<div class="col-md-6"><div class="card h-100 border-0 shadow-sm"><div class="card-body"><div class="d-flex justify-content-between"><strong>@x.HoTenNguoiNhan</strong>@if(x.LaDiaChiMacDinh){<span class="badge text-bg-success">Mặc định</span>}</div><div>@x.SoDienThoai</div><p class="text-muted mb-3">@x.DiaChiChiTiet, @x.PhuongXa, @x.QuanHuyen, @x.TinhThanh</p><a asp-action="Sua" asp-route-id="@x.Id" class="btn btn-sm btn-outline-primary">Sửa</a><form asp-action="Xoa" method="post" class="d-inline"><input type="hidden" name="id" value="@x.Id"/><button class="btn btn-sm btn-outline-danger" onclick="return confirm('Xóa địa chỉ này?')">Xóa</button></form></div></div></div>}</div>
+@{ ViewData["Title"] = "Địa chỉ giao hàng"; ViewData["BodyClass"] = "account-page"; }
+<partial name="_AccountNav" />
+<header class="account-list-heading">
+    <div><span>Sổ địa chỉ · @Model.Count.ToString("00") địa chỉ</span><h1>Địa chỉ<br /><em>giao hàng.</em></h1><p>Lưu những nơi bạn thường nhận hàng để bước thanh toán nhanh và chính xác hơn.</p></div>
+    <a class="account-outline-link account-outline-link--dark" asp-action="Tao"><span>Thêm địa chỉ</span><b>＋</b></a>
+</header>
+@if (TempData["ThongBao"] is string thongBao) { <div class="account-notice" role="status"><span>✓</span><p>@thongBao</p></div> }
+@if (TempData["Loi"] is string loi && !string.IsNullOrEmpty(loi)) { <div class="account-notice account-notice--error" role="alert"><span>!</span><p>@loi</p></div> }
+<section class="address-grid">
+    @if (!Model.Any()) { <div class="account-empty"><span>0</span><div><small>Sổ địa chỉ đang trống</small><h2>Chưa có địa chỉ nào.</h2><p>Thêm địa chỉ đầu tiên để sẵn sàng cho lần đặt hàng tiếp theo.</p></div><a asp-action="Tao">Thêm địa chỉ →</a></div> }
+    @foreach (var item in Model)
+    {
+        <article class="address-card @(item.LaDiaChiMacDinh ? "is-default" : null)">
+            <div class="address-card__index"><span>Địa chỉ / @item.Id.ToString("00")</span>@if(item.LaDiaChiMacDinh){<b>Mặc định</b>}</div>
+            <h2>@item.HoTenNguoiNhan</h2><strong>@item.SoDienThoai</strong><p>@item.DiaChiChiTiet,<br/>@item.PhuongXa, @item.QuanHuyen,<br/>@item.TinhThanh</p>
+            <div class="address-card__actions"><a asp-action="Sua" asp-route-id="@item.Id">Chỉnh sửa <span>→</span></a><form asp-action="Xoa" method="post"><input type="hidden" name="id" value="@item.Id"/><button onclick="return confirm('Xóa địa chỉ này?')">Xóa</button></form></div>
+        </article>
+    }
+</section>
+@section Styles { <link rel="stylesheet" href="~/css/account.css" asp-append-version="true" /> }

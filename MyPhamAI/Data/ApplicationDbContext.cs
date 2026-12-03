@@ -38,11 +38,16 @@ namespace MyPhamAI.Data
 
         public DbSet<CongDung> CongDungs => Set<CongDung>();
 
+        public DbSet<ThanhPhan> ThanhPhans => Set<ThanhPhan>();
+
         public DbSet<SanPhamLoaiDa> SanPhamLoaiDas
             => Set<SanPhamLoaiDa>();
 
         public DbSet<SanPhamCongDung> SanPhamCongDungs
             => Set<SanPhamCongDung>();
+
+        public DbSet<SanPhamThanhPhan> SanPhamThanhPhans
+            => Set<SanPhamThanhPhan>();
 
 
         // =====================================================
@@ -117,6 +122,8 @@ namespace MyPhamAI.Data
             => Set<CuocTroChuyen>();
 
         public DbSet<TinNhan> TinNhans => Set<TinNhan>();
+
+        public DbSet<AnhTinNhan> AnhTinNhans => Set<AnhTinNhan>();
 
         public DbSet<KetQuaDuBaoTonKho> KetQuaDuBaoTonKhos
             => Set<KetQuaDuBaoTonKho>();
@@ -272,6 +279,36 @@ namespace MyPhamAI.Data
                 .HasOne(x => x.CongDung)
                 .WithMany(x => x.SanPhamCongDungs)
                 .HasForeignKey(x => x.CongDungId)
+                .OnDelete(DeleteBehavior.NoAction);
+
+
+            // =================================================
+            // SẢN PHẨM - THÀNH PHẦN
+            // =================================================
+
+            modelBuilder.Entity<ThanhPhan>()
+                .HasIndex(x => x.TenThanhPhan)
+                .IsUnique();
+
+            modelBuilder.Entity<ThanhPhan>().HasData(
+                new ThanhPhan { Id = 1, TenThanhPhan = "Niacinamide", MoTa = "Làm sáng và hỗ trợ hàng rào bảo vệ da." },
+                new ThanhPhan { Id = 2, TenThanhPhan = "Axit hyaluronic", MoTa = "Dưỡng ẩm đa tầng và lâu dài." },
+                new ThanhPhan { Id = 3, TenThanhPhan = "Ceramide", MoTa = "Bổ sung và củng cố hàng rào da." },
+                new ThanhPhan { Id = 4, TenThanhPhan = "Panthenol", MoTa = "Làm dịu làn da mỏng manh, căng thẳng." });
+
+            modelBuilder.Entity<SanPhamThanhPhan>()
+                .HasKey(x => new { x.SanPhamId, x.ThanhPhanId });
+
+            modelBuilder.Entity<SanPhamThanhPhan>()
+                .HasOne(x => x.SanPham)
+                .WithMany(x => x.SanPhamThanhPhans)
+                .HasForeignKey(x => x.SanPhamId)
+                .OnDelete(DeleteBehavior.NoAction);
+
+            modelBuilder.Entity<SanPhamThanhPhan>()
+                .HasOne(x => x.ThanhPhan)
+                .WithMany(x => x.SanPhamThanhPhans)
+                .HasForeignKey(x => x.ThanhPhanId)
                 .OnDelete(DeleteBehavior.NoAction);
 
 
@@ -709,6 +746,15 @@ namespace MyPhamAI.Data
                 .HasForeignKey(x => x.NguoiDungId)
                 .OnDelete(DeleteBehavior.NoAction);
 
+            modelBuilder.Entity<CuocTroChuyen>()
+                .HasOne(x => x.NhanVienPhuTrach)
+                .WithMany(x => x.CuocTroChuyenPhuTrachs)
+                .HasForeignKey(x => x.NhanVienPhuTrachId)
+                .OnDelete(DeleteBehavior.NoAction);
+
+            modelBuilder.Entity<CuocTroChuyen>()
+                .HasIndex(x => new { x.Loai, x.TrangThai, x.NhanVienPhuTrachId });
+
 
             // =================================================
             // TIN NHẮN AI
@@ -718,6 +764,18 @@ namespace MyPhamAI.Data
                 .HasOne(x => x.CuocTroChuyen)
                 .WithMany(x => x.TinNhans)
                 .HasForeignKey(x => x.CuocTroChuyenId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<TinNhan>()
+                .HasOne(x => x.NguoiGui)
+                .WithMany()
+                .HasForeignKey(x => x.NguoiGuiId)
+                .OnDelete(DeleteBehavior.NoAction);
+
+            modelBuilder.Entity<AnhTinNhan>()
+                .HasOne(x => x.TinNhan)
+                .WithOne(x => x.Anh)
+                .HasForeignKey<AnhTinNhan>(x => x.TinNhanId)
                 .OnDelete(DeleteBehavior.Cascade);
 
 

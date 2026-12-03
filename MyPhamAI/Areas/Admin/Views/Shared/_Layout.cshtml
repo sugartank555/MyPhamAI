@@ -1,95 +1,180 @@
+@inject MyPhamAI.Interfaces.IThongBaoQuanTriService DichVuThongBao
+@{
+    var laQuanTri = User.IsInRole("QuanTriVien");
+    var controllerHienTai = ViewContext.RouteData.Values["controller"]?.ToString();
+    var tenNguoiDung = string.IsNullOrWhiteSpace(User.Identity?.Name) ? "Admin" : User.Identity.Name;
+    var dangLocNhanVien = string.Equals(Context.Request.Query["vaiTro"], "NhanVien", StringComparison.OrdinalIgnoreCase);
+    var thongBao = await DichVuThongBao.LayAsync(laQuanTri);
+    var soChatDangCho = thongBao.ChatDangCho;
+    var soDonChoXacNhan = thongBao.DonChoXacNhan;
+    var soThanhToanDangCho = thongBao.ThanhToanDangCho;
+    var soPhieuNhapDangCho = thongBao.PhieuNhapDangCho;
+    var soPhieuXuatDangCho = thongBao.PhieuXuatDangCho;
+    var soKiemKeDangCho = thongBao.KiemKeDangCho;
+    var tongThongBao = thongBao.Tong;
+    string NhanSo(int soLuong) => soLuong > 99 ? "99+" : soLuong.ToString();
+    string DangChon(string controller) => controllerHienTai == controller ? "dang-chon" : string.Empty;
+    string DangChonNguoiDung(bool nhanVien) => controllerHienTai == "NguoiDungs" && dangLocNhanVien == nhanVien ? "dang-chon" : string.Empty;
+}
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Quản trị MyPhamAI</title>
+    <meta name="theme-color" content="#1d1d1b" />
+    <title>@ViewData["Title"] · MyPhamAI</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Playfair+Display:wght@400..700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/khu-vuc-quan-tri.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/du-bao-ton-kho.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+    <link rel="stylesheet" href="~/css/typography.css" asp-append-version="true" />
 </head>
-<body class="quan-tri-body">
+<body class="quan-tri-body" data-admin-role="@(laQuanTri ? "admin" : "staff")">
+    <a class="quan-tri-bo-qua" href="#noiDungQuanTri">Đi đến nội dung</a>
     <div class="quan-tri-khung">
-        <aside class="quan-tri-thanh-ben" id="thanhBenQuanTri">
+        <aside class="quan-tri-thanh-ben" id="thanhBenQuanTri" aria-label="Điều hướng quản trị">
             <div class="quan-tri-thuong-hieu">
-                <a asp-area="Admin" asp-controller="TrangChu" asp-action="Index">MyPhamAI</a>
-                <span>QUẢN TRỊ HỆ THỐNG</span>
+                <a asp-area="@(!laQuanTri ? "Staff" : "Admin")" asp-controller="TrangChu" asp-action="Index" aria-label="MyPhamAI - Tổng quan">
+                    <img src="~/images/logo-myphamai-light.svg" alt="MyPhamAI" width="178" height="42" />
+                </a>
+                <span>@(laQuanTri ? "QUẢN TRỊ HỆ THỐNG" : "KHU VỰC NHÂN VIÊN")</span>
             </div>
 
-            <nav class="quan-tri-dieu-huong" aria-label="Điều hướng quản trị">
-                <a class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "TrangChu" ? "dang-chon" : "")"
-                   asp-area="Admin" asp-controller="TrangChu" asp-action="Index">
-                    <span>▦</span> Tổng quan
+            <nav class="quan-tri-dieu-huong">
+                @if (laQuanTri)
+                {
+                    <a class="@DangChon("TrangChu")" asp-area="Admin" asp-controller="TrangChu" asp-action="Index"><span>▦</span> Tổng quan</a>
+                }
+                else
+                {
+                    <a class="@DangChon("TrangChu")" asp-area="Staff" asp-controller="TrangChu" asp-action="Index"><span>▦</span> Tổng quan nhân viên</a>
+                }
+                <a class="@(laQuanTri ? DangChon("LiveChats") : DangChon("LiveChat"))" data-admin-notification-key="chatDangCho"
+                   asp-area="@(laQuanTri ? "Admin" : "Staff")"
+                   asp-controller="@(laQuanTri ? "LiveChats" : "LiveChat")" asp-action="Index">
+                    <span>◉</span><span class="quan-tri-ten-muc">Tư vấn trực tuyến</span>
+                    @if (soChatDangCho > 0) { <b class="quan-tri-thong-bao">@NhanSo(soChatDangCho)</b> }
                 </a>
-
                 <p class="quan-tri-nhom">Bán hàng</p>
-                <a asp-area="Admin" asp-controller="DonHangs" asp-action="Index"><span>□</span> Đơn hàng</a>
-                <a href="#"><span>₫</span> Thanh toán</a>
-
-                <p class="quan-tri-nhom">Sản phẩm</p>
-                <a asp-area="Admin" asp-controller="SanPhams" asp-action="Index"><span>◇</span> Sản phẩm</a>
-                <a asp-area="Admin" asp-controller="DanhMucs" asp-action="Index"><span>▤</span> Danh mục</a>
-                <a asp-area="Admin" asp-controller="ThuongHieus" asp-action="Index"><span>◉</span> Thương hiệu</a>
-                <a asp-area="Admin" asp-controller="LoaiDas" asp-action="Index"><span>◌</span> Loại da</a>
-                <a asp-area="Admin" asp-controller="CongDungs" asp-action="Index"><span>＋</span> Công dụng</a>
-                <a href="#"><span>★</span> Đánh giá</a>
-
+                <a class="@DangChon("DonHangs")" data-admin-notification-key="donChoXacNhan" asp-area="Admin" asp-controller="DonHangs" asp-action="Index">
+                    <span>□</span>
+                    <span class="quan-tri-ten-muc">Đơn hàng</span>
+                    @if (soDonChoXacNhan > 0)
+                    {
+                        <b class="quan-tri-thong-bao" title="@soDonChoXacNhan đơn chưa được xác nhận" aria-label="@soDonChoXacNhan đơn chưa được xác nhận">@NhanSo(soDonChoXacNhan)</b>
+                    }
+                </a>
+                @if (laQuanTri)
+                {
+                    <a class="@DangChon("ThanhToans")" data-admin-notification-key="thanhToanDangCho" asp-area="Admin" asp-controller="ThanhToans" asp-action="Index"><span>₫</span><span class="quan-tri-ten-muc">Thanh toán</span>@if (soThanhToanDangCho > 0) { <b class="quan-tri-thong-bao">@NhanSo(soThanhToanDangCho)</b> }</a>
+                    <p class="quan-tri-nhom">Sản phẩm</p>
+                    <a class="@DangChon("SanPhams")" asp-area="Admin" asp-controller="SanPhams" asp-action="Index"><span>◇</span> Sản phẩm</a>
+                    <a class="@DangChon("DanhMucs")" asp-area="Admin" asp-controller="DanhMucs" asp-action="Index"><span>▤</span> Danh mục</a>
+                    <a class="@DangChon("ThuongHieus")" asp-area="Admin" asp-controller="ThuongHieus" asp-action="Index"><span>◉</span> Thương hiệu</a>
+                    <a class="@DangChon("LoaiDas")" asp-area="Admin" asp-controller="LoaiDas" asp-action="Index"><span>◌</span> Loại da</a>
+                    <a class="@DangChon("CongDungs")" asp-area="Admin" asp-controller="CongDungs" asp-action="Index"><span>＋</span> Công dụng</a>
+                    <a class="@DangChon("DanhGias")" asp-area="Admin" asp-controller="DanhGias" asp-action="Index"><span>★</span> Đánh giá</a>
+                }
                 <p class="quan-tri-nhom">Kho hàng</p>
-                <a asp-area="Admin" asp-controller="TonKhos" asp-action="Index"><span>▣</span> Tồn kho</a>
-                <a asp-area="Admin" asp-controller="Khos" asp-action="Index"><span>⌑</span> Kho</a>
-                <a asp-area="Admin" asp-controller="PhieuNhaps" asp-action="Index"><span>↓</span> Nhập kho</a>
-                <a asp-area="Admin" asp-controller="PhieuXuats" asp-action="Index"><span>↑</span> Xuất kho</a>
-                <a asp-area="Admin" asp-controller="PhieuKiemKes" asp-action="Index"><span>✓</span> Kiểm kê</a>
-                <a asp-area="Admin" asp-controller="LichSuTonKhos" asp-action="Index"><span>◷</span> Lịch sử kho</a>
-                <a asp-area="Admin" asp-controller="QuetMaVachs" asp-action="Index"><span>⌁</span> Quét mã vạch</a>
-                <a href="#"><span>◫</span> Lô sản phẩm</a>
-                <a asp-area="Admin" asp-controller="NhaCungCaps" asp-action="Index"><span>⌂</span> Nhà cung cấp</a>
-
-                <p class="quan-tri-nhom">Tiếp thị</p>
-                <a href="#"><span>%</span> Mã giảm giá</a>
-                <a href="#"><span>▧</span> Banner</a>
-                <a href="#"><span>≡</span> Bài viết</a>
-
-                <p class="quan-tri-nhom">Trí tuệ nhân tạo</p>
-                <a href="#"><span>⌁</span> Dự báo tồn kho</a>
-                <a href="#"><span>◷</span> Lịch sử dự báo</a>
-
-                <p class="quan-tri-nhom">Hệ thống</p>
-                <a asp-area="Admin" asp-controller="NguoiDungs" asp-action="Index"><span>♙</span> Người dùng</a>
-                <a href="#"><span>♟</span> Nhân viên</a>
-                <a href="#"><span>⚙</span> Cấu hình</a>
+                <a class="@DangChon("TonKhos")" asp-area="Admin" asp-controller="TonKhos" asp-action="Index"><span>▣</span> Tồn kho</a>
+                <a class="@DangChon("DuBaoTonKhos")" asp-area="Admin" asp-controller="DuBaoTonKhos" asp-action="Index"><span>✦</span> AI dự báo tồn kho</a>
+                <a class="@DangChon("PhieuNhaps")" data-admin-notification-key="phieuNhapDangCho" asp-area="Admin" asp-controller="PhieuNhaps" asp-action="Index"><span>↓</span><span class="quan-tri-ten-muc">Nhập kho</span>@if (soPhieuNhapDangCho > 0) { <b class="quan-tri-thong-bao">@NhanSo(soPhieuNhapDangCho)</b> }</a>
+                <a class="@DangChon("PhieuXuats")" data-admin-notification-key="phieuXuatDangCho" asp-area="Admin" asp-controller="PhieuXuats" asp-action="Index"><span>↑</span><span class="quan-tri-ten-muc">Xuất kho</span>@if (soPhieuXuatDangCho > 0) { <b class="quan-tri-thong-bao">@NhanSo(soPhieuXuatDangCho)</b> }</a>
+                <a class="@DangChon("PhieuKiemKes")" data-admin-notification-key="kiemKeDangCho" asp-area="Admin" asp-controller="PhieuKiemKes" asp-action="Index"><span>✓</span><span class="quan-tri-ten-muc">Kiểm kê</span>@if (soKiemKeDangCho > 0) { <b class="quan-tri-thong-bao">@NhanSo(soKiemKeDangCho)</b> }</a>
+                <a class="@DangChon("LichSuTonKhos")" asp-area="Admin" asp-controller="LichSuTonKhos" asp-action="Index"><span>◷</span> Lịch sử kho</a>
+                <a class="@DangChon("QuetMaVachs")" asp-area="Admin" asp-controller="QuetMaVachs" asp-action="Index"><span>⌁</span> Quét mã vạch</a>
+                @if (laQuanTri)
+                {
+                    <a class="@DangChon("Khos")" asp-area="Admin" asp-controller="Khos" asp-action="Index"><span>⌑</span> Kho</a>
+                    <a class="@DangChon("LoSanPhams")" asp-area="Admin" asp-controller="LoSanPhams" asp-action="Index"><span>◫</span> Lô sản phẩm</a>
+                    <a class="@DangChon("NhaCungCaps")" asp-area="Admin" asp-controller="NhaCungCaps" asp-action="Index"><span>⌂</span> Nhà cung cấp</a>
+                    <p class="quan-tri-nhom">Tiếp thị</p>
+                    <a class="@DangChon("MaGiamGias")" asp-area="Admin" asp-controller="MaGiamGias" asp-action="Index"><span>%</span> Mã giảm giá</a>
+                    <a class="@DangChon("Banners")" asp-area="Admin" asp-controller="Banners" asp-action="Index"><span>▧</span> Banner</a>
+                    <a class="@DangChon("BaiViets")" asp-area="Admin" asp-controller="BaiViets" asp-action="Index"><span>≡</span> Bài viết</a>
+                    <p class="quan-tri-nhom">Hệ thống</p>
+                    <a class="@DangChonNguoiDung(false)" asp-area="Admin" asp-controller="NguoiDungs" asp-action="Index"><span>♙</span> Người dùng</a>
+                    <a class="@DangChonNguoiDung(true)" asp-area="Admin" asp-controller="NguoiDungs" asp-action="Index" asp-route-vaiTro="NhanVien"><span>♟</span> Nhân viên</a>
+                    <a class="@DangChon("NhatKyHoatDongs")" asp-area="Admin" asp-controller="NhatKyHoatDongs" asp-action="Index"><span>◷</span> Nhật ký hoạt động</a>
+                }
             </nav>
+            <div class="quan-tri-thanh-ben-cuoi"><span>MyPhamAI</span><small>Chăm da đầy cân nhắc.</small></div>
         </aside>
 
+        <button class="quan-tri-lop-phu" type="button" data-dong-menu aria-label="Đóng menu"></button>
         <div class="quan-tri-noi-dung">
             <header class="quan-tri-thanh-dau">
-                <button class="quan-tri-nut-menu" type="button" aria-label="Mở hoặc đóng menu" onclick="document.body.classList.toggle('hien-thanh-ben')">☰</button>
+                <button class="quan-tri-nut-menu" type="button" data-mo-menu aria-controls="thanhBenQuanTri" aria-expanded="false" aria-label="Mở menu">☰</button>
                 <div class="quan-tri-tieu-de">
-                    <p class="mb-0 text-muted small">Khu vực quản trị</p>
-                    <h1 class="h5 mb-0">@ViewData["Title"]</h1>
+                    <p>@(laQuanTri ? "Khu vực quản trị" : "Khu vực nhân viên") <span>/</span> @DateTime.Now.ToString("dd.MM.yyyy")</p>
+                    <h1>@ViewData["Title"]</h1>
                 </div>
-                <div class="dropdown ms-auto">
-                    <button class="btn btn-light border dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        @User.Identity?.Name
+                <div class="dropdown quan-tri-thong-bao-khung ms-auto">
+                    <button class="quan-tri-nut-thong-bao" data-admin-notification-button type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Thông báo quản trị">
+                        <span aria-hidden="true">♢</span>
+                        @if (tongThongBao > 0)
+                        {
+                            <b>@NhanSo(tongThongBao)</b>
+                        }
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end quan-tri-bang-thong-bao" data-admin-notification-menu>
+                        <header><div><small>Trung tâm thông báo</small><strong>Việc cần xử lý</strong></div><b data-admin-notification-total>@tongThongBao</b></header>
+                        @if (tongThongBao == 0)
+                        {
+                            <div class="quan-tri-khong-thong-bao"><span>✓</span><p>Không có công việc nào đang chờ.</p></div>
+                        }
+                        else
+                        {
+                            @if (soChatDangCho > 0)
+                            {
+                                <a asp-area="@(laQuanTri ? "Admin" : "Staff")" asp-controller="@(laQuanTri ? "LiveChats" : "LiveChat")" asp-action="Index"><span>◉</span><div><strong>Khách đang chờ tư vấn</strong><small>Tiếp nhận cuộc trò chuyện mới</small></div><b>@soChatDangCho</b></a>
+                            }
+                            @if (soDonChoXacNhan > 0)
+                            {
+                                <a asp-area="Admin" asp-controller="DonHangs" asp-action="Index" asp-route-trangThai="ChoXacNhan"><span>□</span><div><strong>Đơn hàng chưa xác nhận</strong><small>Kiểm tra và xác nhận đơn mới</small></div><b>@soDonChoXacNhan</b></a>
+                            }
+                            @if (laQuanTri && soThanhToanDangCho > 0)
+                            {
+                                <a asp-area="Admin" asp-controller="ThanhToans" asp-action="Index" asp-route-trangThai="ChoThanhToan"><span>₫</span><div><strong>Thanh toán đang chờ</strong><small>Đối soát giao dịch khách hàng</small></div><b>@soThanhToanDangCho</b></a>
+                            }
+                            @if (soPhieuNhapDangCho > 0)
+                            {
+                                <a asp-area="Admin" asp-controller="PhieuNhaps" asp-action="Index"><span>↓</span><div><strong>Phiếu nhập chờ xác nhận</strong><small>Xử lý nghiệp vụ nhập kho</small></div><b>@soPhieuNhapDangCho</b></a>
+                            }
+                            @if (soPhieuXuatDangCho > 0)
+                            {
+                                <a asp-area="Admin" asp-controller="PhieuXuats" asp-action="Index"><span>↑</span><div><strong>Phiếu xuất chờ xác nhận</strong><small>Xử lý nghiệp vụ xuất kho</small></div><b>@soPhieuXuatDangCho</b></a>
+                            }
+                            @if (soKiemKeDangCho > 0)
+                            {
+                                <a asp-area="Admin" asp-controller="PhieuKiemKes" asp-action="Index"><span>✓</span><div><strong>Kiểm kê chờ xác nhận</strong><small>Kiểm tra chênh lệch tồn kho</small></div><b>@soKiemKeDangCho</b></a>
+                            }
+                        }
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="quan-tri-tai-khoan dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="quan-tri-avatar">@tenNguoiDung.Substring(0, 1).ToUpperInvariant()</span>
+                        <span class="quan-tri-ten">@tenNguoiDung</span>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="Index">Xem website</a></li>
+                        <li><a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="Index">Xem website <span>↗</span></a></li>
                         <li><hr class="dropdown-divider" /></li>
-                        <li>
-                            <form asp-area="" asp-controller="TaiKhoan" asp-action="DangXuat" method="post">
-                                <button type="submit" class="dropdown-item">Đăng xuất</button>
-                            </form>
-                        </li>
+                        <li><form asp-area="" asp-controller="TaiKhoan" asp-action="DangXuat" method="post"><button type="submit" class="dropdown-item">Đăng xuất</button></form></li>
                     </ul>
                 </div>
             </header>
-
-            <main class="quan-tri-trang">
-                @RenderBody()
-            </main>
+            <main class="quan-tri-trang" id="noiDungQuanTri">@RenderBody()</main>
         </div>
     </div>
-
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+    <script src="~/js/khu-vuc-quan-tri.js" asp-append-version="true"></script>
+    <script src="~/js/thong-bao-quan-tri.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

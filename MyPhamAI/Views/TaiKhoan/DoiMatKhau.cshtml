@@ -1,0 +1,16 @@
+@model MyPhamAI.ViewModels.DoiMatKhauViewModel
+@{ ViewData["Title"] = "Đổi mật khẩu"; ViewData["BodyClass"] = "account-page"; }
+<partial name="_AccountNav" />
+<header class="account-editor-heading"><a asp-action="HoSo">← Trở lại hồ sơ</a><span>Bảo mật tài khoản · Cập nhật thông tin</span><h1>Đổi <em>mật khẩu.</em></h1><p>Mật khẩu mạnh giúp bảo vệ thông tin cá nhân và lịch sử mua sắm của bạn.</p></header>
+<div class="password-layout">
+    <aside><span>Riêng tư / An toàn</span><h2>Một lớp<br/><em>bảo vệ mới.</em></h2><p>Nên sử dụng ít nhất 8 ký tự, kết hợp chữ hoa, chữ thường và số. Không dùng lại mật khẩu ở dịch vụ khác.</p><i>MP</i></aside>
+    <form method="post" class="account-editor password-form">
+        <div asp-validation-summary="ModelOnly" class="account-validation"></div>
+        <div class="account-section-title"><span>04</span><div><small>Xác minh tài khoản</small><h2>Mật khẩu mới</h2></div></div>
+        <div class="account-field account-field--full"><label asp-for="MatKhauHienTai">Mật khẩu hiện tại</label><input asp-for="MatKhauHienTai" autocomplete="current-password"/><span asp-validation-for="MatKhauHienTai"></span></div>
+        <div class="account-field account-field--full"><label asp-for="MatKhauMoi">Mật khẩu mới</label><input asp-for="MatKhauMoi" autocomplete="new-password"/><span asp-validation-for="MatKhauMoi"></span></div>
+        <div class="account-field account-field--full"><label asp-for="XacNhanMatKhauMoi">Xác nhận mật khẩu mới</label><input asp-for="XacNhanMatKhauMoi" autocomplete="new-password"/><span asp-validation-for="XacNhanMatKhauMoi"></span></div>
+        <div class="account-editor__footer"><a asp-action="HoSo">Huỷ thay đổi</a><button type="submit"><span>Đổi mật khẩu</span><b>→</b></button></div>
+    </form>
+</div>
+@section Styles { <link rel="stylesheet" href="~/css/account.css" asp-append-version="true" /> }

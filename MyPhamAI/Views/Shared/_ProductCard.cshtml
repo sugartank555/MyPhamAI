@@ -1,0 +1,15 @@
+@model SanPhamDanhSachViewModel
+<article class="editorial-product" data-cursor="XEM">
+    <a class="editorial-product__image" asp-controller="SanPham" asp-action="ChiTiet" asp-route-duongDan="@Model.DuongDan">
+        @if (!string.IsNullOrWhiteSpace(Model.AnhChinh))
+        {
+            <img class="product-uploaded-image" src="@Model.AnhChinh" alt="@Model.TenSanPham" loading="lazy" />
+        }
+        else
+        {
+            <span class="product-no-image" aria-label="Sản phẩm chưa có ảnh"><i>◇</i><small>Chưa có ảnh</small></span>
+        }
+        <span class="product-view">Xem</span>
+    </a>
+    <div class="editorial-product__meta"><div><span>@Model.TenDanhMuc / @Model.TenThuongHieu</span><h3><a asp-controller="SanPham" asp-action="ChiTiet" asp-route-duongDan="@Model.DuongDan">@Model.TenSanPham</a></h3></div><div class="product-price"><span>@((Model.GiaKhuyenMai ?? Model.GiaBan).ToString("N0"))đ</span><a asp-controller="SanPham" asp-action="ChiTiet" asp-route-duongDan="@Model.DuongDan" aria-label="Xem @Model.TenSanPham">+</a></div></div>
+</article>

@@ -1,3 +1,152 @@
 @model List<MyPhamAI.ViewModels.DonHangQuanTriViewModel>
-@{ViewData["Title"]="Đơn hàng";}
-<div class="d-flex justify-content-between align-items-center mb-4"><h2>Đơn hàng</h2></div><form class="row g-2 mb-3"><div class="col-md-5"><input class="form-control" name="timKiem" value="@ViewBag.TimKiem" placeholder="Mã đơn, tên hoặc số điện thoại"/></div><div class="col-md-3"><select class="form-select" name="trangThai"><option value="">Tất cả trạng thái</option>@foreach(var tt in new[]{"ChoXacNhan","DaXacNhan","DangGiao","DaGiao","DaHuy"}){<option value="@tt" selected="@(ViewBag.TrangThai==tt)">@tt</option>}</select></div><div class="col-md-2"><button class="btn btn-primary">Tìm kiếm</button></div></form><div class="table-responsive bg-white rounded shadow-sm"><table class="table table-hover mb-0"><thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Tổng tiền</th><th>Trạng thái</th><th>Ngày tạo</th><th></th></tr></thead><tbody>@foreach(var x in Model){<tr><td>@x.MaDonHang</td><td>@x.KhachHang<br/><small>@x.SoDienThoai</small></td><td>@x.TongTien.ToString("N0") đ</td><td><span class="badge text-bg-secondary">@x.TrangThaiDonHang</span></td><td>@x.NgayTao.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td><td><a class="btn btn-sm btn-outline-primary" asp-action="ChiTiet" asp-route-id="@x.Id">Chi tiết</a></td></tr>}@if(!Model.Any()){<tr><td colspan="6" class="text-center text-muted py-4">Chưa có đơn hàng.</td></tr>}</tbody></table></div>
+
+@{
+    ViewData["Title"] = "Đơn hàng";
+    var soDaThanhToan = Model.Count(x => x.TrangThaiThanhToan == "DaThanhToan");
+    var soChoChuyenKhoan = Model.Count(x => x.PhuongThucThanhToan == "PAYOS"
+        && x.TrangThaiThanhToan == "ChoThanhToan");
+    var soCodChoThu = Model.Count(x => x.PhuongThucThanhToan == "COD"
+        && x.TrangThaiThanhToan == "ChoThanhToan");
+}
+
+<div class="d-flex justify-content-between align-items-end mb-4">
+    <div>
+        <span class="admin-eyebrow">Bán hàng · @Model.Count đơn đang hiển thị</span>
+        <h2 class="mb-0">Quản lý đơn hàng</h2>
+    </div>
+    <a class="btn btn-outline-success" asp-action="TaiCsv"
+       asp-route-timKiem="@ViewBag.TimKiem"
+       asp-route-trangThai="@ViewBag.TrangThai"
+       asp-route-phuongThucThanhToan="@ViewBag.PhuongThucThanhToan"
+       asp-route-trangThaiThanhToan="@ViewBag.TrangThaiThanhToan">Tải CSV chi tiết</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="payment-summary payment-summary--paid">
+            <span>Đã thanh toán</span><strong>@soDaThanhToan</strong>
+            <small>PayOS đã báo tiền hoặc COD đã giao</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="payment-summary payment-summary--waiting">
+            <span>PayOS chờ chuyển khoản</span><strong>@soChoChuyenKhoan</strong>
+            <small>Không xuất kho cho đến khi nhận webhook</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="payment-summary payment-summary--cod">
+            <span>COD chờ thu tiền</span><strong>@soCodChoThu</strong>
+            <small>Thu tiền khi giao hàng thành công</small>
+        </div>
+    </div>
+</div>
+
+<form class="order-filter mb-4">
+    <div class="order-filter__search">
+        <label for="timKiem">Tìm đơn hàng</label>
+        <input id="timKiem" class="form-control" name="timKiem" value="@ViewBag.TimKiem"
+               placeholder="Mã đơn, tên hoặc số điện thoại" />
+    </div>
+    <div>
+        <label for="trangThai">Trạng thái đơn</label>
+        <select id="trangThai" class="form-select" name="trangThai">
+            <option value="">Tất cả trạng thái đơn</option>
+            @foreach (var trangThai in new[] { "ChoXacNhan", "DaXacNhan", "DangGiao", "DaGiao", "DaHuy" })
+            {
+                <option value="@trangThai" selected="@(ViewBag.TrangThai == trangThai)">
+                    @TrangThaiHienThi.TenDonHang(trangThai)
+                </option>
+            }
+        </select>
+    </div>
+    <div>
+        <label for="phuongThucThanhToan">Phương thức</label>
+        <select id="phuongThucThanhToan" class="form-select" name="phuongThucThanhToan">
+            <option value="">Tất cả phương thức</option>
+            <option value="COD" selected="@(ViewBag.PhuongThucThanhToan == "COD")">Tiền mặt COD</option>
+            <option value="PAYOS" selected="@(ViewBag.PhuongThucThanhToan == "PAYOS")">Chuyển khoản PayOS</option>
+        </select>
+    </div>
+    <div>
+        <label for="trangThaiThanhToan">Thanh toán</label>
+        <select id="trangThaiThanhToan" class="form-select" name="trangThaiThanhToan">
+            <option value="">Tất cả thanh toán</option>
+            <option value="ChoThanhToan" selected="@(ViewBag.TrangThaiThanhToan == "ChoThanhToan")">Chờ thanh toán/thu tiền</option>
+            <option value="DaThanhToan" selected="@(ViewBag.TrangThaiThanhToan == "DaThanhToan")">Đã thanh toán</option>
+            <option value="DaHuy" selected="@(ViewBag.TrangThaiThanhToan == "DaHuy")">Đã hủy</option>
+            <option value="ChoHoanTien" selected="@(ViewBag.TrangThaiThanhToan == "ChoHoanTien")">Chờ hoàn tiền</option>
+        </select>
+    </div>
+    <button class="btn btn-primary">Lọc đơn hàng</button>
+</form>
+
+<div class="table-responsive order-table-shell">
+    <table class="table table-hover mb-0 order-table">
+        <thead>
+            <tr>
+                <th>Đơn hàng</th>
+                <th>Khách hàng</th>
+                <th>Giá trị</th>
+                <th>Phương thức</th>
+                <th>Thanh toán</th>
+                <th>Vận hành đơn</th>
+                <th>Thời gian</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var donHang in Model)
+            {
+                <tr>
+                    <td>
+                        <strong class="order-code">@donHang.MaDonHang</strong>
+                        <small class="d-block text-muted">@donHang.TongSoLuong sản phẩm</small>
+                    </td>
+                    <td>
+                        <strong>@donHang.KhachHang</strong>
+                        <small class="d-block text-muted">@donHang.SoDienThoai</small>
+                    </td>
+                    <td><strong>@donHang.TongTien.ToString("N0") đ</strong></td>
+                    <td>
+                        <span class="payment-method payment-method--@donHang.PhuongThucThanhToan.ToLowerInvariant()">
+                            @(donHang.PhuongThucThanhToan == "PAYOS" ? "PayOS" : "COD")
+                        </span>
+                        <small class="d-block text-muted mt-1">
+                            @(donHang.PhuongThucThanhToan == "PAYOS" ? "Chuyển khoản" : "Tiền mặt khi nhận")
+                        </small>
+                    </td>
+                    <td>
+                        <span class="order-status @TrangThaiHienThi.LopThanhToan(donHang.TrangThaiThanhToan, donHang.PhuongThucThanhToan)">
+                            @TrangThaiHienThi.TenThanhToan(donHang.TrangThaiThanhToan, donHang.PhuongThucThanhToan)
+                        </span>
+                        @if (donHang.NgayThanhToan is not null)
+                        {
+                            <small class="d-block text-muted mt-1">
+                                @donHang.NgayThanhToan.Value.ToLocalTime().ToString("dd/MM HH:mm")
+                            </small>
+                        }
+                    </td>
+                    <td>
+                        <span class="order-status @TrangThaiHienThi.LopDonHang(donHang.TrangThaiDonHang)">
+                            @TrangThaiHienThi.TenDonHang(donHang.TrangThaiDonHang)
+                        </span>
+                    </td>
+                    <td>
+                        @donHang.NgayTao.ToLocalTime().ToString("dd/MM/yyyy")
+                        <small class="d-block text-muted">@donHang.NgayTao.ToLocalTime().ToString("HH:mm")</small>
+                    </td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-primary" asp-action="ChiTiet" asp-route-id="@donHang.Id">
+                            Chi tiết
+                        </a>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr><td colspan="8" class="text-center text-muted py-5">Không có đơn hàng phù hợp bộ lọc.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

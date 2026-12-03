@@ -49,5 +49,8 @@ namespace MyPhamAI.Models
 
         public ICollection<CuocTroChuyen> CuocTroChuyens { get; set; }
             = new List<CuocTroChuyen>();
+
+        public ICollection<CuocTroChuyen> CuocTroChuyenPhuTrachs { get; set; }
+            = new List<CuocTroChuyen>();
     }
 }

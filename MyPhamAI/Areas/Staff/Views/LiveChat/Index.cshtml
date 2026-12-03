@@ -1,0 +1,33 @@
+@model MyPhamAI.ViewModels.LiveChatNhanVienViewModel
+@{ ViewData["Title"] = "Tư vấn trực tuyến"; }
+
+<link rel="stylesheet" href="~/css/live-chat.css" asp-append-version="true" />
+<form hidden data-live-chat-token>@Html.AntiForgeryToken()</form>
+<div class="staff-chat" data-staff-live-chat data-upload-url="@Url.Action("UploadImage", "LiveChatUpload", new { area = "" })">
+    <aside class="staff-chat__sidebar">
+        <div class="staff-chat__heading"><div><span class="live-dot"></span><strong>Khách đang chờ</strong></div><span id="soKhachDangCho">@Model.DangCho.Count</span></div>
+        <div id="danhSachDangCho" class="staff-chat__waiting">
+            @foreach (var cuoc in Model.DangCho)
+            {
+                <article class="waiting-card" data-waiting-id="@cuoc.Id"><div><strong>@cuoc.TenKhachHang</strong><small>@cuoc.NgayTao.ToLocalTime().ToString("HH:mm dd/MM")</small></div><p>@cuoc.TinNhans.LastOrDefault()?.NoiDung</p><button type="button" data-nhan-tu-van="@cuoc.Id">Nhận tư vấn</button></article>
+            }
+            <p class="staff-chat__empty" data-waiting-empty @(Model.DangCho.Count > 0 ? "hidden" : null)>Hiện không có khách đang chờ.</p>
+        </div>
+        <div class="staff-chat__heading staff-chat__heading--mine"><strong>Đang tư vấn</strong><span id="soCuocCuaToi">@Model.CuaToi.Count</span></div>
+        <div id="danhSachCuaToi">@foreach (var cuoc in Model.CuaToi) { <button type="button" class="my-chat-item" data-open-chat="@cuoc.Id">@cuoc.TenKhachHang <span>›</span></button> }</div>
+    </aside>
+    <section id="khungTuVan" class="staff-chat__main">
+        <div class="staff-chat__placeholder" data-chat-placeholder><strong>Chọn một khách để bắt đầu</strong><span>Tin nhắn sẽ được cập nhật theo thời gian thực.</span></div>
+        @foreach (var cuoc in Model.CuaToi)
+        {
+            <article class="staff-conversation" data-chat-id="@cuoc.Id" data-customer-name="@cuoc.TenKhachHang" hidden>
+                <header><button type="button" class="staff-chat__back" data-chat-back aria-label="Quay lại danh sách">‹</button><div><strong>@cuoc.TenKhachHang</strong><span>Đang trực tuyến</span></div><button type="button" data-ket-thuc="@cuoc.Id">Kết thúc</button></header>
+                <div class="staff-conversation__messages" data-message-list>@foreach (var tin in cuoc.TinNhans) { <div class="live-message @(tin.VaiTroNguoiGui == "NhanVien" ? "live-message--mine" : null)" data-message-id="@tin.Id"><small>@tin.TenNguoiGui</small>@if (tin.Anh is not null) { <a class="live-chat-image-link" href="@tin.Anh.DuongDanGoc" data-full-image="@tin.Anh.DuongDanGoc" target="_blank" rel="noopener"><img src="@tin.Anh.DuongDanThumbnail" alt="Ảnh do @tin.TenNguoiGui gửi" loading="lazy" /></a><a class="live-chat-download" href="@Url.Action("DownloadImage", "LiveChatUpload", new { area = "", id = tin.Anh.Id })">↓ Tải ảnh gốc · @((tin.Anh.DungLuong / 1024d / 1024d).ToString("0.##")) MB</a> } else { <p>@tin.NoiDung</p> }<time>@tin.NgayTao.ToLocalTime().ToString("HH:mm")</time></div> }</div>
+                <form data-chat-form="@cuoc.Id"><label class="live-chat-image-picker" title="Gửi hình ảnh"><span>＋</span><span class="visually-hidden">Chọn ảnh</span><input type="file" data-chat-image accept="image/*,.heic,.heif,.dng" /></label><input maxlength="2000" autocomplete="off" placeholder="Nhập nội dung tư vấn…" required /><button type="submit">Gửi</button></form>
+            </article>
+        }
+    </section>
+</div>
+<div class="live-chat-toast" id="liveChatToast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+<script src="~/js/staff-live-chat.js" asp-append-version="true"></script>

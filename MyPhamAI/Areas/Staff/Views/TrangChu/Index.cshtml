@@ -1,0 +1,17 @@
+@{ ViewData["Title"] = "Tổng quan nhân viên"; }
+
+<section class="staff-welcome">
+    <div><span class="admin-eyebrow">MY PHAM AI / OPERATIONS</span><h2>Chào @User.Identity?.Name,<br /><em>sẵn sàng hỗ trợ khách hàng?</em></h2><p>Tiếp nhận tư vấn, xử lý đơn và vận hành kho hàng tại một nơi.</p></div>
+    <a asp-area="Staff" asp-controller="LiveChat" asp-action="Index">Mở trung tâm tư vấn <span>→</span></a>
+</section>
+
+<section class="staff-tools" aria-label="Công cụ nghiệp vụ">
+    <a class="staff-tool staff-tool--featured" asp-area="Staff" asp-controller="LiveChat" asp-action="Index"><span class="staff-tool__number">01</span><i>◉</i><div><small>CHĂM SÓC KHÁCH HÀNG</small><h3>Tư vấn trực tuyến</h3><p>Nhận khách đang chờ và trò chuyện theo thời gian thực.</p></div><b>→</b></a>
+    <a class="staff-tool" asp-area="Admin" asp-controller="DonHangs" asp-action="Index"><span class="staff-tool__number">02</span><i>□</i><div><small>BÁN HÀNG</small><h3>Xử lý đơn hàng</h3><p>Xác nhận và cập nhật tiến trình giao hàng.</p></div><b>→</b></a>
+    <a class="staff-tool" asp-area="Admin" asp-controller="TonKhos" asp-action="Index"><span class="staff-tool__number">03</span><i>▣</i><div><small>KHO HÀNG</small><h3>Theo dõi tồn kho</h3><p>Kiểm tra số lượng và hạn dùng sản phẩm.</p></div><b>→</b></a>
+    <a class="staff-tool" asp-area="Admin" asp-controller="PhieuNhaps" asp-action="Index"><span class="staff-tool__number">04</span><i>↓</i><div><small>NHẬP HÀNG</small><h3>Phiếu nhập</h3><p>Tiếp nhận hàng mới và cập nhật tồn.</p></div><b>→</b></a>
+    <a class="staff-tool" asp-area="Admin" asp-controller="PhieuXuats" asp-action="Index"><span class="staff-tool__number">05</span><i>↑</i><div><small>XUẤT HÀNG</small><h3>Phiếu xuất</h3><p>Xuất sản phẩm theo lô FEFO chính xác.</p></div><b>→</b></a>
+    <a class="staff-tool" asp-area="Admin" asp-controller="QuetMaVachs" asp-action="Index"><span class="staff-tool__number">06</span><i>⌁</i><div><small>TRA CỨU NHANH</small><h3>Quét mã vạch</h3><p>Tìm sản phẩm bằng máy quét hoặc camera.</p></div><b>→</b></a>
+</section>
+
+<section class="staff-note"><span>NGUYÊN TẮC PHỤC VỤ</span><p>Phản hồi rõ ràng, kiểm tra thông tin cẩn thận và luôn đặt trải nghiệm của khách hàng lên trước.</p></section>

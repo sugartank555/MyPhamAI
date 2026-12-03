@@ -1,0 +1,15 @@
+@model List<GoiYSanPhamTuVanViewModel>
+@if (Model.Any())
+{
+    <div class="chat-products" aria-label="Sản phẩm được nhắc đến">
+        @foreach (var product in Model.Take(4))
+        {
+            <a class="chat-product" asp-controller="SanPham" asp-action="ChiTiet"
+               asp-route-duongDan="@product.DuongDan" target="_blank" rel="noopener">
+                <strong class="chat-product__name">@product.TenSanPham</strong>
+                <b>@product.Gia.ToString("N0")đ</b>
+                <small>Xem sản phẩm ↗</small>
+            </a>
+        }
+    </div>
+}

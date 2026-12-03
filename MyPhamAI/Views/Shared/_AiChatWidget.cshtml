@@ -1,0 +1,66 @@
+@{
+    var daDangNhap = User.Identity?.IsAuthenticated == true;
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+
+<aside class="ai-chat-widget" data-ai-chat-widget
+       data-authenticated="@daDangNhap.ToString().ToLowerInvariant()"
+       data-history-url="@Url.Action("LichSuTrucTiep", "TuVanDa")"
+       data-send-url="@Url.Action("GuiTrucTiep", "TuVanDa")">
+    <section class="ai-chat-panel" id="aiChatPanel" aria-hidden="true"
+             aria-labelledby="aiChatTitle" role="dialog">
+        <header class="ai-chat-panel__head">
+            <div>
+                <span>MyPhamAI / Trực tiếp</span>
+                <h2 id="aiChatTitle">Tư vấn làn da</h2>
+            </div>
+            <button type="button" data-ai-chat-close aria-label="Đóng cửa sổ tư vấn">×</button>
+        </header>
+
+        @if (daDangNhap)
+        {
+            <div class="ai-chat-panel__status">
+                <i data-ai-chat-status-dot></i>
+                <span data-ai-chat-status>Đang kết nối trợ lý…</span>
+            </div>
+            <div class="ai-chat-panel__messages" data-ai-chat-messages aria-live="polite"></div>
+            <form class="ai-chat-panel__form" data-ai-chat-form method="post">
+                @Html.AntiForgeryToken()
+                <label for="aiChatSkinType">Loại da</label>
+                <select id="aiChatSkinType" name="LoaiDa">
+                    <option value="">Chưa xác định</option>
+                    <option>Da dầu</option>
+                    <option>Da khô</option>
+                    <option>Da hỗn hợp</option>
+                    <option>Da nhạy cảm</option>
+                </select>
+                <div class="ai-chat-panel__composer">
+                    <textarea id="aiChatQuestion" name="CauHoi" rows="1" maxlength="1000"
+                              required autocomplete="off"
+                              placeholder="Hỏi về làn da của bạn…"></textarea>
+                    <button type="submit" data-ai-chat-send aria-label="Gửi câu hỏi">→</button>
+                </div>
+                <small data-ai-chat-error role="alert"></small>
+            </form>
+        }
+        else
+        {
+            <div class="ai-chat-panel__guest">
+                <span>AI ✦</span>
+                <h3>Tư vấn riêng cho làn da của bạn.</h3>
+                <p>Đăng nhập để trò chuyện và lưu lại lịch sử tư vấn.</p>
+                <a asp-controller="TaiKhoan" asp-action="DangNhap" asp-route-returnUrl="@returnUrl">
+                    Đăng nhập để bắt đầu <b>→</b>
+                </a>
+            </div>
+        }
+    </section>
+
+    <button class="ai-chat-launcher" type="button" data-ai-chat-toggle
+            aria-controls="aiChatPanel" aria-expanded="false"
+            aria-label="Mở tư vấn AI">
+        <span class="ai-chat-launcher__spark">✦</span>
+        <span class="ai-chat-launcher__label">Tư vấn AI</span>
+        <i data-ai-chat-unread hidden>1</i>
+    </button>
+</aside>
